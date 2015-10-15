@@ -37,3 +37,20 @@ Output here:
 
 /data/jag/BBL/projects/pncReproc2015/template/initialTemplate2/
 
+**3) Creating final template with antsJointFusion**
+
+in this step, take the (already very nice) average image created by antsBuildTemplate parallel and perform joint intensity fusion to make it even sharper.  This is slow.  The "target" image here is the second iteration of the btp template.  The "input" or "atlas" images are the warped to template (i.e. "deformedt1") images.   
+
+Also, before doing joint intensity fusion, we need to normalize and pad the images (this is done with imageMath).  One script does all of this:
+
+/data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/jifTemplate.sh
+
+Note that antsJointFusion is a bit tempermental and requires a "-g" flag prior to each of the "atlas images"; so input becomes "-g $subj_deformedt1_normalized_padded.nii.gz" for each one.   To handle that, as part of the above script, I write out an intermediate bash script that calls joint intensity fusion, which is submitted to qsub. 
+
+/data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/callJif.sh
+
+Look at the scripts for details. Note that you need to set a higher memory limit on qsub than default for this step; here I used 20G to be really safe.
+
+
+
+
