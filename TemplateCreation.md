@@ -29,7 +29,7 @@ Output here:
 
 /data/jag/BBL/projects/pncReproc2015/template/initialTemplate1
 
-Second iteration using that as a target, default parameters
+Second iteration using that as a target, default parameters.  Note that I *should* have padded this initial template before proceeding.
 
 //data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/initialTemplate2Btp.sh
 
