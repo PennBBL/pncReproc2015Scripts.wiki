@@ -3,16 +3,16 @@ from FreeSurfer:
 
 1. Outlier Detection: This is a simple R script that will identify subjects with cortical 
 thickness and surface area values that deviate from the rest of your subjects.
-* located under the enimga github repository
-* alternatively: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/enigma_outliers/outliers.R
+  * required script: outliers.R located under the enimga github repository
+  * alternatively: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/enigma_outliers/outliers.R
 
   1. run the script: R --no-save --slave < outliers.R > outliers.log
   2. this will generate a log file that will tell you which subjects are outliers and for which structures they are outliers. 
 
 2. External Surface Method: This is loosely based on the QATools for FreeSurfer. This 
 creates a webpage with external views of the segmentations from different angles.
-* required script: fsqc.sh
-(/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/fsqc.sh)
+  * required script: fsqc.sh
+  (/import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/fsqc.sh)
 
   1. The script fsqc.sh will create a webpage with lateral and medial snapshots of pial surface 
 reconstructions colored with cortical labels.  To run the script, first source FreeSurfer’s environment variable $SUBJECTS_DIR to point to your subjects directory. 
