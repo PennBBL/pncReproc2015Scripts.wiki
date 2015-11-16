@@ -7,7 +7,7 @@ thickness and surface area values that deviate from the rest of your subjects.
 *alternatively: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/enigma_outliers/outliers.R
 
   1. run the script: R --no-save --slave < outliers.R > outliers.log
-  2. This will generate a log file that will tell you which subjects are outliers and for which structures they are outliers for. 
+  2. this will generate a log file that will tell you which subjects are outliers and for which structures they are outliers. 
 
 2. External Surface Method: This is loosely based on the QATools for FreeSurfer. This 
 creates a webpage with external views of the segmentations from different angles.
