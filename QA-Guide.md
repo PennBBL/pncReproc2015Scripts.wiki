@@ -3,7 +3,7 @@ from FreeSurfer:
 
 1. Outlier Detection: This is a simple R script that will identify subjects with cortical 
 thickness and surface area values that deviate from the rest of your subjects.
-  * required script: outliers.R located under the enimga github repository
+  * required script: outliers.R (located under the enimga github repository)
   * alternatively: /import/monstrum/enigma/ENIGMA_CORTICAL_BP_SZ/progs/enigma_outliers/outliers.R
 
   1. run the script: R --no-save --slave < outliers.R > outliers.log
