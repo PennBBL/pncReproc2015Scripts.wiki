@@ -20,4 +20,4 @@ reconstructions colored with cortical labels.  To run the script, first source F
   3. Output: series of .tif image files and index.html (firefox index.html to view images)
   4. Compare all images to the desikan killiany atlas
     * If cortical labels are bad: Mark poorly segmented cortical regions with "NA" (without the quotes) in BOTH CSV files
-    * If the whole subject is poorly segmented (like in the example) you can delete the subject's row from the data files or mark all of the entries in a subject's row with "NA".
+    * If the whole subject is poorly segmented you can delete the subject's row from the data files or mark all of the entries in a subject's row with "NA".
