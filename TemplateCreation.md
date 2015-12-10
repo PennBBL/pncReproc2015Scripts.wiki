@@ -64,7 +64,7 @@ The output used to be here-- /data/joy/BBL/projects/pncReproc2015/template/jifTe
 
 Next step is to make priors; this is done in several stages. 
 
-**A) JOINT LABEL FUSION**
+*A) Joint Label Fusion*
 
 Next we segmented the JIF template with ants joint label fusion using the OASIS labels.  Script is here:
 
@@ -92,6 +92,23 @@ Thus the segmented image and posteriors get made and are here:
 /data/joy/BBL/projects/pncReproc2015/template/jlfOasis/jlfLabels.nii.gz
 /data/joy/BBL/projects/pncReproc2015/template/jlfOasis/jlf_Posteriors*
 
+*B) Make priors*
 
+Next step is to take the segmeneted image from JLF, and smooth it using a 1mm kernel
 
+Also, the CSF that comes out of that segmentation is not great (doesn't include extra-parachymeal CSF) so we get another CSF prior using Atropos on the brain-extracted template image.
 
+Script that does all this is here:
+
+//data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/makePriors.sh
+
+As part of this script I also copied over the template images into this "final" directory
+
+/data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029
+
+Note that originally the UNNORMALIZED priors (prior1.nii.gz, prior2.nii.gz, etc) lived in this directory, as did the atropos output (in "kmeans") but I later moved them here to reduce confusion.
+
+/data/joy/BBL/projects/pncReproc2015/template/priorsNoNorm/
+/data/joy/BBL/projects/pncReproc2015/template/kmeans/
+
+*C) Normalize priors*
