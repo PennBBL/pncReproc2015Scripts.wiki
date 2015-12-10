@@ -1,3 +1,5 @@
+**NOTE:** Due to CFN directory re-org, around thanksgiving 2015 we moved from /data/jag/BBL to /data/joy/BBL. I have written this wiki according the the *current* directory structure ("joy"); however, all scripts reference /data/jag as that is the tree they were executed under.
+
 
 **1) Select template subject sample:**
 
@@ -55,8 +57,19 @@ Note that antsJointFusion is a bit tempermental and requires a "-g" flag prior t
 
 Look at the scripts for details. Note that you need to set a higher memory limit on qsub than default for this step; here I used 20G to be really safe.
 
+The output used to be here-- /data/joy/BBL/projects/pncReproc2015/template/jifTemplate/jifTemplate_20151021.nii.gz.
+
 
 **4) Making Priors**
+
+Next step is to make priors; this is done with ants joint label fusion using the OASIS labels.  Script is here:
+
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/jointLabelFusionOasis.sh
+
+Note that the "target" is the whole-head image from JIF made above.  The labeled images are the whole-head labeled oasis images
+
+/data/jet/grosspeople/Volumetric/SIEMENS/pipedream2014/antsMalf/data/OASIS30/Heads
+
 
 
 
