@@ -60,15 +60,37 @@ Look at the scripts for details. Note that you need to set a higher memory limit
 The output used to be here-- /data/joy/BBL/projects/pncReproc2015/template/jifTemplate/jifTemplate_20151021.nii.gz.
 
 
-**4) Making Priors**
+**4) JLF using OASIS IMAGES TO MAKE PRIORS**
 
-Next step is to make priors; this is done with ants joint label fusion using the OASIS labels.  Script is here:
+Next step is to make priors; this is done in several stages. 
+
+**A) JOINT LABEL FUSION**
+
+Next we segmented the JIF template with ants joint label fusion using the OASIS labels.  Script is here:
 
 /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/jointLabelFusionOasis.sh
 
 Note that the "target" is the whole-head image from JIF made above.  The labeled images are the whole-head labeled oasis images
 
 /data/jet/grosspeople/Volumetric/SIEMENS/pipedream2014/antsMalf/data/OASIS30/Heads
+
+The output of JLF is here:
+
+/data/joy/BBL/projects/pncReproc2015/template/jlfOasis/
+
+Note however, that the JLF wrapper (i..e, antsJointLabelFusion.sh) in the end calls antsJointFusion (JIF) and failed due to a bug.  Thus I had to call it manually at the last step.  
+
+
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/jointIntensityFusionOasis.sh
+
+Note that this script, like the JIF call for the template, makes an intermediate "command" file that gets submitted to the grid:
+
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/callJifOasis.sh
+
+Thus the segmented image and posteriors get made and are here:
+
+/data/joy/BBL/projects/pncReproc2015/template/jlfOasis/jlfLabels.nii.gz
+/data/joy/BBL/projects/pncReproc2015/template/jlfOasis/jlf_Posteriors*
 
 
 
