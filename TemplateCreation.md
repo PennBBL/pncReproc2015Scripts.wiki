@@ -100,7 +100,7 @@ Thus the segmented image and posteriors get made and are here:
 
 Next step is to take the segmeneted image from JLF, and smooth it using a 1mm kernel
 
-Also, the CSF that comes out of that segmentation is not great (doesn't include extra-parachymeal CSF) so we get another CSF prior using Atropos on the brain-extracted template image.
+Also, the CSF that comes out of that segmentation is not great (doesn't include extra-parenchymal CSF) so we get another CSF prior using Atropos on the brain-extracted template image.
 
 Script that does all this is here:
 
@@ -121,10 +121,12 @@ As the CSF prior came from k-means, and the others were smoothed JLF segmentatio
 
 Script to normalize priors is here:
 
-[rastko please add path]
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/renormPriorsWrapper.R
+
+This script is a wrapper that passes parameters to a generalised underlying script (written by the ANTslords) that does the work of renormalising Atropos and JLF priors so that they sum to 1 within the template brain mask:
+
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/template/renormalizePriorsPreserveCSF.R
 
 Final normalized priors are here:
 
 /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/priorsNormFinal
-
-[Rastko do we need the mask images in that directory?]
