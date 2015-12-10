@@ -2,7 +2,7 @@
 
 **FINAL OUTPUT IS HERE**
 Template images: /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/
-Normalized priors: [check w/ rastko]
+Normalized priors: /data/joy/BBL/projects/pncReproc2015/template/priorsNormFinal
 
 
 **1) Select template subject sample:**
@@ -116,3 +116,15 @@ Note that originally the UNNORMALIZED priors (prior1.nii.gz, prior2.nii.gz, etc)
 /data/joy/BBL/projects/pncReproc2015/template/kmeans/
 
 *C) Normalize priors*
+
+As the CSF prior came from k-means, and the others were smoothed JLF segmentations, need to normalize them so the priors add up to 1 at every voxel
+
+Script to normalize priors is here:
+
+[rastko please add path]
+
+Final normalized priors are here:
+
+/data/joy/BBL/projects/pncReproc2015/template/priorsNormFinal
+
+[Rastko do we need the mask images in that directory?]
