@@ -1,5 +1,9 @@
 **NOTE:** Due to CFN directory re-org, around thanksgiving 2015 we moved from /data/jag/BBL to /data/joy/BBL. I have written this wiki according the the *current* directory structure ("joy"); however, all scripts reference /data/jag as that is the tree they were executed under.
 
+**FINAL OUTPUT IS HERE**
+Template images: /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/
+Normalized priors: [check w/ rastko]
+
 
 **1) Select template subject sample:**
 
