@@ -44,3 +44,49 @@ Looks like the dicom_sort isn't working due to paths-- can you troubleshoot?  Am
 Note that want output to live in b0map folder
 
 /data/jag/BBL/studies/pnc/processedData//b0map/
+
+
+
+
+
+
+
+**AFGR's instructions for how he produced DICO'ed images begins down here**
+
+**1.) Create the B0 Maps**
+
+Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v4_afgr.sh
+
+Syntax: dico_b0calc_v4_afgr.sh <outputDirectoryPath> <B0MapsDirectory> <B0MapsDirectory> <rawT1> <extractedT1>
+
+Motivation: This script is performs some magic which happens to be way above AFGR's head. AFGR is currently waiting for a full explanation of DICO from Mark - where upon he will update this section. 
+
+Example Output Directory:/data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217
+
+Example Output Contents:
+99991_20111222x6217_mag1_brain.nii
+99991_20111222x6217_mag1.nii
+99991_20111222x6217_mag2.nii
+99991_20111222x6217_mask.nii
+99991_20111222x6217_rpsmap.nii
+99991_20111222x6217_shims.txt
+99991_20111222x6217_sortresult.txt
+
+**2.) Apply B0 Maps to Functional and Perfusion acquisitions**
+
+Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/applyDicoCorrectWrapper.sh
+
+Syntax: applyDicoCorrectWrapper.sh -r <rpsmaps.txt> -e <sge erroroutput path> -o <sgr output path> -l <script error output> 
+
+      -r is a list of rps maps (which is the output from dico_b0calc_v4_afgr.sh)
+
+Motivation: This script will apply the distortion correction to all of the functional and perfusion images stored in the pnc directory.
+
+Example Output Directory:/data/joy/BBL/studies/pnc/processedData/idemo/dico/99991/20111222x6217
+
+Example Output Contents:
+99991_20111222x6217_dico.nii      
+99991_20111222x6217_shims.txt
+99991_20111222x6217_shiftmap.nii
+
+Notes: Each sequence is given a dico directory, within the dico output for the specified subject a *_dico.nii image will be created - this is the corresponding sequences distortion corrected images. This script will only work for the pnc data structure at the moment. 
