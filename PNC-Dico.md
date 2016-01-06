@@ -1,4 +1,4 @@
-Example syntax [**modify**]
+__Example syntax [**modify**]
 
 Step 1.  Make B0
 
@@ -76,7 +76,7 @@ Example Output Contents:
 
 Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/applyDicoCorrectWrapper.sh
 
-Syntax: applyDicoCorrectWrapper.sh -r <rpsmaps.txt> -e <sge erroroutput path> -o <sgr output path> -l <script error output> 
+Syntax: applyDicoCorrectWrapper.sh -r _rpsmaps.txt_ -e _sgeerroroutputpath_ -o _sgroutputpath_ -l _scripterroroutput_ 
 
       -r is a list of rps maps (which is the output from dico_b0calc_v4_afgr.sh)
 
