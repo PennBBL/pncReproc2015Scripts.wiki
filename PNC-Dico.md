@@ -10,11 +10,11 @@ This will be in /BBL/studies/pnc/rawData
 
 
 Old example loop is here:
-/data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/oldExample_b0map_loop_v2.sh
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/oldExample_b0map_loop_v2.sh
 
 Calls:
 
-/data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v3.sh
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v3.sh
 
 Note example syntax
 /import/monstrum/BBL_scripts/melliott/dico_b0calc_v2.sh -xmFS2 -T $t1head -B $t1brain $s/b0map/99991_20111222x6217 [b0Series1] [b0Series2] 
@@ -24,10 +24,10 @@ Note that this does brain extraction by co-registering T1 head to bring T1 brain
 
 For T1 head, will need raw NIFTI
 
-/data/jag/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz
+/data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz
 
 For T1 Brain, you want to use the ANTsCT ouptut-- example
-/data/jag/BBL/projects/pncReproc2015/antsCT/99991/20111222x6217/ExtractedBrain0N4.nii.gz
+/data/joy/BBL/projects/pncReproc2015/antsCT/99991/20111222x6217/ExtractedBrain0N4.nii.gz
 
 Other flags: [please update with rationale after mark's talk]
 
@@ -43,7 +43,7 @@ Looks like the dicom_sort isn't working due to paths-- can you troubleshoot?  Am
 
 Note that want output to live in b0map folder
 
-/data/jag/BBL/studies/pnc/processedData//b0map/
+/data/joy/BBL/studies/pnc/processedData//b0map/
 
 
 
