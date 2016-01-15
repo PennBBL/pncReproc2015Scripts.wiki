@@ -57,7 +57,7 @@ Note that want output to live in b0map folder
 
 Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v4_afgr.sh
 
-Syntax: dico_b0calc_v4_afgr.sh <outputDirectoryPath> <B0MapsDirectory> <B0MapsDirectory> <rawT1> <extractedT1>
+Syntax: dico_b0calc_v4_afgr.sh _outputDirectoryPath_ _B0MapsDirectory_ _B0MapsDirectory_ _rawT1_ _extractedT1_
 
 Motivation: This script is performs some magic which happens to be way above AFGR's head. AFGR is currently waiting for a full explanation of DICO from Mark - where upon he will update this section. 
 
