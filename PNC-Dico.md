@@ -57,7 +57,15 @@ Note that want output to live in b0map folder
 
 Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v4_afgr.sh
 
-Syntax: dico_b0calc_v4_afgr.sh _outputDirectoryPath_ _B0MapsDirectory1_ _B0MapsDirectory2_ _rawT1_ _extractedT1_
+Syntax: dico_b0calc_v4_afgr.sh _outputDirectoryPath_ _RawB0MagnitudeMapDirectory_ _RawB0PhaseMapDirectory_ _rawT1_ _extractedT1_
+
+Example call: dico_b0calc_v4_afgr.sh \		
+   /data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217 \		
+   /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S006/ \		
+   /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S007/ \		
+   /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz \		
+   /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/99991/20111222x6217/ExtractedBrain0N4.nii.gz
+(Note that the -T and -B flags are not used in the call.)
 
 Motivation: This script is performs some magic which happens to be way above AFGR's head. AFGR is currently waiting for a full explanation of DICO from Mark - where upon he will update this section. 
 
