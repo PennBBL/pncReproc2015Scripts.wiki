@@ -72,13 +72,15 @@ Example Output Contents:
 99991_20111222x6217_shims.txt
 99991_20111222x6217_sortresult.txt
 
+AFGR used the script named runB0Calc.sh to create all of the B0 maps
+
 **2.) Apply B0 Maps to Functional and Perfusion acquisitions**
 
 Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/applyDicoCorrectWrapper.sh
 
 Syntax: applyDicoCorrectWrapper.sh -r _rpsmaps.txt_ -e _sgeerroroutputpath_ -o _sgroutputpath_ -l _scripterroroutput_ 
 
-      -r is a list of rps maps (which is the output from dico_b0calc_v4_afgr.sh)
+      -r is a list of rps maps (which is the output from dico_b0calc_v4_afgr.sh) in a text file
 
 Motivation: This script will apply the distortion correction to all of the functional and perfusion images stored in the pnc directory.
 
