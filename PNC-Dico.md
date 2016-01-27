@@ -80,6 +80,8 @@ A directory is created in /data/joy/BBL/studies/pnc/processedData/idemo/dico
 The created directory is /data/joy/BBL/studies/pnc/processedData/idemo/dico/99991/20111222x6217
 
 The contents of the directory are:
-99991_20111222x6217_dico.nii - output distortion corrected image   
+99991_20111222x6217_dico.nii - output distortion corrected image  
+ 
 99991_20111222x6217_shims.txt - ??
+
 99991_20111222x6217_shiftmap.nii - ??
