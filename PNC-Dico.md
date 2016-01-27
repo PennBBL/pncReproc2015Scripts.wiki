@@ -1,57 +1,4 @@
-__Example syntax [**modify**]
-
-Step 1.  Make B0
-
-First will have to find both magnitude and phase encoding b0 series-- magnitude is first, but may get hurt by 9/10 transition in series number (but perhaps leading zeros will make it ok).  Would check!
-
-This will be in /BBL/studies/pnc/rawData
-
-
-
-
-Old example loop is here:
-/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/oldExample_b0map_loop_v2.sh
-
-Calls:
-
-/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v3.sh
-
-Note example syntax
-/import/monstrum/BBL_scripts/melliott/dico_b0calc_v2.sh -xmFS2 -T $t1head -B $t1brain $s/b0map/99991_20111222x6217 [b0Series1] [b0Series2] 
-Note prefix of BBLID_datexScanid [can grab from path or  raw t1 nifti below]
-
-Note that this does brain extraction by co-registering T1 head to bring T1 brain to dico space and apply that as a mask. 
-
-For T1 head, will need raw NIFTI
-
-/data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz
-
-For T1 Brain, you want to use the ANTsCT ouptut-- example
-/data/joy/BBL/projects/pncReproc2015/antsCT/99991/20111222x6217/ExtractedBrain0N4.nii.gz
-
-Other flags: [please update with rationale after mark's talk]
-
-    -x  Remove spikes from the edges of the fieldmap (i.e. rpsmap.nii) (default = OFF)
-    -m  Remove mean value from resulting fieldmap (i.e. rpsmap.nii) (default = OFF)
-    -F  Force Nifti results to be RPI orientation
-    -S  Sort dicom files by series and instance number [note that this will fix the ordering of the magnitude/phase folders]
-    -2  Compute T2* map (default = OFF)
-
-/import/monstrum/BBL_scripts/melliott/dico_correct_v2.sh -n -FS -f $mag1brain ${scanid}_${s} $rpsmap $b0mask $dicomlist
-
-Looks like the dicom_sort isn't working due to paths-- can you troubleshoot?  Am flailing.   
-
-Note that want output to live in b0map folder
-
-/data/joy/BBL/studies/pnc/processedData//b0map/
-
-
-
-
-
-
-
-**AFGR's instructions for how he produced DICO'ed images begins down here**
+**Adon's instructions for how he produced DICO'ed images begins down here**
 
 **1.) Create the B0 Maps**
 
@@ -67,20 +14,39 @@ Example call: dico_b0calc_v4_afgr.sh \
    /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/99991/20111222x6217/ExtractedBrain0N4.nii.gz
 (Note that the -T and -B flags are not used in the call.)
 
-Motivation: This script is performs some magic which happens to be way above AFGR's head. AFGR is currently waiting for a full explanation of DICO from Mark - where upon he will update this section. 
+Motivation:This script is used to convert the magnitude and phase images into a distortion map in radians per second which can be used to apply the distortion correction to the images of interest. 
 
 Example Output Directory:/data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217
 
 Example Output Contents:
-99991_20111222x6217_mag1_brain.nii
-99991_20111222x6217_mag1.nii
-99991_20111222x6217_mag2.nii
-99991_20111222x6217_mask.nii
-99991_20111222x6217_rpsmap.nii
-99991_20111222x6217_shims.txt
-99991_20111222x6217_sortresult.txt
+99991_20111222x6217_mag1_brain.nii - ??
+99991_20111222x6217_mag1.nii - ??
+99991_20111222x6217_mag2.nii - ??
+99991_20111222x6217_mask.nii - ??
+99991_20111222x6217_rpsmap.nii - distortion map in radians per seconds 
+99991_20111222x6217_shims.txt - ??
+99991_20111222x6217_sortresult.txt - ??
 
-AFGR used the script named runB0Calc.sh to create all of the B0 maps
+Notes:
+
+Creation of the actual rps maps images was performed within a for loop within the script /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh
+
+Required inputs for runB0Calc.sh are a csv with the structure of:
+
+bblid,scanid,dateid
+
+Example:
+100031,3818,20100918
+100050,8309,20130810
+100056,4008,20101023
+100088,6853,20120514
+100088,8463,20130830
+
+runB0Calc.sh was called from within a for loop, the call looked like:
+
+_for i in 0{0..9} {10..43} ; do qsub /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh ${i} ; done_
+
+
 
 **2.) Apply B0 Maps to Functional and Perfusion acquisitions**
 
@@ -99,4 +65,28 @@ Example Output Contents:
 99991_20111222x6217_shims.txt
 99991_20111222x6217_shiftmap.nii
 
+Example Call: applyDicoCorrectWrapper.sh -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt
+
+The output of head -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt looks like:
+/data/joy/BBL/studies/pnc/processedData/b0map/104078/20110408x4808/104078_20110408x4808_rpsmap.nii
+/data/joy/BBL/studies/pnc/processedData/b0map/100031/20100918x3818/100031_20100918x3818_rpsmap.nii
+/data/joy/BBL/studies/pnc/processedData/b0map/103572/20101105x4067/103572_20101105x4067_rpsmap.nii
+/data/joy/BBL/studies/pnc/processedData/b0map/103572/20120913x7229/103572_20120913x7229_rpsmap.nii
+/data/joy/BBL/studies/pnc/processedData/b0map/102886/20110507x4983/102886_20110507x4983_rpsmap.nii
+
+
 Notes: Each sequence is given a dico directory, within the dico output for the specified subject a *_dico.nii image will be created - this is the corresponding sequences distortion corrected images. This script will only work for the pnc data structure at the moment. 
+
+For sequenceid: idemo 
+    bblid: 99991
+    scanid: 6217
+    dateid: 20111222 
+
+A directory is created in /data/joy/BBL/studies/pnc/processedData/idemo/dico
+
+The created directory is /data/joy/BBL/studies/pnc/processedData/idemo/dico/99991/20111222x6217
+
+The contents of the directory are:
+99991_20111222x6217_dico.nii - output distortion corrected image   
+99991_20111222x6217_shims.txt - ??
+99991_20111222x6217_shiftmap.nii - ??
