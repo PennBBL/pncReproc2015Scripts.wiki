@@ -1,4 +1,4 @@
-**Adon's instructions for how he produced DICO'ed images begins down here**
+**How Dico'ed imageds were produced**
 
 **1.) Create the B0 Maps**
 
@@ -12,13 +12,13 @@ Example call: dico_b0calc_v4_afgr.sh \
    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S007/ \		
    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz \		
    /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/99991/20111222x6217/ExtractedBrain0N4.nii.gz
-(Note that the -T and -B flags are not used in the call.)
+(Note that this script requires no flags)
 
 Motivation:This script is used to convert the magnitude and phase images into a distortion map in radians per second which can be used to apply the distortion correction to the images of interest. 
 
 Example Output Directory:/data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217
 
-Example Output Contents:
+Example Output Contents and explanation of what they are:
 99991_20111222x6217_mag1_brain.nii - ??
 99991_20111222x6217_mag1.nii - ??
 99991_20111222x6217_mag2.nii - ??
@@ -58,16 +58,9 @@ Syntax: applyDicoCorrectWrapper.sh -r _rpsmaps.txt_ -e _sgeerroroutputpath_ -o _
 
 Motivation: This script will apply the distortion correction to all of the functional and perfusion images stored in the pnc directory.
 
-Example Output Directory:/data/joy/BBL/studies/pnc/processedData/idemo/dico/99991/20111222x6217
+Example Call: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/applyDicoCorrectWrapper.sh -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt
 
-Example Output Contents:
-99991_20111222x6217_dico.nii      
-99991_20111222x6217_shims.txt
-99991_20111222x6217_shiftmap.nii
-
-Example Call: applyDicoCorrectWrapper.sh -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt
-
-The output of head -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt looks like:
+The output of head /home/arosen/dicoFunctionTesting/data/allB0MapList.txt looks like:
 /data/joy/BBL/studies/pnc/processedData/b0map/104078/20110408x4808/104078_20110408x4808_rpsmap.nii
 /data/joy/BBL/studies/pnc/processedData/b0map/100031/20100918x3818/100031_20100918x3818_rpsmap.nii
 /data/joy/BBL/studies/pnc/processedData/b0map/103572/20101105x4067/103572_20101105x4067_rpsmap.nii
