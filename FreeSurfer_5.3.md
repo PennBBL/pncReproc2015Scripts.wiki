@@ -37,6 +37,20 @@ The code is broken down into six main sections:
   * ROI-Raw cortical thickness
   * ROI- laterality thickness difference
 
+### Output:
+
+1) FreeSurfer
+
+ * FreeSurfer data for each subject 
+  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
+
+ * Log files of FreeSurfer processing for each subject ****FIX****
+  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
+
+2) QA 
+
+ * Aseg stats 
+
 ***
 
 ### Set necessary variables
