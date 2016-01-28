@@ -10,7 +10,7 @@ After running the FreeSurfer longitudinal pipeline, discovered that much of the 
 * wrapper script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
   * calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
 
-**Steps:** 
+The code is broken down into three main sections:
  * Set necessary FreeSurfer variables
  * Check for existing FreeSurfer data
  * Run FreeSurfer 5.3 on individuals without FreeSurfer data
@@ -19,7 +19,7 @@ After running the FreeSurfer longitudinal pipeline, discovered that much of the 
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
   * also calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
 
-**Steps:**
+The code is broken down into six main sections:
  * Create subcortical volume segmentation csv - aseg stats
  * Create parcellation csv's (for volume, thickness and area) - aparc stats
  * Create mean QA data charts (thickness and surface area charts)
