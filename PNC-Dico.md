@@ -37,7 +37,6 @@ Example Output Contents and explanation of what they are:
     99991_20111222x6217_shims.txt - ??
     99991_20111222x6217_sortresult.txt - ??
 
-![](https://saturn.uphs.upenn.edu/Documents/mediawiki/images/6/61/Screen_Shot_2016-01-29_at_2.36.52_PM.png)
 
 **1.1) Calling the dico calc script**
 
