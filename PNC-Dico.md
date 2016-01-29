@@ -1,4 +1,8 @@
-**How Dico'ed imageds were produced**
+### How Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created 
+
+General Overview: Distortion correction is applied to images in order to address issues with areas of the brain near cavity's such as the frontal orbital areas. The proximity to the air creates some issues with the raw images. Applying distortion correction seeks to correct these issues.
+
+General workflow: 
 
 **1.) Create the B0 Maps**
 
