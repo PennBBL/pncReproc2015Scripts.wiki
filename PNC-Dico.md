@@ -1,8 +1,6 @@
 ### How Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created 
 
-General Overview: Distortion correction is applied to images in order to address issues with areas of the brain near cavity's such as the frontal orbital areas. The proximity to the air creates some issues with the raw images. Applying distortion correction seeks to correct these issues.
-
-General workflow: 
+General Overview: Distortion correction is applied to images in order to address issues with areas of the brain near cavity's such as the frontal orbital areas. The proximity to the air creates some issues with the raw images. Applying distortion correction seeks to correct these issues. In order to apply the distortion correction a B0 map must first be created, and then the B0 map will be applied to the modality of choice. 
 
 **1.) Create the B0 Maps**
 
@@ -10,28 +8,38 @@ Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/di
 
 Syntax: dico_b0calc_v4_afgr.sh _outputDirectoryPath_ _RawB0MagnitudeMapDirectory_ _RawB0PhaseMapDirectory_ _rawT1_ _extractedT1_
 
-Example call: dico_b0calc_v4_afgr.sh \		
-   /data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217 \		
-   /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S006/ \		
-   /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S007/ \		
-   /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz \		
-   /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/99991/20111222x6217/ExtractedBrain0N4.nii.gz
-(Note that this script requires no flags)
+Example call:
+
+
+
+    dico_b0calc_v4_afgr.sh \		
+    /data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217 \		
+    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S006/ \		
+    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S007/ \		
+    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz \		
+    /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/99991/20111222x6217/ExtractedBrain0N4.nii.gz
+
+**(Note that this script requires no flags)
 
 Motivation:This script is used to convert the magnitude and phase images into a distortion map in radians per second which can be used to apply the distortion correction to the images of interest. 
 
-Example Output Directory:/data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217
+
+Example Output Directory:
+    /data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217
 
 Example Output Contents and explanation of what they are:
-99991_20111222x6217_mag1_brain.nii - ??
-99991_20111222x6217_mag1.nii - ??
-99991_20111222x6217_mag2.nii - ??
-99991_20111222x6217_mask.nii - ??
-99991_20111222x6217_rpsmap.nii - distortion map in radians per seconds 
-99991_20111222x6217_shims.txt - ??
-99991_20111222x6217_sortresult.txt - ??
 
-Notes:
+    99991_20111222x6217_mag1_brain.nii - ??
+    
+
+    99991_20111222x6217_mag1.nii - ??
+    99991_20111222x6217_mag2.nii - ??
+    99991_20111222x6217_mask.nii - ??
+    99991_20111222x6217_rpsmap.nii - distortion map in radians per seconds 
+    99991_20111222x6217_shims.txt - ??
+    99991_20111222x6217_sortresult.txt - ??
+
+**1.1) Calling the dico calc script**
 
 Creation of the actual rps maps images was performed within a for loop within the script /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh
 
