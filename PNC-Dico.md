@@ -37,6 +37,7 @@ Example Output Contents and explanation of what they are:
     99991_20111222x6217_shims.txt - ??
     99991_20111222x6217_sortresult.txt - ??
 
+![Example of coronal plane image of the mag1 image](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.42%20PM.png)
 
 **1.1) Calling the dico calc script**
 
