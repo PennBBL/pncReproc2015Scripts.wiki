@@ -30,7 +30,7 @@ Example Output Directory:
 Example Output Contents and explanation of what they are:
 
     99991_20111222x6217_mag1_brain.nii - ??
-    
+    ![](https://saturn.uphs.upenn.edu/Documents/mediawiki/index.php/File:Screen_Shot_2016-01-29_at_2.36.52_PM.png)
 
     99991_20111222x6217_mag1.nii - ??
     99991_20111222x6217_mag2.nii - ??
