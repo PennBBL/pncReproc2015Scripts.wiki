@@ -1,8 +1,8 @@
-### How Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created 
+# How Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created 
 
 General Overview: Distortion correction is applied to images in order to address issues with areas of the brain near cavity's such as the frontal orbital areas. The proximity to the air creates some issues with the raw images. Applying distortion correction seeks to correct these issues. In order to apply the distortion correction a B0 map must first be created, and then the B0 map will be applied to the modality of choice. 
 
-**1.) Create the B0 Maps**
+##1.) Create the B0 Maps**
 
 Script to Use: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dico_b0calc_v4_afgr.sh
 
@@ -37,9 +37,38 @@ Example Output Contents and explanation of what they are:
     99991_20111222x6217_shims.txt - ??
     99991_20111222x6217_sortresult.txt - ??
 
-![Example of coronal plane image of the mag1 image](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.42%20PM.png)
+###Example Images
+**mag1_brain.nii example images**
 
-**1.1) Calling the dico calc script**
+![Coronal Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1Brain/Screen%20Shot%202016-01-29%20at%202.47.00%20PM.png)
+![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1Brain/Screen%20Shot%202016-01-29%20at%202.47.04%20PM.png)
+![Axial Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1Brain/Screen%20Shot%202016-01-29%20at%202.47.09%20PM.png)
+
+
+**mag1.nii example images**
+
+![Coronal Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.42%20PM.png)
+![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.48%20PM.png)
+![Axial Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.52%20PM.png)
+
+**mag2.nii example images**
+
+![Coronal Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag2/Screen%20Shot%202016-01-29%20at%202.50.01%20PM.png)
+![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag2/Screen%20Shot%202016-01-29%20at%202.50.03%20PM.png)
+![Axial Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mag2/Screen%20Shot%202016-01-29%20at%202.50.06%20PM.png)
+
+**mask.nii example images**
+
+![Coronal Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mask/Screen%20Shot%202016-01-29%20at%202.50.52%20PM.png)
+![Sagital Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mask/Screen%20Shot%202016-01-29%20at%202.50.54%20PM.png)
+![Axial Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mask/Screen%20Shot%202016-01-29%20at%202.50.56%20PM.png)
+
+**rpsmap.nii example image**
+
+![Coronal Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.27%20PM.png)
+![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.30%20PM.png)
+![Axial Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.33%20PM.png)
+##1.1) Calling the dico calc script**
 
 Creation of the actual rps maps images was performed within a for loop within the script /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh
 
