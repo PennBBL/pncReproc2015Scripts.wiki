@@ -68,24 +68,31 @@ Example Output Contents and explanation of what they are:
 ![Coronal Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.27%20PM.png)
 ![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.30%20PM.png)
 ![Axial Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.33%20PM.png)
-##1.1) Calling the dico calc script**
 
-Creation of the actual rps maps images was performed within a for loop within the script /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh
+##1.1) Job Submission for Create B0 Maps**
+
+The creation of the rps images, which is performed by dico_b0calc_v4_afgr.sh was called from within a for loop. This for loop can be found within /data/joy/BBL/projects/pncReproc2015/dico/runB0Calc.sh
+
+
+
 
 Required inputs for runB0Calc.sh are a csv with the structure of:
 
 bblid,scanid,dateid
 
 Example:
-100031,3818,20100918
-100050,8309,20130810
-100056,4008,20101023
-100088,6853,20120514
+
+100031,3818,20100918 \
+100050,8309,20130810 \
+100056,4008,20101023 \
+100088,6853,20120514 \
 100088,8463,20130830
 
 runB0Calc.sh was called from within a for loop, the call looked like:
 
-_for i in 0{0..9} {10..43} ; do qsub /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh ${i} ; done_
+    for i in 0{0..9} {10..43} ; do 
+      qsub /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh ${i} ; 
+    done
 
 
 
@@ -126,3 +133,5 @@ The contents of the directory are:
 99991_20111222x6217_shims.txt - ??
 
 99991_20111222x6217_shiftmap.nii - ??
+
+
