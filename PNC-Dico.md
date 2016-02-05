@@ -166,4 +166,16 @@ Script Brief: This script is essentially a wrapper for /data/joy/BBL/application
 5.) The rps mask image from the output of _dico_b0calc_v4_afgr.sh_  
 6.) The raw nifti 4d image input  
  
+##3.) Auditing the output of steps 1 and 2
+
+To Audit B0 Output:
+
+    /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/dicoCorrectWrapperAudit.sh  
+
+Execution Explanation: This script is used to check for the existence of raw and output files, if the raw files exists and the output files. It will check for the raw, as well as any output if raw exists but no output does then it will return an error status flag. The error status flag exists in the form of a number which can be found on the output csv. The csv is written the the user who executes the scripts home directory. The error codes can be found below:  
+1 = B0 dicom directories exist but no rps map image exists.  
+2 = Error with rest bold dico creation  
+3 = Error with PCASL dico creation  
+4 = Error with iDemo dico creation  
+5 = Error with frac2back dico creation  
  
