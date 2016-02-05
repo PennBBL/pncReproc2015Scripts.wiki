@@ -36,11 +36,11 @@ After these are completed _runB0Calc.sh_ then calls _dico_b0calc_v4_afgr.sh_ whi
 
 To execute the creation of a individual subjects B0 maps:
 
-    dico_b0calc_v4_afgr.sh \		
-    /data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217 \		
-    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S006/ \		
-    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S007/ \		
-    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz \		
+    dico_b0calc_v4_afgr.sh  		
+    /data/joy/BBL/studies/pnc/processedData/b0map/99991/20111222x6217  	
+    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S006/  		
+    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/B0MAP_S007/  		
+    /data/joy/BBL/studies/pnc/rawData/99991/20111222x6217/mprage/99991_20111222x6217_t1.nii.gz  		
     /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/99991/20111222x6217/ExtractedBrain0N4.nii.gz
 
 **(Note that this script requires no flags)
