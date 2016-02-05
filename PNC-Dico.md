@@ -2,7 +2,7 @@
 
 General Overview: Distortion correction is applied to images in order to address issues with areas of the brain near cavity's such as the frontal orbital areas. The proximity to the air creates some issues with the raw images. Applying distortion correction seeks to correct these issues. In order to apply the distortion correction a B0 map must first be created, and then the B0 map will be applied to the modality of choice. 
 
-##1.) Create the B0 Maps**
+##1.) Create the B0 Maps
 
 To Execute Creation of B0 Maps for all PNC subjects:
 
@@ -100,19 +100,47 @@ To Apply B0 Maps to Images:
     applyDicoCorrectWrapper.sh -r rpsmaps.txt -e /sge/erroroutputpath/ -o /sgeoutputpath/ -l /script/erroroutput/ 
 
       
-Explanation of Execution: _applyDicoCorrectWrapper_ is a script which will take the rps maps, from the output of _
+Explanation of Execution: _applyDicoCorrectWrapper_ is a script which will take the rps maps, from the output of _dico_b0calc_v4_afgr.sh_ and apply the distortion correction to the ASL and functional images based on the rps map image. This script is very specific and will only work for pnc images and requires a very strict directory structure. 
 
-Example Call: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/applyDicoCorrectWrapper.sh -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt
+The call that created all of dico'ed images for all of the pnc images can be seen below:
 
-The output of head /home/arosen/dicoFunctionTesting/data/allB0MapList.txt looks like:
-/data/joy/BBL/studies/pnc/processedData/b0map/104078/20110408x4808/104078_20110408x4808_rpsmap.nii
-/data/joy/BBL/studies/pnc/processedData/b0map/100031/20100918x3818/100031_20100918x3818_rpsmap.nii
-/data/joy/BBL/studies/pnc/processedData/b0map/103572/20101105x4067/103572_20101105x4067_rpsmap.nii
-/data/joy/BBL/studies/pnc/processedData/b0map/103572/20120913x7229/103572_20120913x7229_rpsmap.nii
-/data/joy/BBL/studies/pnc/processedData/b0map/102886/20110507x4983/102886_20110507x4983_rpsmap.nii
+    applyDicoCorrectWrapper.sh -r ~/dicoFunctionTesting/data/allB0MapList.txt -l /home/arosen/dicoFunctionTesting/reports/
+
+The -r is the only required input for this script to operate, the corresponding input is a .txt file with the full path of the rpsmap images, an example of what some of these look like in the text file can be found below.
+
+    /data/joy/BBL/studies/pnc/processedData/b0map/104078/20110408x4808/104078_20110408x4808_rpsmap.nii  
+    /data/joy/BBL/studies/pnc/processedData/b0map/100031/20100918x3818/100031_20100918x3818_rpsmap.nii  
+    /data/joy/BBL/studies/pnc/processedData/b0map/103572/20101105x4067/103572_20101105x4067_rpsmap.nii  
+    /data/joy/BBL/studies/pnc/processedData/b0map/103572/20120913x7229/103572_20120913x7229_rpsmap.nii  
+    /data/joy/BBL/studies/pnc/processedData/b0map/102886/20110507x4983/102886_20110507x4983_rpsmap.nii  
+
+The script will take the raw 4d image for each of the following sequences, ASL, iDemo, frac2back, and restbold. Below are examples of what one time point of the raw series looks like.
+
+#### Example Raw Images
+
+**ASL Image**
+
+**iDemo Image**
+
+**frac2back Image**
+
+**restbold**
+
+After the distortion correction is applied the images will then look similar to what can be found below:
+
+#### Example Dico'ed Image:
+
+**ASL Image**
+
+**iDemo Image**
+
+**frac2back Image**
+
+**restbold**
 
 
-Notes: Each sequence is given a dico directory, within the dico output for the specified subject a *_dico.nii image will be created - this is the corresponding sequences distortion corrected images. This script will only work for the pnc data structure at the moment. 
+Each sequence is given it's own dico output directory, an example for how to iDemo images are stored and the output of the script can be found below.
+
 
 For sequenceid: idemo 
     bblid: 99991
@@ -130,4 +158,12 @@ The contents of the directory are:
 
 99991_20111222x6217_shiftmap.nii - ??
 
-
+Script Brief: This script is essentially a wrapper for /data/joy/BBL/applications/scripts/bin/dico_correct_v2.sh. The script essentially checks for raw file existence, and if the file is found it will then submit a qsub command for dico_correct_v2.sh with all of the required inputs. Required inputs include:  
+1.) An Example dicom: A example dicom is required for each scan series type: ASL, iDemo, frac2back, and restbold all have example dicoms which can be found @ /data/joy/BBL/projects/pncReproc2015/exampleDicoms.  
+2.)The mag image, this is another output from the _dico_b0calc_v4_afgr.sh_ script, the output is the image with the mag1.nii suffix.  
+3.) The output directory  
+4.) The rps image, from the output of _dico_b0calc_v4_afgr.sh_  
+5.) The rps mask image from the output of _dico_b0calc_v4_afgr.sh_  
+6.) The raw nifti 4d image input  
+ 
+ 
