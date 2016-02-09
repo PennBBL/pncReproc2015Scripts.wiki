@@ -92,6 +92,21 @@ Example Output Contents and explanation of what they are:
 
 ![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/rpsmap/Screen%20Shot%202016-01-29%20at%202.51.30%20PM.png)
 
+**Notes about dico_b0calc_v4_afgr.sh creation**
+
+A new version of dico_b0calc_v3.sh was created because getopts was having issues with the version of bash on chead. To work around this is, afgr created a new version of dico_b0calc which did not require any input flags, this means that both the inputs are hard coded, as well as the execution options. The hard coded options are 
+    
+    EXECDIR="/data/joy/BBL/applications/scripts/bin/"  
+    dcmfiles=( `ls ${1}/*.dcm ${2}/*.dcm` )  
+    ndcm=${#dcmfiles[@]}  
+    t1whole=${3}  
+    t1brain=${4}  
+    do_skullstrip=1  	
+    do_demean=1              
+    do_despike=1         
+    force_RPI=1  
+    do_filesort=1   
+
 
 ## 2.) Apply B0 Maps to Functional and Perfusion acquisitions ##
 
