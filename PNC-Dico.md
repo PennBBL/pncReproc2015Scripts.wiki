@@ -116,27 +116,14 @@ The -r is the only required input for this script to operate, the corresponding 
 
 The script will take the raw 4d image for each of the following sequences, ASL, iDemo, frac2back, and restbold. Below are examples of what one time point of the raw series looks like.
 
-#### Example Raw Images
+#### Example Difference Between Raw And Dico'ed Images for frac2back
 
-**ASL Image**
-
-**iDemo Image**
 
 **frac2back Image**
 ![Dico and Non-DIco'ed Images] (https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/dicoExampleDiff/output_so4Mxw.gif)
-**restbold**
 
-After the distortion correction is applied the images will then look similar to what can be found below:
 
-#### Example Dico'ed Image:
 
-**ASL Image**
-
-**iDemo Image**
-
-**frac2back Image**
-
-**restbold**
 
 
 Each sequence is given it's own dico output directory, an example for how to iDemo images are stored and the output of the script can be found below.
