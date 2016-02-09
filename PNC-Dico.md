@@ -123,7 +123,7 @@ The script will take the raw 4d image for each of the following sequences, ASL, 
 **iDemo Image**
 
 **frac2back Image**
-
+![Dico and Non-DIco'ed Images] (https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/output_so4Mxw.gif)
 **restbold**
 
 After the distortion correction is applied the images will then look similar to what can be found below:
