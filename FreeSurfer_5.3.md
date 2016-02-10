@@ -20,9 +20,10 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
 
-Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into six main sections:
+Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
  * Create subcortical volume segmentation csv - aseg stats
  * Create mean QA data charts (thickness and surface area charts)
+ * Create parcellation csv's - aparc stats
  * Create CNR and Euler Numbers csv's 
  * Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers) **FIX**
  * Create SNR csv
@@ -158,7 +159,12 @@ qcache is also a target for make, eg. recon-all -make qcache
    * Checks for the subject's right and left aparc.stats files 
    * If those files don't exist it prints "no rh/lh.aparc.stats file for bblid/datexscanid" 
    * If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all
-   * It outputs this data into a table (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement thickness/area].csv) where each row is a subject and each column is a thickness, or area. 
+   * It outputs this data into a table /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/[$bblid]/[$datexscanid]/bilateral.meanthickness.totalarea.csv 
+
+**Create parcellation csv's - aparc stats**
+ * Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area)
+ * **Note:** subject's without aparc stats files are skipped using the --skip flag
+ * Outputs this parcelation data into 6 tables in /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/[$bblid]/[$datexscanid]/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv)
 
 **Create CNR and Euler Numbers csv's**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
@@ -180,9 +186,11 @@ qcache is also a target for make, eg. recon-all -make qcache
      * **Note:** mris_euler must be run with script -c preceeding it so that the output can be put into a file
    * Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)
 
-**Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)**
-
 **Create SNR csv**
+ 
+
+
+**Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)**
 
 **Flag subjects based on whether they are an outlier (>2sd) in any of the following fields**
      + mean thickness
