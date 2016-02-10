@@ -162,14 +162,14 @@ qcache is also a target for make, eg. recon-all -make qcache
 
 **Create CNR and Euler Numbers csv's**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
-  * Requires:
-    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+ * Requires:
+   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)
      * subject specific surf directory (surf)
      * subject specific mri directory (mri)
      * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)
-  * Steps:
+ * Steps:
    * Sets variables based on those passed by wrapper script
    * Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
    * Loops through subjects and pulls bblid and scanid from slist
