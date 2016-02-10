@@ -40,7 +40,7 @@ The code is broken down into six main sections:
 
 ### Output:
 
-1) FreeSurfer
+1) FreeSurfer scripts
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
@@ -53,7 +53,7 @@ The code is broken down into six main sections:
  * Right hemisphere Euler number csv
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
 
-2) QA (across subjects)
+2) QA scripts (across subjects output)
  * Aseg stats 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
