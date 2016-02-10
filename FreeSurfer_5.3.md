@@ -21,7 +21,7 @@ The code is broken down into three main sections:
 
 The code is broken down into six main sections:
  * Create subcortical volume segmentation csv - aseg stats
- * Create parcellation csv's (for volume, thickness and area) - aparc stats
+ * Create parcellation csv's (for volume, thickness, and area) - aparc stats
  * Create mean QA data charts (thickness and surface area charts)
  * Create CNR and Euler Numbers csvs
  * Create SNR csv
