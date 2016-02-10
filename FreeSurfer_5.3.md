@@ -146,12 +146,13 @@ qcache is also a target for make, eg. recon-all -make qcache
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)
   * Steps:
-   * Checks to make sure that the aparc.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats) 
-
- 
-   * aparcstats2table for each hemisphere and each measurement (cortical thickness, volume, surface area) is then run which takes each subject's aparc stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3), thickness, or area. 
-  * **Note:** if a subject is missing their aparc file then that subject is skipped (using the --skip argument to aparcstats2table).
-   * The output tables are output to /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv
+   * Checks to make sure that the aparc.stats csv does not exist for that, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats)
+   * Sets variables based on those passed by wrapper script
+   * Loops through subjects and pulls bblid and scanid from slist
+   * Checks for the subject's right and left aparc.stats files 
+   * If those files don't exist it prints "no rh/lh.aparc.stats file for bblid/datexscanid" 
+   * If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all
+   * It outputs this data into a table (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement thickness/area].csv) where each row is a subject and each column is a thickness, or area. 
 
 **Create mean QA data charts (thickness and surface area charts)**
 
