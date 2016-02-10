@@ -97,7 +97,7 @@ Example Output Contents and explanation of what they are:
 
 **Notes about dico_b0calc_v4_afgr.sh creation**
 
-A new version of dico_b0calc_v3.sh was created because getopts was having issues with the version of bash on chead. To work around this is, afgr created a new version of dico_b0calc which did not require any input flags, this means that both the inputs are hard coded, as well as the execution options. The hard coded options are 
+A new version of dico_b0calc_v3.sh was created because of issues with melliot's V3 variable reading issues. AFGR presumes  this is because of some getopt differences with the bash version on chead. To work around this is, afgr created a new version of dico_b0calc which did not require any input flags, this means that both the inputs are hard coded, as well as the execution options. The hard coded options that afgr changed can be found below.
     
     EXECDIR="/data/joy/BBL/applications/scripts/bin/"  
     dcmfiles=( `ls ${1}/*.dcm ${2}/*.dcm` )  
@@ -113,12 +113,12 @@ A new version of dico_b0calc_v3.sh was created because getopts was having issues
 
 ## 2.) Apply B0 Maps to Functional and Perfusion acquisitions ##
 
-To Apply B0 Maps to Images:
+To Apply B0 Maps to PNC Images********:
 
     applyDicoCorrectWrapper.sh -r rpsmaps.txt -e /sge/erroroutputpath/ -o /sgeoutputpath/ -l /script/erroroutput/ 
 
       
-Explanation of Execution: _applyDicoCorrectWrapper_ is a script which will take the rps maps, from the output of _dico_b0calc_v4_afgr.sh_ and apply the distortion correction to the ASL and functional images based on the rps map image. This script is very specific and will only work for pnc images and requires a very strict directory structure. 
+Explanation of Execution: _applyDicoCorrectWrapper_ is a script which will take the rps maps, from the output of _dico_b0calc_v4_afgr.sh_ and apply the distortion correction to the ASL and functional images based on the rps map image. This script is very specific and **will only work for pnc images and requires a very strict directory structure**. 
 
 The call that created all of dico'ed images for all of the pnc images can be seen below:
 
