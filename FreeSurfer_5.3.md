@@ -138,7 +138,7 @@ qcache is also a target for make, eg. recon-all -make qcache
    * It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). **Note:** if a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).
    * The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv
 
-  2) Create parcellation csv's (for volume, thickness and area) - aparc stats
+**Create parcellation csv's (for volume, thickness, and area) - aparc stats**
    * Checks to make sure that the aparc.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats) 
    * Runs the /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh script passing it the arguments subject list (slist) and subject bblid specific directory (SUBJECTS_DIR). This script does the following:
      + takes the arguments from the wrapper script (QA.sh) and checks if the subject specific 
@@ -148,13 +148,15 @@ qcache is also a target for make, eg. recon-all -make qcache
    * aparcstats2table for each hemisphere and each measurement (cortical thickness, volume, surface area) is then run which takes each subject's aparc stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3), thickness, or area. **Note:** if a subject is missing their aparc file then that subject is skipped (using the --skip argument to aparcstats2table).
    * The output tables are output to /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv
 
-  3) Create mean QA data charts (thickness and surface area charts)
+**Create mean QA data charts (thickness and surface area charts)**
 
-  4) Create CNR and Euler Numbers csvs
+**Create CNR and Euler Numbers csv's**
 
-  5) Create SNR csv
+**Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)**
 
-  6) Flag subjects based on whether they are an outlier (>2sd) in any of the following fields:
+**Create SNR csv**
+
+**Flag subjects based on whether they are an outlier (>2sd) in any of the following fields**
      + mean thickness
      + total surface area
      + Cortical volume
@@ -165,9 +167,6 @@ qcache is also a target for make, eg. recon-all -make qcache
      + ROI-Raw cortical thickness
      + ROI- laterality thickness difference
   * Note: For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
-
-
-
 
 
 
