@@ -113,7 +113,7 @@ A new version of dico_b0calc_v3.sh was created because of issues with melliot's 
 
 ## 2.) Apply B0 Maps to Functional and Perfusion acquisitions ##
 
-To Apply B0 Maps to PNC Images********:
+To Apply B0 Maps to PNC Images:
 
     applyDicoCorrectWrapper.sh -r rpsmaps.txt -e /sge/erroroutputpath/ -o /sgeoutputpath/ -l /script/erroroutput/ 
 
