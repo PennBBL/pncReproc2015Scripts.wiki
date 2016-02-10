@@ -44,16 +44,12 @@ The code is broken down into six main sections:
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
-
  * Log files of FreeSurfer processing for each subject ****FIX****
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
-
  * CNR csv
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
-
  * Left hemisphere Euler number csv
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
- 
 * Right hemisphere Euler number csv
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
 
