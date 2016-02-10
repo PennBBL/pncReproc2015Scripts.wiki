@@ -74,21 +74,32 @@ The code is broken down into six main sections:
 
 ***
 
-### FreeSurfer scripts steps
+### FreeSurfer scripts steps:
 
-**Set necessary variables**
+**Set necessary variables and check for existing FreeSurfer data**
 
-* /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh
-* This script created by MQ on 10/13/15 requires the FreeSurfer output directory (SUBJECTS_DIR), list of subjects (slist) (in the form of a wildcard ls statement in the subjects directory), and log directory (logs). It then does the following:
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh
+* Created by MQ on 10/13/15
+* Requires:
+  * FreeSurfer output directory (SUBJECTS_DIR)
+  * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)
+  * log directory (logs)
+  * MPRAGE nifti (infile)
+*  Steps:
  + loops through each subject, and creates variables for the bblid (bblid) and subject id (subjid) (unique to timepoint, in the form of datexscanid)
  + locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this
  + creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR). **Note:** For GO1, GO2, and GO3 FreeSurfer processing the SUBJECTS_DIR is unique to each subject but not to each timepoint. This SUBJECTS_DIR changes for each subject bblid, as per the directory structure set up on CFN (bblid/datexscanid). Previous projects and runs of Freesurfer elsewhere have maintained the same SUBJECTS_DIR for each subject.
  + checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement "*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*" and moves on to the next subject. If the surfpath is empty, then the log directory (logs), raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.
 
-2) Run FreeSurfer version 5.3
+**Run FreeSurfer version 5.3**
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
-* This script (which runs on the grid) created by MQ on 10/9/15 requires the arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh which are described above. It also requires that FreeSurfer version specific environments be specified for FREESURFER_HOME and PERL5LIB. It then does the following:
- + loops through each subject and creates variables from the arguments passed to the script 1) MPRAGE raw nifti (infile), 2) SUBJECTS_DIR (subject (bblid) specific output directory), and 3) subject/timepoint unique id (subjid).
+* Created by MQ on 10/9/15 
+* **Note:** runs on sge and each subject takes approximately 16-24 hours to run this FreeSurfer process
+* Requires:
+  * arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh (MPRAGE raw nifti (infile), SUBJECTS_DIR (subject (bblid) specific output directory), and subject/timepoint unique id (subjid))
+  * FreeSurfer version specific environments (FREESURFER_HOME and PERL5LIB)
+* Steps:
+ + loops through each subject and creates variables from the arguments passed to the script.
  + runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)
  + runs recon-all -all -qcache (all standard FreeSurfer processing) on each subject/timepoint. 
    + -qcache argument usage from recon-all --help
@@ -106,7 +117,6 @@ specifying a directory other than the default of surf. Another option is
 specifying a common-space target other than fsaverage (the default).
 qcache is also a target for make, eg. recon-all -make qcache
 See also: http://surfer.nmr.mgh.harvard.edu/fswiki/Qdec
-* **Note:** each subject takes approximately 16-24 hours to run this FreeSurfer process
 
 ***
 
