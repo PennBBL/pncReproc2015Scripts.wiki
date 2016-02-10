@@ -132,7 +132,7 @@ The -r is the only required input for this script to operate, the corresponding 
     /data/joy/BBL/studies/pnc/processedData/b0map/103572/20120913x7229/103572_20120913x7229_rpsmap.nii  
     /data/joy/BBL/studies/pnc/processedData/b0map/102886/20110507x4983/102886_20110507x4983_rpsmap.nii  
 
-The script will take the raw 4d image for each of the following sequences, ASL, iDemo, frac2back, and restbold. Below are examples of what one time point of the raw series looks like.
+The script will take the raw 4d image for each of the following sequences, ASL, iDemo, frac2back, and restbold, and apply the correction. Below are examples of what one time point of the raw series looks like.
 
 #### Example Difference Between Raw And Dico'ed Images for frac2back
 
