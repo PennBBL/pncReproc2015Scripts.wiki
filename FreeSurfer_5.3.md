@@ -23,7 +23,8 @@ The code is broken down into six main sections:
  * Create subcortical volume segmentation csv - aseg stats
  * Create parcellation csv's (for volume, thickness, and area) - aparc stats
  * Create mean QA data charts (thickness and surface area charts)
- * Create CNR and Euler Numbers csv's
+ * Create CNR and Euler Numbers csv's 
+ * Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers) **FIX**
  * Create SNR csv
  * Flag subjects based on whether they are an outlier (>2 SD) on at least one of the following measures:
   * Mean thickness
@@ -41,15 +42,31 @@ The code is broken down into six main sections:
 
 1) FreeSurfer
 
- * FreeSurfer data for each subject 
+ * FreeSurfer data for each subject (mri, stats, surf, label)
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
 
  * Log files of FreeSurfer processing for each subject ****FIX****
   * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
 
-2) QA 
+ * CNR csv
+  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
 
- * Aseg stats 
+ * Left hemisphere Euler number csv
+  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
+ 
+* Right hemisphere Euler number csv
+  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
+
+2) QA (across subjects)
+ * Aseg stats /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
+ * Mean thickness and total area  /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
+ * Left hemisphere thickness /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.thickness.csv
+* Right hemisphere thickness /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.thickness.csv
+* Left hemisphere volume /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.volume.csv
+* Right hemisphere volume /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.volume.csv
+* CNR and Euler number flags /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv
+* Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
+
 
 ***
 
