@@ -162,14 +162,14 @@ qcache is also a target for make, eg. recon-all -make qcache
 
 **Create CNR and Euler Numbers csv's**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
- * Requires:
+* Requires:
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)
      * subject specific surf directory (surf)
      * subject specific mri directory (mri)
      * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)
- * Steps:
+* Steps:
    * Sets variables based on those passed by wrapper script
    * Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
    * Loops through subjects and pulls bblid and scanid from slist
@@ -177,7 +177,7 @@ qcache is also a target for make, eg. recon-all -make qcache
    * Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)
    * Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)
    * Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)
-    * **Note:** mris_euler must be run with script -c preceeding it so that the output can be put into a file
+     * **Note:** mris_euler must be run with script -c preceeding it so that the output can be put into a file
    * Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)
 
 **Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)**
