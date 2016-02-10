@@ -4,7 +4,7 @@
 
 After running the FreeSurfer longitudinal pipeline, it was discovered that much of the Go1 5.0 data was overwritten with version 5.3; thus leaving 25% of the sample with a different version. Does not impact Vandekar 2015 (analyses completed before this was done), but did impact ongoing work. GO1 FreeSurfer data had to be reprocessed so all subjects were processed with the same version.
 
-### Scripts:
+### Scripts Overview:
 
 1) FreeSurfer
 * wrapper script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
@@ -74,7 +74,9 @@ The code is broken down into six main sections:
 
 ***
 
-### Set necessary variables
+### FreeSurfer scripts steps
+
+**Set necessary variables**
 
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh
 * This script created by MQ on 10/13/15 requires the FreeSurfer output directory (SUBJECTS_DIR), list of subjects (slist) (in the form of a wildcard ls statement in the subjects directory), and log directory (logs). It then does the following:
