@@ -122,7 +122,7 @@ Explanation of Execution: _applyDicoCorrectWrapper_ is a script which will take 
 
 The call that created all of dico'ed images for all of the pnc images can be seen below:
 
-    applyDicoCorrectWrapper.sh -r ~/dicoFunctionTesting/data/allB0MapList.txt -l /home/arosen/dicoFunctionTesting/reports/
+    applyDicoCorrectWrapper.sh -r /home/arosen/dicoFunctionTesting/data/allB0MapList.txt -l /home/arosen/dicoFunctionTesting/reports/
 
 The -r is the only required input for this script to operate, the corresponding input is a .txt file with the full path of the rpsmap images, an example of what some of these look like in the text file can be found below.
 
