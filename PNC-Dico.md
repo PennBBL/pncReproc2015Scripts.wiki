@@ -10,7 +10,7 @@ To Execute Creation of B0 Maps for all PNC subjects:
       qsub /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh ${i} ; 
     done
 
-Explanation of execution: the script _runB0Calc.sh_ is a job submission wrapper for dico_b0calc_v4_afgr.sh which is expanded upon in section 1.1, runB0Calc.sh requires a two digit input which points the script to a csv file with a list of BBLID's, SCANID's, and Date of Scans. an example of what one of these csv's contains can be found below.
+Explanation of execution: the script _runB0Calc.sh_ is a job submission wrapper for dico_b0calc_v4_afgr.sh which is expanded upon in section 1.1, runB0Calc.sh requires a two digit input which points the script to a csv file with a list of BBLID's, SCANID's, and Date of Scans. an example of what one of these csv's contains can be found below. Each of these rows points to a subject in the current chead document storage structure.
 
 Example:
 
