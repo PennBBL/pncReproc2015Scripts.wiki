@@ -23,18 +23,18 @@ The code is broken down into six main sections:
  * Create subcortical volume segmentation csv - aseg stats
  * Create parcellation csv's (for volume, thickness, and area) - aparc stats
  * Create mean QA data charts (thickness and surface area charts)
- * Create CNR and Euler Numbers csvs
+ * Create CNR and Euler Numbers csv's
  * Create SNR csv
- * Flag subjects based on whether they are an outlier (>2sd) on the following measures:
-  * mean thickness
-  * total surface area
+ * Flag subjects based on whether they are an outlier (>2 SD) on at least one of the following measures:
+  * Mean thickness
+  * Total surface area
   * Cortical volume
   * Subcortical gray matter
   * Cortical White matter
   * CNR 
   * Euler number
   * SNR
-  * ROI-Raw cortical thickness
+  * ROI- Raw cortical thickness
   * ROI- laterality thickness difference
 
 ### Output:
