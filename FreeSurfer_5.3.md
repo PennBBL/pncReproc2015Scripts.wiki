@@ -16,11 +16,12 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
 
 2) QA
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-  * also calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
+  * also calls: 
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
 
-Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
+Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into six main sections:
  * Create subcortical volume segmentation csv - aseg stats
- * Create parcellation csv's (for volume, thickness, and area) - aparc stats
  * Create mean QA data charts (thickness and surface area charts)
  * Create CNR and Euler Numbers csv's 
  * Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers) **FIX**
@@ -42,17 +43,11 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 1) FreeSurfer scripts
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
-  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
+  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
  * Log files of FreeSurfer processing for each subject ****FIX****
-  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
- * CNR csv
-  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
- * Left hemisphere Euler number csv
-  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
- * Right hemisphere Euler number csv
-  * /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
+  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
 
-2) QA scripts (across subjects output)
+2) QA scripts
  * Aseg stats 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
@@ -65,10 +60,20 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.volume.csv
  * Right hemisphere volume 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.volume.csv
+ * Euler number data
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
+ * CNR data
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv
  * CNR and Euler number flags 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
+ * CNR csv (subject specific)
+  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
+ * Left hemisphere Euler number csv (subject specific)
+  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
+ * Right hemisphere Euler number csv (subject specific)
+  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
 
 
 ***
@@ -105,7 +110,7 @@ and moves on to the next subject.
   * FreeSurfer version specific environments (FREESURFER_HOME and PERL5LIB)
 * Steps:
  + loops through each subject and creates variables from the arguments passed to the script.
- + runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)
+ + runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)
  + runs recon-all -all -qcache (all standard FreeSurfer processing) on each subject/timepoint. 
    + -qcache argument usage from recon-all --help:
      + Produce the pre-cached files required by the Qdec utility, allowing rapid
@@ -139,7 +144,7 @@ qcache is also a target for make, eg. recon-all -make qcache
    * **Note:** if a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).
    * The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv
 
-**Create parcellation csv's (for volume, thickness, and area) - aparc stats**
+**Create mean QA data charts (thickness and surface area charts)**
   * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
   * Requires:
     *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
@@ -147,6 +152,7 @@ qcache is also a target for make, eg. recon-all -make qcache
      * subject bblid specific directory (SUBJECTS_DIR)
   * Steps:
    * Checks to make sure that the aparc.stats csv does not exist for that, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats)
+   * Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
    * Sets variables based on those passed by wrapper script
    * Loops through subjects and pulls bblid and scanid from slist
    * Checks for the subject's right and left aparc.stats files 
@@ -154,9 +160,25 @@ qcache is also a target for make, eg. recon-all -make qcache
    * If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all
    * It outputs this data into a table (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement thickness/area].csv) where each row is a subject and each column is a thickness, or area. 
 
-**Create mean QA data charts (thickness and surface area charts)**
-
 **Create CNR and Euler Numbers csv's**
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
+  * Requires:
+    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+     * subject list (slist)
+     * subject bblid specific directory (SUBJECTS_DIR)
+     * subject specific surf directory (surf)
+     * subject specific mri directory (mri)
+     * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)
+  * Steps:
+   * Sets variables based on those passed by wrapper script
+   * Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
+   * Loops through subjects and pulls bblid and scanid from slist
+   * Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)
+   * Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)
+   * Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)
+   * Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)
+    * **Note:** mris_euler must be run with script -c preceeding it so that the output can be put into a file
+   * Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)
 
 **Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)**
 
