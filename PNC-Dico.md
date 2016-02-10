@@ -10,7 +10,7 @@ To Execute Creation of B0 Maps for all PNC subjects:
       qsub /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/dico/runB0Calc.sh ${i} ; 
     done
 
-Explanation of execution: the script _runB0Calc.sh_ is a job submission wrapper for dico_b0calc_v4_afgr.sh which is expanded upon in section 1.1, runB0Calc.sh requires a two digit input which points the script to a csv file with a list of BBLID's, SCANID's, and Date of Scans. an example of what one of these csv's contains can be found below. Each of these rows points to a subject in the current chead document storage structure.
+Explanation of execution: the script _runB0Calc.sh_ is a job submission wrapper for dico_b0calc_v4_afgr.sh which is expanded upon in section 1.1, runB0Calc.sh requires a two digit input which points the script to a csv file with a list of BBLID's, SCANID's, and Date of Scans. an example of what one of these csv's contains can be found below. Each of these rows points to a subject in the current chead document storage structure. Each csv contains 25 subject specific rows, there are 88 csv's in total, these csv's can be found in /home/arosen/tempCohortListSplit. The total number of PNC subjects on chead currently is 2184, thus 88 csv's. 
 
 Example:
 
@@ -25,9 +25,12 @@ Script Brief:
 _runB0Calc.sh_ does several tasks performs several tasks in preparation for the _dico_b0calc_v4_afgr.sh_ script in order these are 
 
   1.) convert the raw T1 to RPI orientation - this is performed with melliots forceRPI.sh script, to ensure that both the extracted and raw image are in the correct orientation  
-  2.) Create the output directory, every subject regardless of if the magnitude and phase images were acquired had a output directory created for them  
+  2.) Create the output directory, every subject regardless of if the magnitude and phase images were acquired had a output directory created for them, output directories will be created in /data/joy/BBL/studies/pnc/processedData/b0map
+  3.) Check for the magnitude and phase dicoms that exist for the PNC subject in /data/joy/BBL/studies/pnc/rawData/ 
 
 After these are completed _runB0Calc.sh_ then calls _dico_b0calc_v4_afgr.sh_ which creates the output B0 maps.
+
+**This Job submission script will only work with PNC data**
 
 
 
