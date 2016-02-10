@@ -10,7 +10,7 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
 * wrapper script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
   * calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
 
-The code is broken down into two main sections:
+Runs FreeSurfer version 5.3. The code is broken down into two main sections:
  * Set necessary FreeSurfer variables and check for existing FreeSurfer data
  * Run FreeSurfer 5.3 on individuals without FreeSurfer data
 
@@ -18,7 +18,7 @@ The code is broken down into two main sections:
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
   * also calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
 
-The code is broken down into seven main sections:
+Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
  * Create subcortical volume segmentation csv - aseg stats
  * Create parcellation csv's (for volume, thickness, and area) - aparc stats
  * Create mean QA data charts (thickness and surface area charts)
@@ -94,17 +94,20 @@ and moves on to the next subject.
  + If the surfpath is empty, then the log directory (logs), raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.
 
 **Run FreeSurfer version 5.3**
-* /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
 * Created by MQ on 10/9/15 
 * **Note:** runs on sge and each subject takes approximately 16-24 hours to run this FreeSurfer process
 * Requires:
-  * arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh (MPRAGE raw nifti (infile), SUBJECTS_DIR (subject (bblid) specific output directory), and subject/timepoint unique id (subjid))
+  * arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
+    * MPRAGE raw nifti (infile)
+    * subject (bblid) specific output directory (SUBJECTS_DIR)
+    * subject/timepoint unique id (subjid))
   * FreeSurfer version specific environments (FREESURFER_HOME and PERL5LIB)
 * Steps:
  + loops through each subject and creates variables from the arguments passed to the script.
  + runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)
  + runs recon-all -all -qcache (all standard FreeSurfer processing) on each subject/timepoint. 
-   + -qcache argument usage from recon-all --help
+   + -qcache argument usage from recon-all --help:
      + Produce the pre-cached files required by the Qdec utility, allowing rapid
 analysis of group data.  These files are created by running mris_preproc,
 which creates smoothed surface data files sampled to the 'fsaverage'
@@ -118,16 +121,19 @@ specifying a directory other than the default of surf. Another option is
 -fwhm <num> where <num> is a value in mm.  Also, -target <name> allows
 specifying a common-space target other than fsaverage (the default).
 qcache is also a target for make, eg. recon-all -make qcache
-See also: http://surfer.nmr.mgh.harvard.edu/fswiki/Qdec
+  * See also: http://surfer.nmr.mgh.harvard.edu/fswiki/Qdec
 
 ***
 
-**FreeSurfer Quality Assurance Pipeline:**
+### 2) QA Pipeline:
 
-* /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-* This script created by MQ on 11/30/15 runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific qa data. This script requires a subject list in the form of a text file (slist) (list of bblid/datexscanid), and for the following FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME). It then does the following by calling the described scripts:
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+* Created by MQ on 11/30/15 
+* Requires: 
+ * subject list in the form of a text file (slist) (list of bblid/datexscanid)
+ * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME) 
 
-  1) Create subcortical volume segmentation csv - aseg stats
+**Create subcortical volume segmentation csv - aseg stats**
    * Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats) 
    * It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). **Note:** if a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).
    * The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv
