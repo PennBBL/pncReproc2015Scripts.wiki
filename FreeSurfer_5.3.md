@@ -97,10 +97,11 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * MPRAGE nifti (infile)
 *  Steps:  
 1)  loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)  
-2)  locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this  
-3)  creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR).  
 
-    #for every subject in the subjects folder  
+2)  locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this  
+
+3)  creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR).  
+ 
     for i in $slist; do  
           #get bblid, datexscanid, and MPRAGE nifti  
           bblid=`echo $i | cut -d "/" -f 8`  
