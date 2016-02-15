@@ -414,17 +414,18 @@ HERE
     thickness.data<-merge(thickness.data, rh.thickness.data, all=TRUE,by=c("scanid","bblid"))
     rm('rh.thickness.data')  
 
-    5.  Flag thickness data based on ROI outliers > 2SD  
+5.  Flag thickness data based on ROI outliers > 2SD  
 
 `lh.names<-grep('lh', names(thickness.data), value=TRUE)`  
 `rh.names<-sub('lh', 'rh', lh.names)`  
 `thickness.data$noutliers.thickness.rois<-rowSums(abs(scale(thickness.data[,c(lh.names, rh.names)]))> sdthresh)`  
 
-    6.  Flag thickness data based on laterality  
+6.  Flag thickness data based on laterality  
 
 `thickness.data$noutliers.lat.thickness.rois<-rowSums(abs(scale(	(thickness.data[,lh.names] - thickness.data[,rh.names])/(thickness.data[,lh.names] + thickness.data[,rh.names])	))> sdthresh)`  
 
-    7.  Merge the thickness outliers into the full data file  
+
+7.  Merge the thickness outliers into the full data file  
 
 `thickness.data<-thickness.data[,c('bblid', 'scanid', 'noutliers.thickness.rois', 'noutliers.lat.thickness.rois')]`  
 `full$noutliers.thickness.rois<- thickness.data$noutliers.thickness.rois[match(full$scanid,thickness.data$scanid)]`  
