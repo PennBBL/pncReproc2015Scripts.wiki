@@ -173,8 +173,17 @@ qcache is also a target for make, eg. recon-all -make qcache
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
 * Created by MQ on 11/30/15 
 * Requires: 
- * subject list in the form of a text file (slist) (list of bblid/datexscanid)
- * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME) 
+ * subject list in the form of a text file (slist) (list of bblid/datexscanid)  
+    `100031/20100918x3818`  
+    `100050/20130810x8309`  
+    `100056/20101023x4008`  
+    `100088/20120514x6853  `
+
+ * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME)  
+    `export SUBJECTS_DIR=/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53`    
+     `export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/`    
+     `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/`    
+     `export PATH=$FREESURFER_HOME/bin/:$PATH` 
 
 **Create subcortical volume segmentation csv - aseg stats**  
 
