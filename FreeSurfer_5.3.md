@@ -47,6 +47,8 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
+ * Log files (.o and .e) for each subject
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/logs/
 
 2) QA scripts
  * Aseg stats 
@@ -75,6 +77,8 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
  * Right hemisphere Euler number csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
+ * SNR csv 
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt
 
 
 ***
@@ -113,7 +117,7 @@ THIS ONLY WORKS IF I HAVE SOMETHING HERE, WHICH BREAKS THE NUMBERING FOR THE NEX
 `*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`  
 and moves on to the next subject.
  5.  If the surfpath is empty, then the raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.  
-`qsub -V -q all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`
+`qsub -V -q -o -e all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`
  6. The script then moves on to the next subject in the loop and performs the same steps
 
 * Notes:
@@ -277,22 +281,79 @@ THIS HERE
      * subject specific mri directory (mri)
      * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)
 * Steps:
-   1. Sets variables based on those passed by wrapper script
-   2. Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
-   3. Loops through subjects and pulls bblid and scanid from slist
-   4. Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)
-   5. Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)
-   6. Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)
-   7. Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)
-   8. Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)
+   1. Sets variables based on those passed by wrapper script  
+    `slist=/data/joy/BBL/studies/pnc/subjectData/go1_go2_freesurfer53_qa_run_list.txt`  
+    `outdir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr`  
+    `file=$outdir/cnr_buckner.csv`  
+    `euler_file=$outdir/euler_number.csv`  
+   2. Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv  
+    `echo "bblid,scanid,total,graycsflh,graycsfrh,graywhitelh,graywhiterh" > $file`  
+    `echo "bblid,scanid,left_euler,right_euler" > $euler_file`  
+   3. Loops through subjects and pulls bblid and scanid from slist and creates variables for the surf and mri directories  
+
+HERE  
+    for i in $(cat $slist);do  
+      bblid=$(echo $i | cut -d"/" -f1)  
+      scanid=$(echo $i | cut -d"/" -f2)  
+      echo "working on subject" $i  
+      surf=`ls -d $SUBJECTS_DIR/$i/surf`    
+      mri=`ls -d $SUBJECTS_DIR/$i/mri`   
+
+   4. Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)  
+    `mri_cnr $surf $mri/orig.mgz > $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
+   5. Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres    
+
+HERE  
+
+    #create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)   
+     total=`grep "total CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
+     total2=`echo $total |cut -f 4 -d " "`  
+     cnr=`grep "gray/white CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
+     graycsflh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 2 | cut -d " " -f 2`  
+     graycsfrh=`echo $cnr | cut -d "," -f 3 | cut -d "=" -f 2 | cut -d " " -f 2`  
+     graywhitelh=`echo $cnr | cut -d "," -f 1 | cut -d "=" -f 2 | cut -d " " -f 2`  
+     graywhiterh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 3 | cut -d " " -f 2`    
+
+   6. Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)  
+    `echo $bblid,$scanid,$total2,$graycsflh,$graycsfrh,$graywhitelh,$graywhiterh >> $file`  
+
+   7. Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)  
+
+HERE  
+
+    script -c "mris_euler_number $surf/lh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt"  
+    script -c "mris_euler_number $surf/rh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt"  
+
+   8. Creates variables for left and right euler numbers by grepping from the lh/rh_euler.txt files  
+
+HERE  
+
+    left=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`  
+    right=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`
+
+   9. Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)  
+    `echo  $bblid,$scanid,$left,$right >> $euler_file`  
 
 * Notes:
   * mris_euler must be run with script -c preceeding it so that the output can be put into a file
 
-**Create SNR csv** 
-
 **Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)**
 * THIS IS FROM AN R SCRIPT NEED TO INPUT THIS INTO OVERALL SCRIPT
+
+**Create SNR csv**  
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+* Steps:  
+    1.  loop through subjects (slist) and run QA_TOOLS recon checker, not checking aseg data, output order of files, or logfile status for outliers or errors and without taking snapshots and output this information into a temporary file
+`for i in $(cat $slist); do`  
+`$QA_TOOLS/recon_checker -s $i -nocheck-aseg -nocheck-status -nocheck-outputFOF -no-snaps`  
+`done > temp.txt`   
+    2.  grep for white matter snr results and output this into a different temp file along with subject id  
+   `grep "wm-anat-snr results" temp.txt | cut -d"(" -f2 | cut -d")" -f1 >temp2.txt`  
+   `for i in $(cat -n temp.txt | grep "wm-anat-snr results" | cut -f1); do`  
+   `echo $(sed -n "$(echo $i +2 | bc)p" temp.txt | cut -f1)`  
+   `done > temp3.txt`  
+    4.  append each subject's snr data into the snr.txt file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt)  
+    5.  remove temporary files
 
 **Flag subjects based on whether they are an outlier (>2sd) in any of the following fields**
 * THIS IS FROM AN R SCRIPT NEED TO INPUT THIS INTO OVERALL SCRIPT
