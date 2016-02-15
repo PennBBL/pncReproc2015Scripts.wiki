@@ -19,13 +19,15 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
   * also calls: 
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R  
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa.R
 
 Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
  * Create subcortical volume segmentation csv - aseg stats
  * Create mean QA data charts (thickness and surface area charts)
  * Create parcellation csv's - aparc stats
  * Create CNR and Euler Numbers csv's 
- * Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers) **FIX**
+ * Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)
  * Create SNR csv
  * Flag subjects based on whether they are an outlier (>2 SD) on at least one of the following measures:
   * Mean thickness
@@ -44,8 +46,6 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 1) FreeSurfer scripts
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
- * Log files of FreeSurfer processing for each subject ****FIX****
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
 
 2) QA scripts
@@ -90,8 +90,6 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
     `export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"`
   * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)  
      `slist=$(ls -d /data/joy/BBL/studies/pnc/rawData/*/*x*)` 
-  * log directory (logs)  
-    `logs="/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/logs"`
   * MPRAGE nifti (infile)
 *  Steps:
  1.  loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)
@@ -114,8 +112,8 @@ THIS ONLY WORKS IF I HAVE SOMETHING HERE, WHICH BREAKS THE NUMBERING FOR THE NEX
  4.  checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement  
 `*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`  
 and moves on to the next subject.
- 5.  If the surfpath is empty, then the log directory (logs), raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.  
-`qsub -V -e $logs -o $logs -q all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`
+ 5.  If the surfpath is empty, then the raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.  
+`qsub -V -q all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`
  6. The script then moves on to the next subject in the loop and performs the same steps
 
 * Notes:
