@@ -86,16 +86,19 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh
 * Created by MQ on 10/13/15
 * Requires:
-  * FreeSurfer output directory (SUBJECTS_DIR)
-  * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)
-  * log directory (logs)
+  * FreeSurfer output directory (SUBJECTS_DIR)  
+    `export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"`
+  * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)  
+     `slist=$(ls -d /data/joy/BBL/studies/pnc/rawData/*/*x*)` 
+  * log directory (logs)  
+    `logs="/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/logs"`
   * MPRAGE nifti (infile)
 *  Steps:
  1.  loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)
  2.  locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this
  3.  creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR).  
 
-**THIS HAS THE ISSUE OF BASH CODE IN THE FORMAT OF THE WIKI**  
+THIS ONLY WORKS IF I HAVE SOMETHING HERE, WHICH BREAKS THE NUMBERING FOR THE NEXT STEPS....
 
     #for every subject in the subjects folder  
     for i in $slist; do  
@@ -129,13 +132,15 @@ and moves on to the next subject.
     * subject/timepoint unique id (subjid))
   * FreeSurfer version specific environments (FREESURFER_HOME and PERL5LIB)
 * Steps:
- 1. creates variables from the arguments passed to the script.
+ 1. creates variables from the arguments passed to the script.  
 
-    `export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"`   
-    `export SUBJECTS_DIR=$2`  
-    `export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"`  
-    `mprage=$1`   
-    `subjid=$3`  
+THIS ONLY WORKS IF I HAVE SOMETHING HERE  
+
+    export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"     
+    export SUBJECTS_DIR=$2  
+    export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"  
+    mprage=$1  
+    subjid=$3
 
 
  2. runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)  
