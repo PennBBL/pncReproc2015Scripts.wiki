@@ -95,17 +95,18 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
  2.  locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this
  3.  creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR).  
 
-**THIS HAS THE ISSUE OF BASH CODE IN THE FORMAT OF THE WIKI**
- `#for every subject in the subjects folder`
-`for i in $slist; do`
-	`#get bblid, datexscanid, and MPRAGE nifti`
-	`bblid=echo $i | cut -d "/" -f 8`
-	`subjid=echo $i | cut -d "/" -f 9`
-	`echo $subjid`
-	`infile=ls -d $i/mprage*/*_t1.nii.gz`
-	`#get the working subjects folder for that subject`
-	`surfpath=ls -d /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid`
-	`SUBJECTS_DIR="/data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid"`
+**THIS HAS THE ISSUE OF BASH CODE IN THE FORMAT OF THE WIKI**  
+
+    #for every subject in the subjects folder  
+    for i in $slist; do  
+          #get bblid, datexscanid, and MPRAGE nifti  
+          bblid=`echo $i | cut -d "/" -f 8`  
+          subjid=`echo $i | cut -d "/" -f 9`  
+          echo $subjid  
+          infile=`ls -d $i/mprage*/*_t1.nii.gz`  
+          #get the working subjects folder for that subject  
+          surfpath=`ls -d /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid`  
+          SUBJECTS_DIR="/data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid"  
   
  4.  checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement  
 `*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`  
