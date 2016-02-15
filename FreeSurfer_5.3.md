@@ -491,8 +491,8 @@ Example:
 10)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
 
 **Notes:**  
-   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
-  * The measures that are flagged are based on comments here: http://saturn/wiki/index.php/QA
+  * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
+  *  The measures that are flagged are based on comments here: http://saturn/wiki/index.php/QA
 
 
 
