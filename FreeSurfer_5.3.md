@@ -91,13 +91,29 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * log directory (logs)
   * MPRAGE nifti (infile)
 *  Steps:
- + loops through each subject, and creates variables for the bblid (bblid) and subject id (subjid) (unique to timepoint, in the form of datexscanid)
+ + loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)
  + locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this
  + creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR). 
+
+`#for every subject in the subjects folder
+for i in $slist; do
+	#get bblid, datexscanid, and MPRAGE nifti
+	bblid=`echo $i | cut -d "/" -f 8`
+	subjid=`echo $i | cut -d "/" -f 9`
+	echo $subjid
+	infile=`ls -d $i/mprage*/*_t1.nii.gz`
+	#get the working subjects folder for that subject
+	surfpath=`ls -d /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid`
+	SUBJECTS_DIR="/data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid"
+`
+
   * **Note:** For GO1, GO2, and GO3 FreeSurfer processing the SUBJECTS_DIR is unique to each subject but not to each timepoint. This SUBJECTS_DIR changes for each subject bblid, as per the directory structure set up on CFN (bblid/datexscanid). Previous projects and runs of Freesurfer elsewhere have maintained the same SUBJECTS_DIR for each subject.
- + checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement **PUT IMAGE HERE**
+ + checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement `*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`
 and moves on to the next subject. 
  + If the surfpath is empty, then the log directory (logs), raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.
+`qsub -V -e $logs -o $logs -q all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`
+
+The script then moves on to the next subject in the loop and performs the same steps
 
 **Run FreeSurfer version 5.3**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
@@ -110,9 +126,19 @@ and moves on to the next subject.
     * subject/timepoint unique id (subjid))
   * FreeSurfer version specific environments (FREESURFER_HOME and PERL5LIB)
 * Steps:
- + loops through each subject and creates variables from the arguments passed to the script.
+ + creates variables from the arguments passed to the script.
+`export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"
+export SUBJECTS_DIR=$2
+export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"
+
+mprage=$1
+subjid=$3
+
+`
  + runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)
+`recon-all -i $mprage -subjid $subjid `
  + runs recon-all -all -qcache (all standard FreeSurfer processing) on each subject/timepoint. 
+`recon-all -subjid $subjid -all -qcache`
    + -qcache argument usage from recon-all --help:
      + Produce the pre-cached files required by the Qdec utility, allowing rapid
 analysis of group data.  These files are created by running mris_preproc,
