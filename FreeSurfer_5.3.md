@@ -282,6 +282,7 @@ THIS HERE
      * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)
 * Steps:
    1. Sets variables based on those passed by wrapper script  
+  
     `slist=/data/joy/BBL/studies/pnc/subjectData/go1_go2_freesurfer53_qa_run_list.txt`  
     `outdir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr`  
     `file=$outdir/cnr_buckner.csv`  
@@ -292,6 +293,7 @@ THIS HERE
    3. Loops through subjects and pulls bblid and scanid from slist and creates variables for the surf and mri directories  
 
 HERE  
+
     for i in $(cat $slist);do  
       bblid=$(echo $i | cut -d"/" -f1)  
       scanid=$(echo $i | cut -d"/" -f2)  
@@ -300,12 +302,13 @@ HERE
       mri=`ls -d $SUBJECTS_DIR/$i/mri`   
 
    4. Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)  
+  
     `mri_cnr $surf $mri/orig.mgz > $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
    5. Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres    
 
 HERE  
 
-    #create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)   
+    #create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)     
      total=`grep "total CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
      total2=`echo $total |cut -f 4 -d " "`  
      cnr=`grep "gray/white CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
@@ -314,7 +317,7 @@ HERE
      graywhitelh=`echo $cnr | cut -d "," -f 1 | cut -d "=" -f 2 | cut -d " " -f 2`  
      graywhiterh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 3 | cut -d " " -f 2`    
 
-   6. Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)  
+   6. Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)   
     `echo $bblid,$scanid,$total2,$graycsflh,$graycsfrh,$graywhitelh,$graywhiterh >> $file`  
 
    7. Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)  
@@ -343,7 +346,7 @@ HERE
 **Create SNR csv**  
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
 * Steps:  
-    1.  loop through subjects (slist) and run QA_TOOLS recon checker, not checking aseg data, output order of files, or logfile status for outliers or errors and without taking snapshots and output this information into a temporary file
+    1.  loop through subjects (slist) and run QA_TOOLS recon checker, not checking aseg data, output order of files, or logfile status for outliers or errors and without taking snapshots and output this information into a temporary file  
 `for i in $(cat $slist); do`  
 `$QA_TOOLS/recon_checker -s $i -nocheck-aseg -nocheck-status -nocheck-outputFOF -no-snaps`  
 `done > temp.txt`   
@@ -356,19 +359,84 @@ HERE
     5.  remove temporary files
 
 **Flag subjects based on whether they are an outlier (>2sd) in any of the following fields**
-* THIS IS FROM AN R SCRIPT NEED TO INPUT THIS INTO OVERALL SCRIPT
-     + mean thickness
-     + total surface area
-     + Cortical volume
-     + Subcortical gray matter
-     + Cortical White matter
-     + CNR
-     + SNR
-     + ROI-Raw cortical thickness
-     + ROI- laterality thickness difference
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R
+* Requires: 
+   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+     * subjects directory (subjects.dir)
+*Steps:
+   1. Create directory variables  
+`stats.dir<-file.path(subjects.dir, 'stats')`  
+`aparc.dir<-file.path(stats.dir, 'aparc.stats')`  
+`aseg.dir<-file.path(stats.dir, 'aseg.stats')`  
+`area.dir<-file.path(stats.dir, 'aparc.stats/area')`  
+`curvature.dir<-file.path(stats.dir, 'aparc.stats/curvature')`  
+   2.  Create variables for files  
+`mean.file<-file.path(aparc.dir, 'bilateral.meanthickness.totalarea.csv')`  
+`cnr.file<-file.path(stats.dir, 'cnr/cnr_buckner.csv')`  
+`snr.file<-file.path(stats.dir, 'cnr/snr.txt')`  
+`aseg.volume.file<-file.path(aseg.dir, 'aseg.stats.volume.csv')`  
+`lh.thickness.file<-file.path(aparc.dir, 'lh.aparc.stats.thickness.csv')`  
+`rh.thickness.file<-file.path(aparc.dir, 'rh.aparc.stats.thickness.csv')`  
+    3.  Read in mean, cnr, snr, and aseg data and merge into a file called full  
+
+HERE  
+
+    mean.data<-read.csv(mean.file, strip.white=TRUE)
+    mean.data$meanthickness<-rowMeans(mean.data[, c('rh.meanthickness', 'lh.meanthickness')])
+    mean.data$totalarea<-rowSums(mean.data[, c('rh.totalarea', 'lh.totalarea')])
+    mean.data<-mean.data[,!(grepl('lh', names(mean.data)) | grepl('rh', names(mean.data)))]
+    cnr.data<-read.csv(cnr.file, strip.white=TRUE, header=FALSE)
+    full<-mean.data
+    full$cnr<- cnr.data$V3[match(full$scanid,cnr.data$V2)]
+    snr.data<-try(read.table(snr.file, strip.white=TRUE, header=FALSE, col.names=c('subject', 'snr')))
+    if(is.data.frame(snr.data)){
+         snr.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(snr.data$subject), split="/")), 2, as.character)
+         snr.data<-snr.data[,-1]
+        full$snr<- snr.data$snr[match(full$scanid,snr.data$scanid)]
+     }
+    aseg.volume.data<-read.table(aseg.volume.file, strip.white=TRUE, header=TRUE)
+    aseg.volume.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(aseg.volume.data$Measure.volume), split="/")), 2, as.character)
+    aseg.volume.data<-aseg.volume.data[,c("bblid", "scanid", "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol")]
+    full$SubCortGrayVol<- aseg.volume.data$SubCortGrayVol[match(full$scanid,aseg.volume.data$scanid)]
+    full$CortexVol<- aseg.volume.data$CortexVol[match(full$scanid,aseg.volume.data$scanid)]
+    full$CorticalWhiteMatterVol<- aseg.volume.data$CorticalWhiteMatterVol[match(full$scanid,aseg.volume.data$scanid)]  
+
+    4.  Read in thickness data and merge left and right thickness data into one file  
+
+HERE  
+
+    thickness.data<-read.table(lh.thickness.file, header=TRUE, strip.white=TRUE)
+    rh.thickness.data<-read.table(rh.thickness.file, header=TRUE, strip.white=TRUE)
+    thickness.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(thickness.data$lh.aparc.thickness), split="/")), 2, as.character)
+    rh.thickness.data[,c('bblid', 'scanid')]<-apply(do.call(rbind,strsplit(as.character(rh.thickness.data$rh.aparc.thickness), split="/")), 2, as.character)
+    rh.thickness.data<-rh.thickness.data[,-1]
+    thickness.data<-thickness.data[,-1]
+    thickness.data<-merge(thickness.data, rh.thickness.data, all=TRUE,by=c("scanid","bblid"))
+    rm('rh.thickness.data')  
+
+    5.  Flag thickness data based on ROI outliers > 2SD  
+`lh.names<-grep('lh', names(thickness.data), value=TRUE)`  
+`rh.names<-sub('lh', 'rh', lh.names)`  
+`thickness.data$noutliers.thickness.rois<-rowSums(abs(scale(thickness.data[,c(lh.names, rh.names)]))> sdthresh)`  
+
+    6.  Flag thickness data based on laterality  
+`thickness.data$noutliers.lat.thickness.rois<-rowSums(abs(scale(	(thickness.data[,lh.names] - thickness.data[,rh.names])/(thickness.data[,lh.names] + thickness.data[,rh.names])	))> sdthresh)`  
+    7.  Merge the thickness outliers into the full data file  
+`thickness.data<-thickness.data[,c('bblid', 'scanid', 'noutliers.thickness.rois', 'noutliers.lat.thickness.rois')]`  
+`full$noutliers.thickness.rois<- thickness.data$noutliers.thickness.rois[match(full$scanid,thickness.data$scanid)]`  
+`full$noutliers.lat.thickness.rois<- thickness.data$noutliers.lat.thickness.rois[match(full$scanid,thickness.data$scanid)]`  
+   8.   Flag mean data (mean thickness, total surface area, Cortical volume, Subcortical gray matter, Cortical White matter) based on > 2 SD  
+`flags<-names(full)[which(!names(full) %in% c('bblid', 'scanid'))]`  
+`mean.flags<-c('meanthickness', 'totalarea', "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol")`  
+`full[,paste(mean.flags, 'outlier', sep="_")]<-as.numeric(abs(scale(full[,mean.flags]))>sdthresh)`  
+   9.   Flag data based on cnr and snr > 2SD  
+`full$cnr_outlier<-as.numeric(scale(full$cnr)<(-sdthresh))`  
+`full$snr_outlier<-as.numeric(scale(full$snr)<(-sdthresh))`  
+   10.   Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
 
 * Notes: 
    * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
+  * The measures that are flagged are based on comments here: http://saturn/wiki/index.php/QA
 
 
 
