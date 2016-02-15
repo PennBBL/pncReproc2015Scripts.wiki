@@ -362,8 +362,8 @@ HERE
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R
 * Requires: 
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-     * subjects directory (subjects.dir)
-*Steps:
+     * subjects directory (subjects.dir)  
+* Steps:
    1. Create directory variables  
 `stats.dir<-file.path(subjects.dir, 'stats')`  
 `aparc.dir<-file.path(stats.dir, 'aparc.stats')`  
@@ -401,7 +401,7 @@ HERE
     full$CortexVol<- aseg.volume.data$CortexVol[match(full$scanid,aseg.volume.data$scanid)]
     full$CorticalWhiteMatterVol<- aseg.volume.data$CorticalWhiteMatterVol[match(full$scanid,aseg.volume.data$scanid)]  
 
-    4.  Read in thickness data and merge left and right thickness data into one file  
+  4.  Read in thickness data and merge left and right thickness data into one file  
 
 HERE  
 
@@ -415,23 +415,32 @@ HERE
     rm('rh.thickness.data')  
 
     5.  Flag thickness data based on ROI outliers > 2SD  
+
 `lh.names<-grep('lh', names(thickness.data), value=TRUE)`  
 `rh.names<-sub('lh', 'rh', lh.names)`  
 `thickness.data$noutliers.thickness.rois<-rowSums(abs(scale(thickness.data[,c(lh.names, rh.names)]))> sdthresh)`  
 
     6.  Flag thickness data based on laterality  
+
 `thickness.data$noutliers.lat.thickness.rois<-rowSums(abs(scale(	(thickness.data[,lh.names] - thickness.data[,rh.names])/(thickness.data[,lh.names] + thickness.data[,rh.names])	))> sdthresh)`  
+
     7.  Merge the thickness outliers into the full data file  
+
 `thickness.data<-thickness.data[,c('bblid', 'scanid', 'noutliers.thickness.rois', 'noutliers.lat.thickness.rois')]`  
 `full$noutliers.thickness.rois<- thickness.data$noutliers.thickness.rois[match(full$scanid,thickness.data$scanid)]`  
 `full$noutliers.lat.thickness.rois<- thickness.data$noutliers.lat.thickness.rois[match(full$scanid,thickness.data$scanid)]`  
+
    8.   Flag mean data (mean thickness, total surface area, Cortical volume, Subcortical gray matter, Cortical White matter) based on > 2 SD  
+
 `flags<-names(full)[which(!names(full) %in% c('bblid', 'scanid'))]`  
 `mean.flags<-c('meanthickness', 'totalarea', "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol")`  
 `full[,paste(mean.flags, 'outlier', sep="_")]<-as.numeric(abs(scale(full[,mean.flags]))>sdthresh)`  
+
    9.   Flag data based on cnr and snr > 2SD  
+
 `full$cnr_outlier<-as.numeric(scale(full$cnr)<(-sdthresh))`  
 `full$snr_outlier<-as.numeric(scale(full$snr)<(-sdthresh))`  
+
    10.   Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
 
 * Notes: 
