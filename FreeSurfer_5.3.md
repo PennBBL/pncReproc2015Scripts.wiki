@@ -170,7 +170,7 @@ qcache is also a target for make, eg. recon-all -make qcache
 
 ### 2) QA Pipeline:
 
-* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+* Wrapper Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
 * Created by MQ on 11/30/15 
 * Requires: 
  * subject list in the form of a text file (slist) (list of bblid/datexscanid)  
@@ -186,7 +186,7 @@ qcache is also a target for make, eg. recon-all -make qcache
      `export PATH=$FREESURFER_HOME/bin/:$PATH` 
 
 **Create subcortical volume segmentation csv - aseg stats**  
-
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
 * Steps:
      1. Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats)  
     `if [ ! -e "$SUBJECTS_DIR/stats/aseg.stats" ]; then`  
@@ -221,6 +221,8 @@ qcache is also a target for make, eg. recon-all -make qcache
    7. If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all  
 
 THIS WORKS IF I HAVE THIS LINE HERE  
+
+  
     ### RH MEAN THICKNESS AND TOTAL AREA ###
     ########################################
          subdir=$SUBJECTS_DIR/$i  
@@ -248,12 +250,24 @@ THIS WORKS IF I HAVE THIS LINE HERE
              lta=`echo $string | cut -d "," -f 4`  
           fi  
 
-   8. It outputs this data into a table /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/[$bblid]/[$datexscanid]/bilateral.meanthickness.totalarea.csv 
+   8. It outputs this data into a table /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/[$bblid]/[$datexscanid]/bilateral.meanthickness.totalarea.csv  
+    `echo $bblid,$scanid,$rmt,$rta,$lmt,$lta >> $SUBJECTS_DIR/stats/aparc.stats/bilateral.meanthickness.totalarea.csv`
 
 **Create parcellation csv's - aparc stats**  
+* Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
 * Steps:  
-    1. Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area). Subject's without aparc stats files are skipped using the --skip flag
-    2. Outputs this parcelation data into 6 tables in /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/[$bblid]/[$datexscanid]/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv
+    1. Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area). Subject's without aparc stats files are skipped using the --skip flag  
+    2. Outputs this parcelation data into 6 tables in /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/[$bblid]/[$datexscanid]/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv  
+
+THIS HERE     
+
+    aparcstats2table --hemi lh --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aparc.stats/lh.aparc.stats.thickness.csv -m thickness --skip    
+    aparcstats2table --hemi rh --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aparc.stats/rh.aparc.stats.thickness.csv -m thickness --skip    
+    aparcstats2table --hemi lh --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aparc.stats/lh.aparc.stats.volume.csv -m volume --skip    
+    aparcstats2table --hemi rh --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aparc.stats/rh.aparc.stats.volume.csv -m volume --skip    
+    aparcstats2table --hemi lh --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aparc.stats/lh.aparc.stats.area.csv --skip    
+    aparcstats2table --hemi rh --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aparc.stats/rh.aparc.stats.area.csv --skip  
+
 
 **Create CNR and Euler Numbers csv's**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
