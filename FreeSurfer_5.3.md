@@ -189,8 +189,12 @@ qcache is also a target for make, eg. recon-all -make qcache
 
 * Steps:
      1. Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats)  
+    `if [ ! -e "$SUBJECTS_DIR/stats/aseg.stats" ]; then`  
+	`mkdir -p $SUBJECTS_DIR/stats/aseg.stats`  
+    `fi`  
      2. It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). If a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).  
-     3. The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv
+    `asegstats2table --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aseg.stats/aseg.stats.volume.csv -m volume --skip`  
+     3. The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv  
 
 **Create mean QA data charts (thickness and surface area charts)**
   * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
@@ -199,13 +203,51 @@ qcache is also a target for make, eg. recon-all -make qcache
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)
   * Steps:
-   1. Checks to make sure that the aparc.stats csv does not exist for that, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats)
-   2. Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
-   3. Sets variables based on those passed by wrapper script
-   4. Loops through subjects and pulls bblid and scanid from slist
-   5. Checks for the subject's right and left aparc.stats files 
-   6. If those files don't exist it prints "no rh/lh.aparc.stats file for bblid/datexscanid" 
-   7. If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all
+   1. Checks to make sure that the aparc.stats csv does not exist for that, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats)  
+    `if [ ! -e $SUBJECTS_DIR/stats/aparc.stats ]; then`  
+	  `mkdir $SUBJECTS_DIR/stats/aparc.stats`  
+    `fi`  
+   2. Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv  
+    `echo bblid,scanid,rh.meanthickness,rh.totalarea,lh.meanthickness,lh.totalarea > $SUBJECTS_DIR/stats/aparc.stats/bilateral.meanthickness.totalarea.csv`  
+   3. Sets variables based on those passed by wrapper script (for each subject in a loop)  
+    `export SUBJECTS_DIR=$2`  
+    `slist=$1`  
+   4. Loops through subjects and pulls bblid and scanid from slist    
+     `for i in $(cat $slist); do`  
+         `bblid=$(echo $i | cut -d"/" -f1)`  
+         `scanid=$(echo $i | cut -d"/" -f2)`  
+   5. Checks for the subject's right and left aparc.stats files  
+   6. If those files don't exist it prints "no rh/lh.aparc.stats file for bblid/datexscanid"   
+   7. If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all  
+
+THIS WORKS IF I HAVE THIS LINE HERE  
+    ### RH MEAN THICKNESS AND TOTAL AREA ###
+    ########################################
+         subdir=$SUBJECTS_DIR/$i  
+         if [ ! -e "$subdir/stats/rh.aparc.stats" ]; then  
+            echo "no rh.aparc.stats file for" $i  
+            rmt="NA"  
+            rta="NA"  
+          else  
+             string=`grep MeanThickness,  $subdir/stats/rh.aparc.stats`   
+             rmt=`echo $string | cut -d "," -f 4`  
+             string=`grep SurfArea,  $subdir/stats/rh.aparc.stats`   
+             rta=`echo $string | cut -d "," -f 4`  
+          fi  
+		
+    ### LH MEAN THICKNESS AND TOTAL AREA ###  
+    ######################################## 
+         if [ ! -e "$subdir/stats/lh.aparc.stats" ]; then  
+             echo "no lh.aparc.stats file for" $i  
+             lmt="NA"  
+             lta="NA"  
+         else  
+             string=`grep MeanThickness,  $subdir/stats/lh.aparc.stats`   
+             lmt=`echo $string | cut -d "," -f 4`  
+             string=`grep SurfArea,  $subdir/stats/lh.aparc.stats`   
+             lta=`echo $string | cut -d "," -f 4`  
+          fi  
+
    8. It outputs this data into a table /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/[$bblid]/[$datexscanid]/bilateral.meanthickness.totalarea.csv 
 
 **Create parcellation csv's - aparc stats**  
