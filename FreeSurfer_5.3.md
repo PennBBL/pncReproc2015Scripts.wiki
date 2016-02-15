@@ -7,7 +7,7 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
 # Scripts Overview:
 
 ### FreeSurfer Processing
-* wrapper script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
+* wrapper script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh   
   * calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
 
 Runs FreeSurfer version 5.3. The code is broken down into two main sections:
@@ -88,7 +88,6 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 ###Set necessary variables and check for existing FreeSurfer data
 
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh  
-* Created by MQ on 10/13/15  
 
 **Requires:**  
   * FreeSurfer output directory (SUBJECTS_DIR)  
@@ -133,7 +132,6 @@ and moves on to the next subject.
 
 ###Run FreeSurfer version 5.3
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh  
-* Created by MQ on 10/9/15   
 
 **Requires:**  
   * arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
@@ -183,7 +181,6 @@ qcache is also a target for make, eg. recon-all -make qcache
 # QA Pipeline:
 
 **Wrapper Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
-* Created by MQ on 11/30/15  
 
 **Requires:**  
  * subject list in the form of a text file (slist) (list of bblid/datexscanid)  
