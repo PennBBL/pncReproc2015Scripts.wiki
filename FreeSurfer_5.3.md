@@ -91,11 +91,10 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * log directory (logs)
   * MPRAGE nifti (infile)
 *  Steps:
- + loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)
- + locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this
- + creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR). 
-
-`#for every subject in the subjects folder
+ 1.  loops through each subject, and creates variables for the bblid (bblid), subject id (subjid) (unique to timepoint, in the form of datexscanid), MPRAGE nifti (infile), the subject/timepoint specific directory (surfpath), and the subject specific directory (SUBJECTS_DIR)
+ 2.  locates the T1 structural MPRAGE nifti needed for FreeSurfer processing and creates a variable called infile for this
+ 3.  creates FreeSurfer specific directory variables for the subject/timepoint unique output directory (surfpath) where processed FreeSurfer data for that subject/timepoint will be output, and the overall subject directory which FreeSurfer also requires (SUBJECTS_DIR).  
+ `#for every subject in the subjects folder
 for i in $slist; do
 	#get bblid, datexscanid, and MPRAGE nifti
 	bblid=`echo $i | cut -d "/" -f 8`
@@ -105,20 +104,21 @@ for i in $slist; do
 	#get the working subjects folder for that subject
 	surfpath=`ls -d /data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid`
 	SUBJECTS_DIR="/data/jag/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid"
-`
-
-  * **Note:** For GO1, GO2, and GO3 FreeSurfer processing the SUBJECTS_DIR is unique to each subject but not to each timepoint. This SUBJECTS_DIR changes for each subject bblid, as per the directory structure set up on CFN (bblid/datexscanid). Previous projects and runs of Freesurfer elsewhere have maintained the same SUBJECTS_DIR for each subject.
- + checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement `*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`
-and moves on to the next subject. 
- + If the surfpath is empty, then the log directory (logs), raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.
+`  
+ 4.  checks that the subject/timepoint specific output directory (surfpath) is empty, and if not, prints the statement  
+`*-*-*-*-Freesurfer has already been run for this subject-*-*-*-*`  
+and moves on to the next subject.
+ 5.  If the surfpath is empty, then the log directory (logs), raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.  
 `qsub -V -e $logs -o $logs -q all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`
+ 6. The script then moves on to the next subject in the loop and performs the same steps
 
-The script then moves on to the next subject in the loop and performs the same steps
+* Notes:
+  * For GO1, GO2, and GO3 FreeSurfer processing the SUBJECTS_DIR is unique to each subject but not to each timepoint. This SUBJECTS_DIR changes for each subject bblid, as per the directory structure set up on CFN (bblid/datexscanid). Previous projects and runs of Freesurfer elsewhere have maintained the same SUBJECTS_DIR for each subject.
+
 
 **Run FreeSurfer version 5.3**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
 * Created by MQ on 10/9/15 
-* **Note:** runs on sge and each subject takes approximately 16-24 hours to run this FreeSurfer process
 * Requires:
   * arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh 
     * MPRAGE raw nifti (infile)
@@ -126,21 +126,20 @@ The script then moves on to the next subject in the loop and performs the same s
     * subject/timepoint unique id (subjid))
   * FreeSurfer version specific environments (FREESURFER_HOME and PERL5LIB)
 * Steps:
- + creates variables from the arguments passed to the script.
-`export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"
-export SUBJECTS_DIR=$2
-export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"
+ 1. creates variables from the arguments passed to the script.
 
-mprage=$1
-subjid=$3
+    export FREESURFER_HOME="/share/apps/freesurfer/5.3.0" export SUBJECTS_DIR=$2 export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5" mprage=$1 subjid=$3`
 
-`
- + runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)
+
+ 2. runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)  
 `recon-all -i $mprage -subjid $subjid `
- + runs recon-all -all -qcache (all standard FreeSurfer processing) on each subject/timepoint. 
+ 3. runs recon-all -all -qcache (all standard FreeSurfer processing) on each subject/timepoint.  
 `recon-all -subjid $subjid -all -qcache`
-   + -qcache argument usage from recon-all --help:
-     + Produce the pre-cached files required by the Qdec utility, allowing rapid
+   
+* Notes: 
+  * runs on sge and each subject takes approximately 16-24 hours to run this FreeSurfer process
+  * -qcache argument usage from recon-all --help:
+    * Produce the pre-cached files required by the Qdec utility, allowing rapid
 analysis of group data.  These files are created by running mris_preproc,
 which creates smoothed surface data files sampled to the 'fsaverage'
 common-space surface. By default, the surface data for thickness, curv, sulc,
@@ -165,11 +164,12 @@ qcache is also a target for make, eg. recon-all -make qcache
  * subject list in the form of a text file (slist) (list of bblid/datexscanid)
  * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME) 
 
-**Create subcortical volume segmentation csv - aseg stats**
-   * Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats) 
-   * It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). 
-   * **Note:** if a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).
-   * The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv
+**Create subcortical volume segmentation csv - aseg stats**  
+
+* Steps:
+     1. Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats)  
+     2. It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). If a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).  
+     3. The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv
 
 **Create mean QA data charts (thickness and surface area charts)**
   * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
@@ -178,19 +178,19 @@ qcache is also a target for make, eg. recon-all -make qcache
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)
   * Steps:
-   * Checks to make sure that the aparc.stats csv does not exist for that, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats)
-   * Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
-   * Sets variables based on those passed by wrapper script
-   * Loops through subjects and pulls bblid and scanid from slist
-   * Checks for the subject's right and left aparc.stats files 
-   * If those files don't exist it prints "no rh/lh.aparc.stats file for bblid/datexscanid" 
-   * If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all
-   * It outputs this data into a table /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/[$bblid]/[$datexscanid]/bilateral.meanthickness.totalarea.csv 
+   1. Checks to make sure that the aparc.stats csv does not exist for that, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats)
+   2. Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
+   3. Sets variables based on those passed by wrapper script
+   4. Loops through subjects and pulls bblid and scanid from slist
+   5. Checks for the subject's right and left aparc.stats files 
+   6. If those files don't exist it prints "no rh/lh.aparc.stats file for bblid/datexscanid" 
+   7. If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all
+   8. It outputs this data into a table /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/[$bblid]/[$datexscanid]/bilateral.meanthickness.totalarea.csv 
 
-**Create parcellation csv's - aparc stats**
- * Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area)
- * **Note:** subject's without aparc stats files are skipped using the --skip flag
- * Outputs this parcelation data into 6 tables in /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/[$bblid]/[$datexscanid]/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv
+**Create parcellation csv's - aparc stats**  
+* Steps:  
+    1. Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area). Subject's without aparc stats files are skipped using the --skip flag
+    2. Outputs this parcelation data into 6 tables in /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aparc.stats/[$bblid]/[$datexscanid]/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv
 
 **Create CNR and Euler Numbers csv's**
 * Script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
@@ -202,15 +202,17 @@ qcache is also a target for make, eg. recon-all -make qcache
      * subject specific mri directory (mri)
      * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)
 * Steps:
-   * Sets variables based on those passed by wrapper script
-   * Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
-   * Loops through subjects and pulls bblid and scanid from slist
-   * Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)
-   * Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)
-   * Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)
-   * Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)
-     * **Note:** mris_euler must be run with script -c preceeding it so that the output can be put into a file
-   * Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)
+   1. Sets variables based on those passed by wrapper script
+   2. Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
+   3. Loops through subjects and pulls bblid and scanid from slist
+   4. Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)
+   5. Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)
+   6. Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)
+   7. Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)
+   8. Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)
+
+* Notes:
+  * mris_euler must be run with script -c preceeding it so that the output can be put into a file
 
 **Create SNR csv** 
 
@@ -228,7 +230,9 @@ qcache is also a target for make, eg. recon-all -make qcache
      + SNR
      + ROI-Raw cortical thickness
      + ROI- laterality thickness difference
-  * Note: For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
+
+* Notes: 
+   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
 
 
 
