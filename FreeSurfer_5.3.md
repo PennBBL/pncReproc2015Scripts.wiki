@@ -95,6 +95,8 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * List of subjects (slist) (in the form of a wildcard ls statement in the subjects directory)  
      `slist=$(ls -d /data/joy/BBL/studies/pnc/rawData/*/*x*)` 
   * MPRAGE nifti (infile)
+  * Full path to log files
+     `logs="/data/joy/BBL/projects/pncReproc2015/freesurfer/logs"`
 
 **Steps:**  
 
@@ -122,7 +124,7 @@ and moves on to the next subject.
 
 5)  If the surfpath is empty, then the raw MPRAGE nifti (infile), subject specific but not timepoint specific output directory (SUBJECTS_DIR), and subject/timepoint specific subject id (subjid) are passed to the next script in the pipeline (/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh) which is set up to run on the grid.  
 
-`qsub -V -q -o -e all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`  
+`qsub -V -e $logs -o $logs -q all.q -S /bin/bash /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh $infile $SUBJECTS_DIR $subjid`  
 
 6) The script then moves on to the next subject in the loop and performs the same steps  
 
