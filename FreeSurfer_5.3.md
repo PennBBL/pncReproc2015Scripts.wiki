@@ -192,6 +192,9 @@ Example:
     100056/20101023x4008  
     100088/20120514x6853  
 
+ * Full path to directory for output csv's to be output to  
+    `output_dir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/`  
+
  * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME)  
     `export SUBJECTS_DIR=/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53`    
     `export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/`    
@@ -203,16 +206,16 @@ Example:
 
 **Steps:**  
 
-1) Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats)  
+1) Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats)  
 
-    if [ ! -e "$SUBJECTS_DIR/stats/aseg.stats" ]; then  
-	`mkdir -p $SUBJECTS_DIR/stats/aseg.stats  
+    if [ ! -e "$output_dir/aseg.stats" ]; then  
+	mkdir -p $output_dir/aseg.stats
     fi  
 
 
 2) It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). If a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).  
 
-    `asegstats2table --subjectsfile=$slist -t $SUBJECTS_DIR/stats/aseg.stats/aseg.stats.volume.csv -m volume --skip`  
+    `asegstats2table --subjectsfile=$slist -t /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats -m volume --skip`  
  
 3) The output table is /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/stats/aseg.stats/aseg.stats.volume.csv  
 
