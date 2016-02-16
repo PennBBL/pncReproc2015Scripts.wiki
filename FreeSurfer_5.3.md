@@ -80,7 +80,15 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
  * Left hemisphere Euler number csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
  * Right hemisphere Euler number csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt
+  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
+ * Correlation matrix of cnr and euler numbers  
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_correlation_table.csv  
+ * Correlation matrix of cnr/euler numbers and auto qa
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_autoqa_correlation_table.csv  
+ * Plots of cnr and euler number distributions  
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_distribution_plots.pdf  
+ * CNR and euler number flags csv  
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv  
  * SNR csv 
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt
 
@@ -197,7 +205,7 @@ Example:
     100088/20120514x6853  
 
  * Full path to directory for output csv's to be output to  
-    `output_dir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3`  
+    `export output_dir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3`  
 
  * FreeSurfer specific environment variables to be set (QA_TOOLS, FREESURFER_HOME)  
     `export SUBJECTS_DIR=/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53`    
@@ -230,7 +238,7 @@ Example:
   * Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)  
-     * full path of directory where csv should be output (OUTPUT_DIR)  
+     * full path of directory where csv should be output (output_dir)  
 
 **Steps:**  
 
@@ -318,8 +326,9 @@ Example:
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-     * subject list (slist)
+     * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_freesurfer53_qa_run_list.txt)
      * subject bblid specific directory (SUBJECTS_DIR)
+     * full path to directory where files should be output (output_dir)
      * subject specific surf directory (surf)
      * subject specific mri directory (mri)
      * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)  
@@ -327,9 +336,11 @@ Example:
 **Steps:**  
 
 1) Sets variables based on those passed by wrapper script  
-  
-    slist=/data/joy/BBL/studies/pnc/subjectData/go1_go2_freesurfer53_qa_run_list.txt  
-    outdir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr  
+
+    export SUBJECTS_DIR=$2 
+    export OUTPUT_DIR=$3
+    slist=$1  
+    outdir=$OUTPUT_DIR/cnr 
     file=$outdir/cnr_buckner.csv  
     euler_file=$outdir/euler_number.csv  
 
@@ -382,10 +393,41 @@ Example:
     `echo  $bblid,$scanid,$left,$right >> $euler_file`  
 
 **Notes:**  
-  * mris_euler must be run with script -c preceeding it so that the output can be put into a file
+  * mris_euler must be run with script -c preceeding it so that the output can be put into a file  
+  * The methods for this script were obtained from Chalavi, et al, BMC medical Imaging, 2012. doi:10.1186/1471-2342-12-27. [http://www.biomedcentral.com/1471-2342/12/27](http://www.biomedcentral.com/1471-2342/12/27)
 
 ###Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)
-* THIS IS FROM AN R SCRIPT NEED TO INPUT THIS INTO OVERALL SCRIPT
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa.R
+
+**Requires:**  
+   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+     * full path to directory where csv's should be output (output_dir)  
+   * Demographic data from the GO1 data release (/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv)  
+
+**Steps:**  
+
+1) Sets variables based on those passed by wrapper script and read in cnr and euler number csv's  
+
+    output.dir<-commandArgs(TRUE)[1]  
+    cnr_data<- read.csv("output.dir/cnr/cnr_buckner.csv")  
+    euler_data<- read.csv("output.dir/cnr/euler_number.csv")  
+
+2) Merge the files together into one data file and exclude the subjects that failed freesurfer processing (in this sample 4 subjects failed due to very poor scan quality and high motion)  
+
+    data<- cnr_data  
+    data$left_euler<- euler_data$left_euler[match(data$scanid,euler_data$scanid)]  
+    data$right_euler<- euler_data$right_euler[match(data$scanid,euler_data$scanid)]  
+
+    exclude_list<- c("20100910x3805","20101030x4047","20110716x5387","20110506x4981")  
+    data<- data[which(! data$scanid %in% exclude_list),]  
+
+3) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix  
+
+    cor_cnr_euler_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"gray_csf_lh"=c(cor(data$graycsflh,data$graycsflh),cor(data$graycsflh,data$graycsfrh),cor(data$graycsflh,data$graywhitelh),cor(data$graycsflh,data$graywhiterh),cor(data$graycsflh,data$left_euler),cor(data$graycsflh,data$right_euler)),"gray_csf_rh"=c(cor(data$graycsfrh,data$graycsflh),cor(data$graycsfrh,data$graycsfrh),cor(data$graycsfrh,data$graywhitelh),cor(data$graycsfrh,data$graywhiterh),cor(data$graycsfrh,data$left_euler),cor(data$graycsfrh,data$right_euler)),"gray_white_lh"=c(cor(data$graywhitelh,data$graycsflh),cor(data$graywhitelh,data$graycsfrh),cor(data$graywhitelh,data$graywhitelh),cor(data$graywhitelh,data$graywhiterh),cor(data$graywhitelh,data$left_euler),cor(data$graywhitelh,data$right_euler)),"gray_white_rh"=c(cor(data$graywhiterh,data$graycsflh),cor(data$graywhiterh,data$graycsfrh),cor(data$graywhiterh,data$graywhitelh),cor(data$graywhiterh,data$graywhiterh),cor(data$graywhiterh,data$left_euler),cor(data$graywhiterh,data$right_euler)),"left_euler"=c(cor(data$left_euler,data$graycsflh),cor(data$left_euler,data$graycsfrh),cor(data$left_euler,data$graywhitelh),cor(data$left_euler,data$graywhiterh),cor(data$left_euler,data$left_euler),cor(data$left_euler,data$right_euler)),"right_euler"=c(cor(data$right_euler,data$graycsflh),cor(data$right_euler,data$graycsfrh),cor(data$right_euler,data$graywhitelh),cor(data$right_euler,data$graywhiterh),cor(data$right_euler,data$left_euler),cor(data$right_euler,data$right_euler)))  
+
+    #write table out
+    write.csv(cor_cnr_euler_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_correlation_table.csv")  
+
 
 ###Create SNR csv  
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
