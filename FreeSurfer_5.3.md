@@ -685,4 +685,11 @@ Example:
 
 3)  append each subject's snr data into the snr.txt file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt)  
 
-4)  remove temporary files
+`paste temp2.txt temp3.txt > $output_dir/cnr/snr.txt`  
+
+4)  remove temporary files  
+
+`rm -f temp*.txt`  
+
+**Notes:**  
+ * More information on the recon_checker command can be found on the FreeSurfer QA TOOLS wiki [https://surfer.nmr.mgh.harvard.edu/fswiki/QATools](https://surfer.nmr.mgh.harvard.edu/fswiki/QATools)
