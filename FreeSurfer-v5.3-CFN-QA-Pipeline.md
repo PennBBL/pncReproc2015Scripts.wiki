@@ -34,6 +34,23 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
+The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
+
+The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
+* meanthickness_outlier- 84  
+* totalarea_outlier- 69  
+* SubCortGrayVol_outlier- 63  
+* CortexVol_outlier- 67  
+* CorticalWhiteMatterVol_outlier- 66  
+* cnr_outlier- 26  
+* snr_outlier- 54  
+* noutliers.thickness.rois_outlier- 110  
+* noutliers.lat.thickness.rois_outlier- 71  
+* failed_freesurfer- 4  
+
+If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on QA.  
+
+All output from the QA pipeline:  
  * Aseg stats 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
@@ -54,8 +71,6 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
  * CNR data
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv
- * CNR and Euler number flags 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv
  * CNR csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
  * Left hemisphere Euler number csv (subject specific)
