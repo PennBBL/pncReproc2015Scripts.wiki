@@ -6,14 +6,6 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
 
 # Scripts Overview:
 
-### FreeSurfer Processing
-* wrapper script: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh   
-  * calls: /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh
-
-Runs FreeSurfer version 5.3. The code is broken down into two main sections:
- * Set necessary FreeSurfer variables and check for existing FreeSurfer data
- * Run FreeSurfer 5.3 on individuals without FreeSurfer data
-
 ### QA Pipeline
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
   * also calls: 
