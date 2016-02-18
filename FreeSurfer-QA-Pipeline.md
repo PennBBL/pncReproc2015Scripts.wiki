@@ -6,7 +6,6 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
 
 # Scripts Overview:
 
-### QA Pipeline
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
   * also calls: 
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
@@ -35,7 +34,6 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
-### QA Pipeline
  * Aseg stats 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
