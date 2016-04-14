@@ -34,18 +34,18 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
-The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
+The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
-* meanthickness_outlier- 84  
-* totalarea_outlier- 69  
-* SubCortGrayVol_outlier- 63  
-* CortexVol_outlier- 67  
-* CorticalWhiteMatterVol_outlier- 66  
-* cnr_outlier- 26  
-* snr_outlier- 54  
-* noutliers.thickness.rois_outlier- 110  
-* noutliers.lat.thickness.rois_outlier- 71  
+* meanthickness_outlier- 123  
+* totalarea_outlier- 107  
+* SubCortGrayVol_outlier- 102  
+* CortexVol_outlier- 101  
+* CorticalWhiteMatterVol_outlier- 99  
+* cnr_outlier- 31  
+* snr_outlier- 64  
+* noutliers.thickness.rois_outlier- 137  
+* noutliers.lat.thickness.rois_outlier- 96  
 * failed_freesurfer- 4  
 
 If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on QA.  
@@ -78,15 +78,15 @@ All output from the QA pipeline:
  * Right hemisphere Euler number csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv
  * Correlation matrix of cnr and euler numbers  
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_correlation_table.csv  
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv  
  * Correlation matrix of cnr/euler numbers and auto qa
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_autoqa_correlation_table.csv  
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv  
  * Plots of cnr and euler number distributions  
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_distribution_plots.pdf  
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots.pdf  
  * CNR and euler number flags csv  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv  
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2496.csv  
  * SNR csv 
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt
 
@@ -226,7 +226,7 @@ Example:
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-     * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_freesurfer53_qa_run_list.txt)
+     * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_go3_freesurfer53_qa_run_list.txt)
      * subject bblid specific directory (SUBJECTS_DIR)
      * full path to directory where files should be output (output_dir)
      * subject specific surf directory (surf)
@@ -382,7 +382,7 @@ Example:
     full$cnr_outlier<-as.numeric(scale(full$cnr)<(-sdthresh))  
     full$snr_outlier<-as.numeric(scale(full$snr)<(-sdthresh))  
 
-10)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv
+10)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv
 
 **Notes:**  
   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
@@ -395,7 +395,7 @@ Example:
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
      * full path to directory where csv's should be output (output_dir)  
    * Demographic data from the GO1 data release (/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv)  
-   * Automatic QA data from FreeSurfer QA pipeline (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv)
+   * Automatic QA data from FreeSurfer QA pipeline (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv)
 
 **Steps:**  
 
@@ -414,27 +414,27 @@ Example:
     exclude_list<- c("20100910x3805","20101030x4047","20110716x5387","20110506x4981")  
     data<- data[which(! data$scanid %in% exclude_list),]  
 
-3) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_correlation_table.csv)
+3) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv)
 
     cor_cnr_euler_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"gray_csf_lh"=c(cor(data$graycsflh,data$graycsflh),cor(data$graycsflh,data$graycsfrh),cor(data$graycsflh,data$graywhitelh),cor(data$graycsflh,data$graywhiterh),cor(data$graycsflh,data$left_euler),cor(data$graycsflh,data$right_euler)),"gray_csf_rh"=c(cor(data$graycsfrh,data$graycsflh),cor(data$graycsfrh,data$graycsfrh),cor(data$graycsfrh,data$graywhitelh),cor(data$graycsfrh,data$graywhiterh),cor(data$graycsfrh,data$left_euler),cor(data$graycsfrh,data$right_euler)),"gray_white_lh"=c(cor(data$graywhitelh,data$graycsflh),cor(data$graywhitelh,data$graycsfrh),cor(data$graywhitelh,data$graywhitelh),cor(data$graywhitelh,data$graywhiterh),cor(data$graywhitelh,data$left_euler),cor(data$graywhitelh,data$right_euler)),"gray_white_rh"=c(cor(data$graywhiterh,data$graycsflh),cor(data$graywhiterh,data$graycsfrh),cor(data$graywhiterh,data$graywhitelh),cor(data$graywhiterh,data$graywhiterh),cor(data$graywhiterh,data$left_euler),cor(data$graywhiterh,data$right_euler)),"left_euler"=c(cor(data$left_euler,data$graycsflh),cor(data$left_euler,data$graycsfrh),cor(data$left_euler,data$graywhitelh),cor(data$left_euler,data$graywhiterh),cor(data$left_euler,data$left_euler),cor(data$left_euler,data$right_euler)),"right_euler"=c(cor(data$right_euler,data$graycsflh),cor(data$right_euler,data$graycsfrh),cor(data$right_euler,data$graywhitelh),cor(data$right_euler,data$graywhiterh),cor(data$right_euler,data$left_euler),cor(data$right_euler,data$right_euler)))  
 
     #write table out
-    write.csv(cor_cnr_euler_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_correlation_table.csv")  
+    write.csv(cor_cnr_euler_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv")  
 
-4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing
+4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing
 
     #read in auto qa csv  
-    auto_qa<- read.csv("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2140.csv")  
+    auto_qa<- read.csv("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv")  
 
     #subset auto qa to exclude those that failed freesurfer  
     auto_qa<- auto_qa[which(! auto_qa$scanid %in% exclude_list),]  
 
-5) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_autoqa_correlation_table.csv)  
+5) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv)  
 
     cor_autoqa_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"meanthickness_outlier"=c(cor(auto_qa$meanthickness_outlier,data$graycsflh),cor(auto_qa$meanthickness_outlier,data$graycsfrh),cor(auto_qa$meanthickness_outlier,data$graywhitelh),cor(auto_qa$meanthickness_outlier,data$graywhiterh),cor(auto_qa$meanthickness_outlier,data$left_euler),cor(auto_qa$meanthickness_outlier,data$right_euler)),"totalarea_outlier"=c(cor(auto_qa$totalarea_outlier,data$graycsflh),cor(auto_qa$totalarea_outlier,data$graycsfrh),cor(auto_qa$totalarea_outlier,data$graywhitelh),cor(auto_qa$totalarea_outlier,data$graywhiterh),cor(auto_qa$totalarea_outlier,data$left_euler),cor(auto_qa$totalarea_outlier,data$right_euler)),"cnr_outlier"=c(cor(auto_qa$cnr_outlier,data$graycsflh),cor(auto_qa$cnr_outlier,data$graycsfrh),cor(auto_qa$cnr_outlier,data$graywhitelh),cor(auto_qa$cnr_outlier,data$graywhiterh),cor(auto_qa$cnr_outlier,data$left_euler),cor(auto_qa$cnr_outlier,data$right_euler)),"snr_outlier"=c(cor(auto_qa$snr_outlier,data$graycsflh),cor(auto_qa$snr_outlier,data$graycsfrh),cor(auto_qa$snr_outlier,data$graywhitelh),cor(auto_qa$snr_outlier,data$graywhiterh),cor(auto_qa$snr_outlier,data$left_euler),cor(auto_qa$snr_outlier,data$right_euler)),"noutliers.thickness.rois_outlier"=c(cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.thickness.rois_outlier,data$right_euler)),"noutliers.lat.thickness.rois_outlier"=c(cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$right_euler)))  
 
     #write out table
-    write.csv(cor_autoqa_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_autoqa_correlation_table.csv")  
+    write.csv(cor_autoqa_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv")  
 
 6) Read in demographics data from GO1 data release and merge with cnr/euler data then subset the data to only be GO1 (since GO1 data release only has GO1 data)  
 
@@ -456,7 +456,7 @@ Example:
 7) Create and output frequency plots with counts of each cnr/euler number value and scatterplots of each cnr/euler number measure against GO1 age, colored by diagnosis with mean (blue), mean - 2 SD (yellow), mean - 2.5 SD (orange), and mean - 3 SD (red) lines  
 
     #write graphs to a pdf  
-    pdf("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_fs53_cnr_euler_distribution_plots.pdf")  
+    pdf("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots.pdf")  
 
     #loop through columns in data and plot histogram and scatterplot for each measure  
     for (i in 3:ncol(data)){  
@@ -552,9 +552,9 @@ Example:
     flags$flagged<- flags$total_outliers  
     flags$flagged[flags$flagged>0]<- 1  
 
-13) write out flagged csv (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv)  
+13) write out flagged csv (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2496.csv)  
 
-`write.csv(flags,"/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2136.csv")`    
+`write.csv(flags,"/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2496.csv")`    
 
 14) creates tables with number of subjects flagged based on the cnr/euler number qa flags by diagnosis and by age to check the biases of the qa flagging procedure towards age or diagnosis  
 
