@@ -8,9 +8,9 @@ XCP Cohort file: /data/joy/BBL/projects/pncReproc2015/pcasl/xcpFiles/aslAllCohor
 ##1.) Preprocessing steps
 
 The raw PCASL images were all preprocessed within the [xcpEngine](https://github.com/PennBBL/restBold). Preprocessing steps include 
-1. dico
-2. prestats
-3. Co-registration 
+1. dico  
+2. prestats  
+3. Co-registration   
 
 ####1.1) DICO preprocessing
 
