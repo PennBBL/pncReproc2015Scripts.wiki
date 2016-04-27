@@ -8,7 +8,8 @@ The ANTsCT pipeline consists of the following stages:
 * Segmentation of the extracted, bias-corrected brain into tissue classes based on anatomical priors
 * Determination of voxelwise cortical thickness based on the grey-matter anatomical posterior
 * Computation of transforms (diffeomorphic warp and affine) between the subject's anatomical space and a specified template space
-* Normalisation of the structural image and the cortical thickness map into the template space
+* Normalisation of the structural image and the cortical thickness map into the template space  
+* Calculation of GMD and CT values
 
 ### Outputs
 
@@ -56,3 +57,13 @@ The specifications of the call were as follows. Input was primarily generated as
     -t /data/jag/BBL/projects/pncReproc2015/template/pncTemplate_20151029/templateBrain.nii.gz \
     -o /data/jag/BBL/projects/pncReproc2015/antsCT/${bblid}/${dovisit}x${scanid}/
 ```
+
+
+GMD and CT post processing steps were performed by:  
+
+
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh`
+
+```shell
+  /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh \ 
+  ```
