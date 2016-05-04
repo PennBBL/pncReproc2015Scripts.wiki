@@ -64,9 +64,9 @@ GMD and CT post processing steps were performed by:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh` which was called from within a sge job array submission script the two associated scripts for his process are:  
   1.)/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/submitWrapper.sh  
-    * This script creates the job submission array 
+* This script creates the job submission array 
   2.)/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/runCombineWrapper.sh  
-    * This script submits each job individually   
+* This script submits each job individually   
 
 
 ```shell
