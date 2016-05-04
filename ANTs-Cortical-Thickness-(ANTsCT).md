@@ -62,8 +62,17 @@ The specifications of the call were as follows. Input was primarily generated as
 GMD and CT post processing steps were performed by:  
 
 
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh`
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh` which was called from within a sge job array submission script the two associated scripts for his process are:  
+  1.) /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/submitWrapper.sh  
+  2.) /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/runCombineWrapper.sh  
+
 
 ```shell
-  /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh \ 
-  ```
+/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh \ 
+    -d  /path/To/AntsCT/output/Directory/  \
+    -o  /outputImageName.nii.gz  \
+    -p  /path/to/parcellationMask.nii.gz \   
+    -P  parcOutputDir \  
+    -t /path/to/image/to/qa/with.nii.gz  \  
+    -D /optional/path/to/roi/index/file.1D
+```
