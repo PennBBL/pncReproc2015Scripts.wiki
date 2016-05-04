@@ -59,7 +59,7 @@ The specifications of the call were as follows. Input was primarily generated as
 ```
 
 
-GMD and CT post processing steps were performed by:  
+#### GMD and CT post processing steps were performed by:  
 
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/combinePriors2-4-5.sh` which was called from within a sge job array submission script the two associated scripts for his process are:  
