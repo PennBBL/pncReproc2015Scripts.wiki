@@ -1,8 +1,13 @@
 ___Champs: this looks great.  A couple minor pieces of feedback:_
+
 _1) Would make output as code block_
+
 _2) Would crate an integrated script that also renames output to prepend ID and execute the post-processing of priors.  Can be done on an ad-hoc basis for current ouput (don't rerun!!!) but will be used for final PNC subjects this month and reward / other datasets/_
+
 _3) Would add a bit on thought process for flags to ANTsCT -- reference discussions with @pacook_
+
 _4) Would have a final section that desecribes other scripts in ANTsCT folder in repo-- if not needed / old would put in an "old" subfolder or remove._
+
 _5) Would make sure reference intermediate scripts like ANTsCT_SGE etc_
 
 
