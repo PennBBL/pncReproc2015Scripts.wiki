@@ -1,3 +1,11 @@
+__Champs: this looks great.  A couple minor pieces of feedback:
+1) Would make output as code block
+2) Would crate an integrated script that also renames output to prepend ID and execute the post-processing of priors.  Can be done on an ad-hoc basis for current ouput (don't rerun!!!) but will be used for final PNC subjects this month and reward / other datasets/
+3) Would add a bit on thought process for flags to ANTsCT -- reference discussions with @pacook
+4) Would have a final section that desecribes other scripts in ANTsCT folder in repo-- if not needed / old would put in an "old" subfolder or remove.
+
+
+
 All T1 acquisitions were processed using the ANTs Cortical Thickness routine, included in the ANTs base as antsCorticalThickness.sh .
 
 ### Pipeline
