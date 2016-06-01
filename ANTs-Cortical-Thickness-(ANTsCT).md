@@ -26,7 +26,7 @@ The ANTsCT pipeline consists of the following stages:
 * Calculation of GMD and CT values
 
 ### Outputs
-
+```shell
 * **BrainExtractionMask.nii.gz** : A binary voxelwise mask indicating whether each voxel of the structural acquisition represents brain tissue.
 * **BrainNormalizedToTemplate.nii.gz** : The structural image, warped into template space.
 * **BrainSegmentation0N4.nii.gz** : A bias-field corrected version of the structural image. Why it is labelled as "segmentation" is not evident at this time.
@@ -51,7 +51,7 @@ The ANTsCT pipeline consists of the following stages:
 * **SubjectToTemplateLogJacobian.nii.gz** : It's important, but I don't know why.
 * **TemplateToSubject0Warp.nii.gz** : Diffeomorphic warp transform from template space into the subject's structural space
 * **TemplateToSubject1GenericAffine.mat** : Affine transform from template space into the subject's structural space
-
+```
 ### Scripts
 The ANTsCT routine was performed via a call from a wrapper that iterated through all subjects. For the PNC dataset, this wrapper is located at:
 
