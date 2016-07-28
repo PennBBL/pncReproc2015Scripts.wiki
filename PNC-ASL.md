@@ -60,8 +60,9 @@ onlyRELRMS = 2
 onlyCOVERAGE = 16  
 tsnrAndMotion = 28  
 tsnrAndCoverage = 1  
-motionAndCoverage = 0  
-Total Flagged = 66  
+motionAndCoverage = 0
+motionAndCoverageAndTSNR = 1  
+Total Flagged = 67  
 
 
 ###N1601 Cohort:
