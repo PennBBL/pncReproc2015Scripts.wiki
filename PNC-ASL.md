@@ -33,6 +33,42 @@ The dico module takes the input which is the filtered time series from the outpu
 
 General Overview: Quality assessment of PCASL images involves three steps, identifying high motion time series, identifying  with high noise, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
 
-Scripts and their calls:
-
+Combine and identify outliers:
 `${XCPEDIR}/utils/qualityWrapper -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/xcpFiles/pcasl_201606231423.dsn -S 3 -m "temporalSignalNoiseRatio relMeanRMSmotion"  -M "30 0.5"  -E "0 1"`   
+
+Identify Coverage Issues:
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore.R`
+
+## tSNR
+
+Images with high noise and/or low signal were identified within the qualityWrapper util which can be found in the xcpEngines utility file. A cut off for images with tSNR below 30 was used as this was the norm for previous QA methods.
+
+
+## Rel Mean RMS(Motion)
+
+Images with high motion were identified within the same qualityWrapper util in the xcpEngine. Images with a mean rms greater then .5 were flagged as high motion images. 
+
+## Coverage
+
+Images with poor coverage were identified using the normalized standardized PCASL mask. Masks that did not contain either the occipital pole or the inferior temporal lobes were marked as images with poor coverage, this process was done within the imageQualityExplore.R script although the final inclusion mask was decided upon manually.
+
+## Exclusion N's
+
+### Entire PCASL Cohort:
+onlyTSNR = 19
+onlyRELRMS = 2
+onlyCOVERAGE = 16
+tsnrAndMotion = 28
+tsnrAndCoverage = 1
+motionAndCoverage = 0
+Total Flagged = 66
+
+
+###N1601 Cohort:
+onlyTSNR = 17
+onlyRELRMS = 2
+onlyCOVERAGE = 13
+tsnrAndMotion = 27
+tsnrAndCoverage = 1
+motionAndCoverage = 0
+Total Flagged = 60
