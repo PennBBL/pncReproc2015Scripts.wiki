@@ -41,12 +41,12 @@ Identify Coverage Issues:
 
 ## tSNR
 
-Images with high noise and/or low signal were identified within the qualityWrapper util which can be found in the xcpEngines utility file. A cut off for images with tSNR below 30 was used as this was the norm for previous QA methods.
+Images with high noise and/or low signal were identified within the qualityWrapper util which can be found in the xcpEngines utility file. A cut off for images with tSNR below 30 was used as this was the norm for previous QA methods. The tSNR was calculated from within the dico module of the xcpPipline
 
 
 ## Rel Mean RMS(Motion)
 
-Images with high motion were identified within the same qualityWrapper util in the xcpEngine. Images with a mean rms greater then .5 were flagged as high motion images. 
+Images with high motion were identified within the same qualityWrapper util in the xcpEngine. Images with a mean rms greater then .5 were flagged as high motion images. The rel mean rms was calculated from within the dico module of the xcpPipeline 
 
 ## Coverage
 
