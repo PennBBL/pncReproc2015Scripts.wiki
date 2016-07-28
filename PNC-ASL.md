@@ -33,7 +33,7 @@ The dico module takes the input which is the filtered time series from the outpu
 
 General Overview: Quality assessment of PCASL images involves three steps, identifying high motion time series, identifying  with high noise, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
 
-Combine and identify outliers:
+Combine and identify outliers:  
 `${XCPEDIR}/utils/qualityWrapper -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/xcpFiles/pcasl_201606231423.dsn -S 3 -m "temporalSignalNoiseRatio relMeanRMSmotion"  -M "30 0.5"  -E "0 1"`   
 
 Identify Coverage Issues:
