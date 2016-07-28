@@ -55,20 +55,20 @@ Images with poor coverage were identified using the normalized standardized PCAS
 ## Exclusion N's
 
 ### Entire PCASL Cohort:
-onlyTSNR = 19
-onlyRELRMS = 2
-onlyCOVERAGE = 16
-tsnrAndMotion = 28
-tsnrAndCoverage = 1
-motionAndCoverage = 0
-Total Flagged = 66
+onlyTSNR = 19  
+onlyRELRMS = 2  
+onlyCOVERAGE = 16  
+tsnrAndMotion = 28  
+tsnrAndCoverage = 1  
+motionAndCoverage = 0  
+Total Flagged = 66  
 
 
 ###N1601 Cohort:
-onlyTSNR = 17
-onlyRELRMS = 2
-onlyCOVERAGE = 13
-tsnrAndMotion = 27
-tsnrAndCoverage = 1
-motionAndCoverage = 0
-Total Flagged = 60
+onlyTSNR = 17  
+onlyRELRMS = 2  
+onlyCOVERAGE = 13  
+tsnrAndMotion = 27  
+tsnrAndCoverage = 1  
+motionAndCoverage = 0  
+Total Flagged = 60  
