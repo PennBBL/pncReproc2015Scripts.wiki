@@ -28,3 +28,11 @@ The coregistration brings the time series into the subjects brain extracted T1 s
 ## ASL module
 
 The dico module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantifacation is performed by one of Mark Elliots scripts which can be found on chead @ /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh. 
+
+# How PCASL Images were QA'ed
+
+General Overview: Quality assessment of PCASL images involves three steps, identifying high motion time series, identifying  with high noise, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
+
+Scripts and their calls:
+
+`${XCPEDIR}/utils/qualityWrapper -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/xcpFiles/pcasl_201606231423.dsn -S 3 -m "temporalSignalNoiseRatio relMeanRMSmotion"  -M "30 0.5"  -E "0 1"`   
