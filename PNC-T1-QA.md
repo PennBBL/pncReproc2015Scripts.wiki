@@ -32,4 +32,5 @@ Scripts involved:
 Scripts Summary:
 
 1. This script, which should be run on chead, and is a wrapper for scripts 2-5, but it also creates a csv file with a voxel count for each intensity value within the JLF and ANTsCT segmentations. This is performed using fslmaths below is an example:  
+
 `fslstats <yourJLFSegmentationLabelImage.nii.gz> -H 208 0 207`  
