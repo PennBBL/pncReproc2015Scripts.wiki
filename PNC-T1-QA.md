@@ -44,4 +44,5 @@ Scripts Summary:
 5. Combines the ANTsCT segmentation and JLF segmentation volume values
 6. This script identifies outliers for each JLF volume value, an outlier is identified as anything >|< 2.5 std's of the mean. It also performs a laterality check. The laterality check is performed by taking the difference of the l and r hemisphere ROI's and then dividing this by the sum of the left and right ROI's. After those values are created a 2.5 std threshold is applied to the new distribution to find images with laterality differences. 
 
-### Results from JLF 
+## ANTsCT
+
