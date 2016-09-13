@@ -11,4 +11,25 @@ Of course also to ensure that the brain extraction which is a sub routine of the
 
 To perform this several steps were taken, the first and foremost important were 3 manual raters from within the BBL went through and rated each individual 1601 mprage on a 3 point scale, this will be further explored in AFGR's T1QA paper to be...(AFGR will add a link to said paper when available). 
 
-Following steps include flagging outliers from the various pipelines 
+Following steps include flagging outliers from the various pipelines various steps went this, below are the steps involved.
+
+1. Produce JLF ROI quantified volumes - for each modality - across all subjects
+2. Produce quality metrics across all subjects
+3. Collate CSV's from steps 1 and 2
+4. Identify Outliers
+
+## JLF Volume
+
+Scripts involved:
+
+1. [Call script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepareDataValues.sh)
+2. [Subject Field Fix Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepSubjFields.R)
+3. [Prep JLF Header Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepVolHeader.R)
+4. [Prep CT Header Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepCtHeader.R)
+5. [Prepare final CSV Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/combineAllVolVals.R)  
+6. [Outlier Flag Script](AFGR will add later)
+
+Scripts Summary:
+
+1. This script, which should be run on chead, and is a wrapper for scripts 2-5, but it also creates a csv file with a voxel count for each intensity value within the JLF and ANTsCT segmentations. This is performed using fslmaths below is an example:  
+`fslstats <yourJLFSegmentationLabelImage.nii.gz> -H 208 0 207`  
