@@ -67,8 +67,10 @@ The final output of this script is the pcasl JLF mars quantification csv with qu
 
 `/data/joy/BBL/projects/pncReproc2015/pcasl/cbfValues/n1601_jlfPcasl.csv`
 
-The main job of this script was to identify coverage issues within the normalized pcasl time series. Voxels of interest for the coverage flags include:
+####Results
+The main job of this script was to identify the images that are not useable from the n1601 cohort due to coverage, motion, poor signal, and outlier CBF values. The resulting values applied can be found below:
 
+##### Coverage
 `xCoord.a <- c(48, 57, 40, 48, 45, 30)`  
 `yCoord.a <- c(29, 74, 74, 27, 105, 68)`   
 `zCoord.a <- c(29, 27, 27, 32, 33, 28)`   
@@ -76,6 +78,15 @@ The main job of this script was to identify coverage issues within the normalize
 (Those values are indexed at 1 - fslview indexes' at 0)
 Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort.
 A breakdown of all of the flagging reasons can be found below:
+
+##### tSNR
+Any image with a tSNR below 30 was rm'ed from the final cohort
+
+##### Rel Mean RMS(Motion)
+Any image with a rel mean rms above .5 was rm'ed from the final cohort
+
+##### Mean GM CBF
+Mean CBF signal was computed using a GM mask
 
 `NameZone	N_lists	Count`  
 `A    		23`    
