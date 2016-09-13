@@ -78,8 +78,8 @@ Images with a value of 0 were then identified and rm'ed for coverage issues from
 A breakdown of all of the flagging reasons can be found below:
 
 `NameZone	N_lists	Count`  
-`A		23`    
-`B		48`   
+`A    		23`    
+`B    		48`   
 `BC		1`    
 `BCD		17`    
 `BCDE		1`   
@@ -92,7 +92,7 @@ A breakdown of all of the flagging reasons can be found below:
 `E		3`    
 `F		4`   
 
-Name Values:
+Name Values:  
 A = pcaslNoDataExclude  
 B = t1Exclude  
 C = pcaslRelMeanRMSMotionExclude  
