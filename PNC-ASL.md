@@ -86,7 +86,13 @@ Any image with a tSNR below 30 was rm'ed from the final cohort
 Any image with a rel mean rms above .5 was rm'ed from the final cohort
 
 ##### Mean GM CBF
-Mean CBF signal was computed using a GM mask
+Mean CBF signal was computed using a GM mask derived from the [PNC Template](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/template). The GM prior image was thresholded at .2 and then binarized. The output binary mask can be found on chead at:
+
+`/data/joy/BBL/studies/pnc/template/priors/prior_grey_thr20_2mm.nii.gz`
+
+The mean GM value was then computed using fslstats, an example can be found below:
+
+`fslstats <qautnified_and_normalized_cbf_image> -k /data/joy/BBL/studies/pnc/template/priors/prior_grey_thr20_2mm.nii.gz -M`
 
 `NameZone	N_lists	Count`  
 `A    		23`    
