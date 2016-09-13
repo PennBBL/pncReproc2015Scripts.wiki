@@ -2,10 +2,10 @@
 
 General Overview: T1 images were re-QA'ed in order to ensure that the processed T1 images were of a quality which would allow for accurate quantification of:
 
-[Cortical Thickness] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values   
-[Cortial Thickness Segmentation] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values
-[JLF Segmentation] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) values
-[Gray Matter Density] (Link to Come) values
+[Cortical Thickness] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values     
+[Cortial Thickness Segmentation] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values  
+[JLF Segmentation] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) values  
+[Gray Matter Density] (Link to Come) values  
 
 Of course also to ensure that the brain extraction which is a sub routine of the [Cortical Thickness] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) pipeline was performed accurately. Another motivation was to also ensure that the images would be able to be accurately co registered to within the [xcpEngine](https://github.com/PennBBL/restBold). 
 
