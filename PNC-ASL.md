@@ -52,24 +52,27 @@ Images with high motion were identified within the same qualityWrapper util in t
 
 Images with poor coverage were identified using the normalized standardized PCASL mask. Masks that did not contain either the occipital pole or the inferior temporal lobes were marked as images with poor coverage, this process was done within the imageQualityExplore.R script although the final inclusion mask was decided upon manually.
 
-## Exclusion N's
+## N1601 QA
+Script for QA:
 
-### Entire PCASL Cohort:
-onlyTSNR = 19  
-onlyRELRMS = 2  
-onlyCOVERAGE = 16  
-tsnrAndMotion = 28  
-tsnrAndCoverage = 1  
-motionAndCoverage = 0
-motionAndCoverageAndTSNR = 1  
-Total Flagged = 67  
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore-n1601.R`
 
+### Script brief
 
-###N1601 Cohort:
-onlyTSNR = 17  
-onlyRELRMS = 2  
-onlyCOVERAGE = 13  
-tsnrAndMotion = 27  
-tsnrAndCoverage = 1  
-motionAndCoverage = 0  
-Total Flagged = 60  
+This script QA's the n1601 asl images using the metrics listed above. This script requires for all of the asl images to be have been run through the [xcpEngine](https://github.com/PennBBL/restBold) and for them to be stored in:
+
+`/data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/`
+
+The final output of this script is the pcasl JLF mars quantification csv with quality metrics and quality flag status, the output csv can be found here:
+
+`/data/joy/BBL/projects/pncReproc2015/pcasl/cbfValues/n1601_jlfPcasl.csv`
+
+The main job of this script was to identify coverage issues within the normalized pcasl time series. Voxels of interest for the coverage flags include:
+
+`xCoord.a <- c(48, 57, 40, 48, 45, 30)`
+`yCoord.a <- c(29, 74, 74, 27, 105, 68)` 
+`zCoord.a <- c(29, 27, 27, 32, 33, 28)` 
+
+(Those values are indexed at 1 - fslview indexes' at 0)
+Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort.
+A breakdown of all of the flagging reasons can be found below:
