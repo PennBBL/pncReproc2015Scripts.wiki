@@ -69,9 +69,9 @@ The final output of this script is the pcasl JLF mars quantification csv with qu
 
 The main job of this script was to identify coverage issues within the normalized pcasl time series. Voxels of interest for the coverage flags include:
 
-`xCoord.a <- c(48, 57, 40, 48, 45, 30)`
-`yCoord.a <- c(29, 74, 74, 27, 105, 68)` 
-`zCoord.a <- c(29, 27, 27, 32, 33, 28)` 
+`xCoord.a <- c(48, 57, 40, 48, 45, 30)`  
+`yCoord.a <- c(29, 74, 74, 27, 105, 68)`   
+`zCoord.a <- c(29, 27, 27, 32, 33, 28)`   
 
 (Those values are indexed at 1 - fslview indexes' at 0)
 Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort.
