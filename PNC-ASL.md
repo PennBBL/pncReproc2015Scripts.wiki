@@ -94,6 +94,10 @@ The mean GM value was then computed using fslstats, an example can be found belo
 
 `fslstats <qautnified_and_normalized_cbf_image> -k /data/joy/BBL/studies/pnc/template/priors/prior_grey_thr20_2mm.nii.gz -M`
 
+A CBF cut off for any subject with a mean GM CBF value below 15 was then applied to the mean values.
+
+##### Flagging Break down table
+
 `NameZone	N_lists	Count`  
 `A    		23`    
 `B    		48`   
