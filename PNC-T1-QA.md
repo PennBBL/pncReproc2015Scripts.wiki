@@ -53,4 +53,4 @@ Scripts Involved:
 
 Scripts Summary:
 
-1. 
+1. This script is used to calculate GMD as well as 
