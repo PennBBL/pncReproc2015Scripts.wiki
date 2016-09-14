@@ -8,7 +8,7 @@ XCP Version: xcpEngine-v0.3.6-localrelease
 
 ##1.) Preprocessing steps
 
-The raw PCASL images were all preprocessed within the [xcpEngine](https://github.com/PennBBL/restBold). Preprocessing steps include 
+The raw PCASL images were all preprocessed within the [xcpEngine](https://github.com/PennBBL/restBold). Preprocessing steps include   
 1. dico  
 2. prestats  
 3. Co-registration   
