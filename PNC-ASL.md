@@ -41,18 +41,33 @@ Identify Coverage Issues:
 
 ## tSNR
 
-Images with high noise and/or low signal were identified within the qualityWrapper util which can be found in the xcpEngines utility file. A cut off for images with tSNR below 30 was used as this was the norm for previous QA methods. The tSNR was calculated from within the dico module of the xcpPipline
+tSNR is calculated within the DICO module of the xcpEngine. Using 3dTstat's cvarinv to detrend the image and then computes the tSNR value using fslstats. Example code can be found below:
+
+1.) Detrend the image
+
+`3dTstat -cvarinv -prefix <yourDetrendedImage.nii.gz> <rawImage.nii.gz>`
+
+2.) Compute tSNR
+
+`fslstats <yourDetrendedImage.nii.gz> -k <maskOfYourImage.nii.gz> -n -m`
+
+Based on previous work by [Ryan Hopson](https://scholar.google.com/citations?user=inUVM64AAAAJ&hl=en) a lower cut off of 30 is applied, so any image with a tSNR below 30 is determined to be of poor quality.
 
 
 ## Rel Mean RMS(Motion)
 
-Images with high motion were identified within the same qualityWrapper util in the xcpEngine. Images with a mean rms greater then .5 were flagged as high motion images. The rel mean rms was calculated from within the dico module of the xcpPipeline 
+Motion metrics are computed from within the prestats module in the xcpEngine. relMeanRMS is computed using mcflirt when motion correction is applied within the prestats module. The value is computed from within the mcflirt command in fsl. 
+Based on previous work by [Ryan Hopson](https://scholar.google.com/citations?user=inUVM64AAAAJ&hl=en) a upper cut off value of .5 is applied, so any image with a relMeanRMS value above .5 is determined to be of poor quality. 
 
 ## Coverage
 
-Images with poor coverage were identified using the normalized standardized PCASL mask. Masks that did not contain either the occipital pole or the inferior temporal lobes were marked as images with poor coverage, this process was done within the imageQualityExplore.R script although the final inclusion mask was decided upon manually.
+Normalized images can be used to determine if there were prescription issues made during the acquisition of the stage of the sequence. Images with poor coverage generally have to be identified with some manual input. Locations of the brain such as the prefrontal cortex, temporal horns, and occipital poles, are generally areas where images can suffer due to coverage issues. 
 
-## N1601 QA
+## Mean CBF Value
+
+Generally neuroimaging perfusion values tend to be between [50-60](https://goo.gl/p4C7UN). While that value was derived from computerized topographic perfusion, it should be well understood that tissue that does not have sufficient perfusion will not be able to survive. While this may not work for subjects which may have suffered from ischemic events, subjects were flagged for poor image quality if they had generally negative or very low CBF GM values. This was done by taking the mean of the quantified pcasl image's GM using the template that the image was normalized to grey matter values. No hard cut off value is agreed upon within the BBL although 2.5 std's below the mean is generally used. 
+
+## N1601 QA Details
 Script for QA:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore-n1601.R`
