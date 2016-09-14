@@ -36,7 +36,7 @@ Scripts Summary:
 
     `fslstats <yourJLFSegmentationLabelImage.nii.gz> -H 208 0 207`  
 2. This script is used to turn our image path into the proper bblid and datexscanid columns
-3. This script is used to append the proper JLF volume column names to our voxel count files. The general format for column headers is <sequence>_<parcellation>_<metric>_<ROI>. Using this formula an example JLF column name would be mprage_jlf_vol_R_Thal. Scripts important to this file include:  
+3. This script is used to append the proper JLF volume column names to our voxel count files. The general format for column headers is _sequence__parcellation__metric__ROI_. Using this formula an example JLF column name would be mprage_jlf_vol_R_Thal. Scripts important to this file include:  
 1.) /data/joy/BBL/projects/pncReproc2015/jlf/volumeValues/jlfVolNames.csv the output column names in a vector  
 2.)/data/joy/BBL/projects/pncReproc2015/jlf/volumeValues/justMuseColNamesafgrEdits.csv all JLF segmentation value names and the associated intensity value - after AFGR made edits to names   
 3.)/data/jet/grosspeople/Volumetric/SIEMENS/pipedream2014/antsMalf/data/OASIS30/labelLists/OASIS30Labels.csv all JLF segmentation value names and their associated intensity value   
@@ -53,4 +53,4 @@ Scripts Involved:
 
 Scripts Summary:
 
-1. This script is used to calculate GMD as well as 
+1. This script is used to calculate GMD as well as ROI wise values. The GMD procedure was taken from [Stathis'](http://egenn.github.io/ssnn.html) GMD subject space pipeline. **ADD A LINK TO HIS PAPER WHEN AVAILABLE**
