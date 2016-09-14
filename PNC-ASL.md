@@ -113,7 +113,7 @@ A CBF cut off for any subject with a mean GM CBF value below 15 was then applied
 
 ##### Flagging Break down table
 
-`NameZone	N_lists	Count`  
+`NameZone	Count`  
 `A    		23`    
 `B    		48`   
 `BC		1`    
