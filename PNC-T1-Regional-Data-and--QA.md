@@ -1,10 +1,13 @@
+@arosen-- might consider splitting off regional quantification from QA into a separate wiki as they are actually conceptually different-- and this is long already.
 
-General Overview: T1 images were received QA of two main types:
+
+General Overview: T1 images received QA of two main types. 
 
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
 
 b) post-processing QA. Images received post-processing QA based on the output of three related pipelines: JLF, antsCT, and Atropos GMD. 
 
+QA was conducted primarily at a regional level.
 
 [Cortical Thickness] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values     
 [Cortial Thickness Segmentation] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values  
