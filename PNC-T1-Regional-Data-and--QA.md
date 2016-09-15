@@ -3,8 +3,7 @@ General Overview: T1 images were received QA of two main types:
 
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
 
-b) post-processing QA. Images received post-processing QA based on the ouptut of three related pipelines: JLF, antsCT, and atropos GMD.  While we considered having separate QA values for each pipeline, convergent results across pipelines lead us to assign a single outcome value across pipelines.
-
+b) post-processing QA. Images received post-processing QA based on the output of three related pipelines: JLF, antsCT, and Atropos GMD. 
 
 
 [Cortical Thickness] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values     
@@ -12,7 +11,10 @@ b) post-processing QA. Images received post-processing QA based on the ouptut of
 [JLF Segmentation] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) values  
 [Gray Matter Density] (Link to Come) values  
 
-Notably, quality of brain extraction is critical to all multi-modal imaging; this was a particular point of focus throughout.  
+[@arosen-- would describe what these are a bit here, link to papers to cite for the methods here]
+[@aorsen-- also would note explicitly here that the ANTsCT pipeline produces both a six-class segmentation with raw volumes (which was QA'd directly), as well as a cortical thickness image (which was QA'd regionally using JLF parcels).]
+
+While we considered having separate QA output values for each pipeline, convergent results across pipelines lead us to assign a single outcome value across pipelines.N otably, quality of brain extraction is critical to all multi-modal imaging; this was a particular point of focus throughout.  
 
 ##Manual QA
 
@@ -21,12 +23,16 @@ Notably, quality of brain extraction is critical to all multi-modal imaging; thi
 
 ##Post-process QA
 
+[@arosen would be a bit more specific about input data, including paths to input files]
+
 Following steps include flagging outliers from the various pipelines various steps went this, below are the steps involved.
 
-[@aorsen-- see below, bujt might talk about the structure of the data before even before, with example paths to images and what they are.  imagine you are new grad student or analyst who does not know anything about this stuff].
-
+[@arosen would break up the production of the regional files from the subsequent QA process-- separate header]
 1. Produce JLF ROI quantified volumes - for each modality - across all subjects  [@arosen-- this is confusing for the 6 class segmentation from ANTs. . ]
-2. Produce quality metrics across all subjects
+
+
+
+2. Produce quality metrics across all subjects  [@arosen-- this is confusing. would define quality measures up front]
 3. Collate CSV's from steps 1 and 2
 4. Identify Outliers
 5. Visually inspect associated flagged and raw anatomical images 
@@ -40,15 +46,15 @@ Scripts involved:
 3. [Prep JLF Header Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepVolHeader.R)
 4. [Prep CT Header Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepCtHeader.R)
 5. [Prepare final CSV Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/combineAllVolVals.R)  
-6. [Outlier Flag Script](AFGR will add later)  [would add!]
+6. [Outlier Flag Script](AFGR will add later)  [@arosen would add!]
 
-Scripts Summary:
+Scripts Summary:  [@arosen-- confusing to have scripts and description separated.  requires going back and forth to figure out what "this script" is.  integrate above list and below description].
 
-1. This script, which should be run on the CFN cluster, and is a wrapper for scripts 2-5, but it also creates a csv file with a voxel count for each intensity value within the JLF and ANTsCT segmentations. This is performed using fslmaths below is an example:  
+1. This script [@arosen-- which script?], which should be run on the CFN cluster, and is a wrapper for scripts 2-5, but it also creates a csv file with a voxel count for each intensity value within the JLF and ANTsCT segmentations. This is performed using fslmaths below is an example:  
 
     `fslstats <yourJLFSegmentationLabelImage.nii.gz> -H 208 0 207`  
 2. This script is used to turn our image path into the proper bblid and datexscanid columns
-3. This script is used to append the proper JLF volume column names to our voxel count files. The general format for column headers is _sequence__parcellation__metric__ROI_. Using this formula an example JLF column name would be mprage_jlf_vol_R_Thal. Scripts important to this file include:  
+3. This script is used to append the proper JLF volume column names to our voxel count files. The general format for column headers is _sequence__parcellation__metric__ROI_. Using this formula an example JLF column name would be mprage_jlf_vol_R_Thal. Scripts important to this file include:  [@arosen-- make these sub-points a different system-- confusing to have numbered list within a numbered list]
 1.) /data/joy/BBL/projects/pncReproc2015/jlf/volumeValues/jlfVolNames.csv the output column names in a vector  
 2.)/data/joy/BBL/projects/pncReproc2015/jlf/volumeValues/justMuseColNamesafgrEdits.csv all JLF segmentation value names and the associated intensity value - after AFGR made edits to names   
 3.)/data/jet/grosspeople/Volumetric/SIEMENS/pipedream2014/antsMalf/data/OASIS30/labelLists/OASIS30Labels.csv all JLF segmentation value names and their associated intensity value   
@@ -61,8 +67,10 @@ Scripts Summary:
 Scripts Involved:
 
 1. [ANTsCT PostProc Script](Waiting on @egenn's paper to be published before making code public)
-2. [ANTsCT Values Prep Script](Needs to be uploaded)
+2. [ANTsCT Values Prep Script](Needs to be uploaded)  [
 
 Scripts Summary:
 
 1. This script is used to calculate GMD as well as ROI wise values. The GMD procedure was taken from [Stathis'](http://egenn.github.io/ssnn.html) GMD subject space pipeline. **ADD A LINK TO HIS PAPER WHEN AVAILABLE**
+
+[@arosen-- need clear links to output files, description of output and a data dictionary to headers]
