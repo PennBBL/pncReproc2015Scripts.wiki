@@ -1,7 +1,10 @@
 
 General Overview: T1 images were received QA of two main types:
+
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
+
 b) post-processing QA. Images received post-processing QA based on the ouptut of three related pipelines: JLF, antsCT, and atropos GMD.  While we considered having separate QA values for each pipeline, convergent results across pipelines lead us to assign a single outcome value across pipelines.
+
 
 
 [Cortical Thickness] (https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) values     
