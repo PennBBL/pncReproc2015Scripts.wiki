@@ -15,19 +15,21 @@ The raw PCASL images were all preprocessed within the [xcpEngine](https://github
 
 ####1.1) DICO preprocessing
 
-The dico module performs several features such as calculating # of clips, calculation of tSNR, and most importantly the application of the RPS map to the raw time series. Nclips is the number of voxels which have an intensity value of 4095, this value is used to quantify number of reading errors during the acquisition of the time series. Temporal SNR is also computed on the raw time series. The creation of the rps map is documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps). The application of the rps map is performed by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh) which has a brief write up which can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#2-apply-b0-maps-to-functional-and-perfusion-acquisitions).
+The dico module performs several features such as calculating # of clips, calculation of tSNR, and most importantly the application of the RPS map to the raw time series. Nclips is the number of voxels which have an intensity value of 4095, this value is used to quantify number of reading errors during the acquisition of the time series. Temporal SNR is also computed on the raw time series in order to data with low signal. The creation of the rps map is documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps). The application of the rps map is performed by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh) which has a brief write up which can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#2-apply-b0-maps-to-functional-and-perfusion-acquisitions).
 
 ####1.2) Prestats preprocessing
 
-The prestats module performs various steps in order to clean the data prior to co-registration and quantification, these include, discarding volumes, calculation of motion parameters, correction of the subjects motion, brain extraction, and finally applying a spatial filter. The final 8 volumes of pcasl time series are are discarded. These is because the fat signal suppression from the sequence begins to fail. Fat suppression is used because fat has a very high T1 signal, and because the signal difference between tagged and untagged images is very small, without the fat suppression the % difference is very small. The fat signal suppression begins to deteriorate over time, to counteract for this phenomenon the final 8 TR's of the time series are discarded.  Motion parameters are calculated and registration is performed using mcflirt. Brain extraction is performed using bet. A spatial filter is applied using susan with a 6 mm kernal. 
+The prestats module performs various steps in order to clean the data prior to co-registration and quantification, these include, discarding volumes, calculation of motion parameters, correction of the subjects motion, brain extraction, and finally applying a spatial filter. The final 8 volumes of pcasl time series are discarded. This is because the fat signal suppression from the sequence begins to fail later in the sequence. Fat suppression is used because fat has a very high T1 signal, and because the signal difference between tagged and untagged images is very small, without the fat suppression the % difference is very small. The fat signal suppression begins to deteriorate over time, to counteract for this phenomenon the final 8 TR's of the time series are discarded.  Motion parameters are calculated and registration is performed using mcflirt. Brain extraction is performed using bet. A spatial filter is applied using susan with a 6 mm kernel. 
 
 #####1.3) Co-registration 
 
-The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT))
+The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)). The registration is performed using flirt. 
 
-## ASL module
+## ASL Quantification
 
-The dico module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantifacation is performed by one of Mark Elliots scripts which can be found on chead @ /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh. 
+The dico module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantification is performed by one of Mark Elliots scripts which can be found on chead @ /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh. 
+
+## ASL Normalization
 
 # How PCASL Images were QA'ed
 
