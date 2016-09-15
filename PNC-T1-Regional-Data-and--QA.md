@@ -12,7 +12,8 @@ b) post-processing QA. Images received post-processing QA based on the output of
 [Gray Matter Density] (Link to Come) values  
 
 [@arosen-- would describe what these are a bit here, link to papers to cite for the methods here]
-[@aorsen-- also would note explicitly here that the ANTsCT pipeline produces both a six-class segmentation with raw volumes (which was QA'd directly), as well as a cortical thickness image (which was QA'd regionally using JLF parcels).]
+[@arosen-- also would note explicitly here that the ANTsCT pipeline produces both a six-class segmentation with raw volumes (which was QA'd directly), as well as a cortical thickness image (which was QA'd regionally using JLF parcels).]
+[@arosen-- would also link to the wikis for each of these pipelines-- i.e., need a brief wiki for ANTsCT, JLF, GMD. ideally a wrapper can be made to combine these moving forward for other studies . . . but document what you did for these first]
 
 While we considered having separate QA output values for each pipeline, convergent results across pipelines lead us to assign a single outcome value across pipelines.N otably, quality of brain extraction is critical to all multi-modal imaging; this was a particular point of focus throughout.  
 
