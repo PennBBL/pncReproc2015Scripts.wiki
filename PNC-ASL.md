@@ -23,7 +23,7 @@ The prestats module performs various steps in order to clean the data prior to c
 
 #####1.3) Co-registration 
 
-The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)). The registration is performed using flirt. 
+The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)). The registration is performed using flirt. [@aorsen-- BBR cost function used? would specify]
 
 ## ASL Quantification
 
