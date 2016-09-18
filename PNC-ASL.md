@@ -35,7 +35,7 @@ The dico module takes the input which is the filtered time series from the outpu
 
 ## ASL Normalization
 
-[@arosen-- this section seems to be missing?]
+[@arosen-- this section on normalization seems to be missing?]
 
 [@arosen-- before you get to QA, would have an "output" section, and go through the folder structure unique to ASL module (i.e., not general XCP output), and provide descriptions of each file]
 
