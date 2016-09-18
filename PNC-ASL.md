@@ -1,3 +1,6 @@
+[@arosen this is great.  it gets a bit long with processing + QA, probably would split the n=1601 QA off into a separate page]
+
+
 # How PCASL time series were quantified
 
 General Overview: Perfusion images are acquired as a time series with tagged and untagged blocks of the series. The quantified ASL image is, in layman's terms, the % intensity difference between the average of the tagged from the untagged mean perfusion. The goal of this wiki is to briefly discuss how this process was performed for the PNC reprocessing on chead.
