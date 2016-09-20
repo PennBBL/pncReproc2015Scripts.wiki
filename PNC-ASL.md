@@ -57,19 +57,15 @@ General Overview: Quality assessment of PCASL images involves three steps, ident
 
 ## tSNR
 
-tSNR is calculated within the DICO module of the xcpEngine. Using 3dTstat's cvarinv to detrend the image and then computes the tSNR value using fslstats. Example code can be found below:
+tSNR is calculated within the DICO module of the xcpEngine. Using 3dTstat's cvarinv to detrend and compute the tSNR for every voxel. The mean tSNR for the entire brain is then calculated overall voxels within the brain. Example code can be found below:
 
-[@arosen-- can you explain why you need to detrend the image first? don't follow, sorry]
-
-1.) Detrend the image
+1.) Detrend the image and calculate voxel wise tSNR
 
 `3dTstat -cvarinv -prefix <yourDetrendedImage.nii.gz> <rawImage.nii.gz>`
 
-2.) Compute tSNR
+2.) Compute mean tSNR
 
 `fslstats <yourDetrendedImage.nii.gz> -k <maskOfYourImage.nii.gz> -n -m`
-
-[@arosen-- I don't exactly see how this results in a tSNR calculation? may be missing something]
 
 Based on previous work by [Ryan Hopson](https://scholar.google.com/citations?user=inUVM64AAAAJ&hl=en) a lower cut off of 30 is applied, so any image with a tSNR below 30 is determined to be of poor quality.
 
@@ -92,6 +88,8 @@ Generally neuroimaging perfusion values tend to be between [50-60](https://goo.g
 
 ## N1601 QA Details
 Script for QA:
+
+[n1601 QA Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n1601.R):
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore-n1601.R`
 
