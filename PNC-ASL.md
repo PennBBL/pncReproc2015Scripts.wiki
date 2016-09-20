@@ -87,9 +87,7 @@ Generally neuroimaging perfusion values tend to be between [50-60](https://goo.g
 [@arosen-- can you specify what the 2.5 SD cutoff was? We will use it elsewhere for this sequence]
 
 ## N1601 QA Details
-Script for QA:
-
-[n1601 QA Script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n1601.R):
+[Script for QA](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n1601.R):
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore-n1601.R`
 
