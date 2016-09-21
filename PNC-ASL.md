@@ -30,7 +30,7 @@ The coregistration brings the time series into the subjects brain extracted T1 s
 
 ## ASL Quantification
 
-The dico module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantification is performed by one of Mark Elliots scripts which can be found on chead @ /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh. 
+The dico module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantification is performed by one of Mark Elliots scripts which can be found on chead @ [/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh.](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/scripts/pcasl_quant_v7_afgr.sh) 
 
 [@arosen-- good to put this path on chead, but can you also verify that this is in a gitRepo, and provide the link like you have elsewhere?]
 
