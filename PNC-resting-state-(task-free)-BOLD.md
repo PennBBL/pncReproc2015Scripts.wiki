@@ -3,7 +3,7 @@
 
 ##Overview
 
-Task-free data were acquired for a total 1397 subjects aged between 8 and 21 (Satterthwaite 2014, 2016). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
+Task-free data were acquired for a total 1397 subjects aged between 8 and 21 (Satterthwaite et al., 2014, 2016). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
 
 ##Acquisition
 
@@ -15,11 +15,13 @@ Task-free data were processed using the XCP Engine, a multi-modal toolkit for pr
 
 ####Distortion correction
 
-During echoplanar image acquisition, the magnetic field introduces artefactual distortions into the acquired image, resulting in artefactual compaction or expansion (warping) of certain image regions. These distortions can be problematic; for instance, they may reduce the quality of image registration. Using information in B0-weighted fieldmaps (acquired concurrently with the echoplanar sequence), it is possible to correct for these field-induced distortions and "unwarp" the acquired image. Pre-processing of fieldmaps is described [elsewhere](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps).
+During echoplanar image acquisition, the magnetic field introduces artefactual distortions into the acquired image, resulting in artefactual compaction or expansion (warping) of certain image regions. These distortions can be problematic; for instance, they may reduce the quality of image registration. Using information in B0-weighted fieldmaps (acquired concurrently with the echoplanar sequence), it is possible to correct for these field-induced distortions and "unwarp" the acquired image. Preparation of fieldmaps is described [elsewhere](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps).
 
-The XCP Engine's distortion-correction module is currently designed for internal (BBL) use only. It deploys an internal [BBL-only script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh), which itself enwraps FSL's [FUGUE](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE) utility. During the distortion correction procedure, an approximation of the temporal signal-to-noise ratio (tSNR) was computed in AFNI as the ratio of mean voxelwise intensity over time ("signal") divided by the standard deviation of (detrended) voxelwise intensity over time ("noise").
+The XCP Engine's distortion-correction (`dico`) module is currently designed for internal (BBL) use only. It deploys an internal [BBL-only script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh), which itself enwraps FSL's [FUGUE](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE) utility. During the distortion correction procedure, an approximation of the temporal signal-to-noise ratio (tSNR) was computed using [3dTstat](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dTstat.html) as the ratio of mean voxelwise intensity over time ("signal") to the standard deviation of (detrended) voxelwise intensity over time ("noise").
 
 ####Preprocessing
+
+Standard fMRI pre-processing steps were completed using the XCP Engine's `prestats` module. To allow time for equilibration of the magnetic field, the initial 4 volumes of the task-free scan were discarded and omitted from further processing, resulting in a 120-volume timeseries. Estimates of framewise and overall subject motion were obtained using [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) (Jenkinson et al., 2002) to realign all functional volumes to a selected reference. Brain voxels were identified and extracted using [BET](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET) (Jenkinson et al., 2005). Data were demeaned, and linear and quadratic trends were then removed using a linear fit.
 
 ####Coregistration
 
@@ -41,4 +43,4 @@ The XCP Engine's distortion-correction module is currently designed for internal
 
 ####CSV assembly
 
-##References
+##BibTeX
