@@ -21,7 +21,7 @@ The XCP Engine's distortion-correction (`dico`) module is currently designed for
 
 ####Preprocessing
 
-Standard fMRI pre-processing steps were completed using the XCP Engine's `prestats` module. First, to allow time for equilibration of the magnetic field, the initial 4 volumes of the task-free scan were discarded and omitted from further processing, resulting in a 120-volume timeseries. Estimates of framewise and overall subject motion were obtained using [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) (Jenkinson et al., 2002) to realign all functional volumes to a selected reference. Brain voxels were identified and extracted using <span style="font-variant: small-caps">[BET]</span>(http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET) (Jenkinson et al., 2005). Data were subsequently demeaned, and linear and quadratic trends were removed using a linear fit.
+Standard fMRI pre-processing steps were completed using the XCP Engine's `prestats` module. First, to allow time for equilibration of the magnetic field, the initial 4 volumes of the task-free scan were discarded and omitted from further processing, resulting in a 120-volume timeseries. Estimates of framewise and overall subject motion were obtained using [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) (Jenkinson et al., 2002) to realign all functional volumes to a selected reference. Brain voxels were identified and extracted using [BET](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET) (Jenkinson et al., 2005). Data were subsequently demeaned, and linear and quadratic trends were removed using a linear fit.
 
 ####Coregistration
 
