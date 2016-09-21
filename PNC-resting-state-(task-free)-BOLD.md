@@ -3,7 +3,7 @@
 
 ##Overview
 
-Task-free data were acquired for a total 1397 subjects aged between (Satterthwaite 2014, 2016). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
+Task-free data were acquired for a total 1397 subjects aged between 8 and 21 (Satterthwaite 2014, 2016). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
 
 ##Acquisition
 
