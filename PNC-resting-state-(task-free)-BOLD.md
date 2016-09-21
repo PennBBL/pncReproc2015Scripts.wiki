@@ -21,9 +21,11 @@ The XCP Engine's distortion-correction (`dico`) module is currently designed for
 
 ####Preprocessing
 
-Standard fMRI pre-processing steps were completed using the XCP Engine's `prestats` module. To allow time for equilibration of the magnetic field, the initial 4 volumes of the task-free scan were discarded and omitted from further processing, resulting in a 120-volume timeseries. Estimates of framewise and overall subject motion were obtained using [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) (Jenkinson et al., 2002) to realign all functional volumes to a selected reference. Brain voxels were identified and extracted using [BET](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET) (Jenkinson et al., 2005). Data were demeaned, and linear and quadratic trends were then removed using a linear fit.
+Standard fMRI pre-processing steps were completed using the XCP Engine's `prestats` module. First, to allow time for equilibration of the magnetic field, the initial 4 volumes of the task-free scan were discarded and omitted from further processing, resulting in a 120-volume timeseries. Estimates of framewise and overall subject motion were obtained using [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) (Jenkinson et al., 2002) to realign all functional volumes to a selected reference. Brain voxels were identified and extracted using [BET](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET) (Jenkinson et al., 2005). Data were subsequently demeaned, and linear and quadratic trends were removed using a linear fit.
 
 ####Coregistration
+
+In order to enable ROI-based analyses and voxelwise standardisation across subjects, each subject's echoplanar image was registered first to the same subject's structural image and afterward to a common template space. The J.E.B.B.U.S.H. protocol was deployed to this end. This procedure entailed two sets of transforms: (1) a map between echoplanar and structural space, and (2) a map between structural and template space. The preparation of map (2) was handled 
 
 ####Denoising/confound regression
 
