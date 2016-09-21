@@ -36,6 +36,8 @@ The dico module takes the input which is the filtered time series from the outpu
 
 ## ASL Normalization
 
+The [norm module](https://github.com/PennBBL/restBold/blob/master/modules/norm/norm.mod) normalizes a list of inputs, which includes the quantified asl images, the reference slice, the brain mask used, as well as others, and puts them into the template space. The template used for the PNC reprocessing was the PNC specific template. Creation of the template details can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation). 
+
 [@arosen-- this section on normalization seems to be missing?]
 
 [@arosen-- before you get to QA, would have an "output" section, and go through the folder structure unique to ASL module (i.e., not general XCP output), and provide descriptions of each file]
