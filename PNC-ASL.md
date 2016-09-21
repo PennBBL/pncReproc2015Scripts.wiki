@@ -38,7 +38,9 @@ The dico module takes the input which is the filtered time series from the outpu
 
 The [norm module](https://github.com/PennBBL/restBold/blob/master/modules/norm/norm.mod) normalizes a list of inputs, which includes the quantified asl images, the reference slice, the brain mask used, as well as others, and puts them into the template space. The template used for the PNC reprocessing was the PNC specific template. Creation of the template details can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation). Normalization is performed using the transformation from the output of the [AMTsCT](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)) processing pipeline. The transformation is applied using antsApplyTransform.
 
-[@arosen-- this section on normalization seems to be missing?]
+## ASL ROI Quantification
+
+ROI values are produced within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module. The ROI quantification is performed in the quantified ASL space. To perform this a transformation must be applied to the segmentation. Application of the transformations is dependent on the segmentation's original space. For JLF the transformation is applied to move the JLF segmentation from native structural space into asl quantified image space. This is performed using antsApplyTransformation. Following the transformation, the mean of the ROI's values is taken using [3dROIstat](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) from [afni](https://afni.nimh.nih.gov/afni/about).
 
 [@arosen-- before you get to QA, would have an "output" section, and go through the folder structure unique to ASL module (i.e., not general XCP output), and provide descriptions of each file]
 
