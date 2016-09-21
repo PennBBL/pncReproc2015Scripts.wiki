@@ -38,11 +38,26 @@ Subject movement during image acquisition introduces spurious variance into the 
 * the first temporal derivative of the above timeseries (9 * 2 = 18)
 * quadratic expansions of the above timeseries (18 * 2 = 36)
 
-When combined with the voxelwise despiking procedure completed during preprocessing, this confound regression approach is among the most effective methods for attenuating motion-related noise (Ciric et al.).
+These nuisance timeseries were removed from the BOLD signal using a general linear model to estimate residuals. When combined with the voxelwise despiking procedure completed during preprocessing, this confound regression approach is among the most effective methods for attenuating motion-related noise (Ciric et al.). To ensure that the spectral content of the BOLD timeseries and nuisance regressors matched, temporal filtering of data was performed simultaneously with confound regression (Hallquist et al., 2013) using a passband of 0.01-0.08Hz (first-order Butterworth filter).
 
 ####Regional homogeneity quantification
 
+Voxelwise regional homogeneity (ReHo) is equivalent to Kendall's W computed over the timeseries in each voxel's local neighbourhood. ReHo can thus be used as an estimate of the homogeneity of each neighbourhood's activation pattern. Because spatial smoothing intrinsically elevates ReHo estimates, Kendall's W was computed only on unsmoothed data. Each voxel's neighbourhood was defined to include the 26 voxels adjoining its faces, edges, and vertices. The voxelwise homogeneity map was subsequently smoothed using a Gaussian kernel at FWHM=6mm in fslmaths to improve the signal-to-noise ratio.
+
 ####Amplitude of low-frequency fluctuations quantification
+
+Functional connectivity among brain regions is primarily attributable to correlations between low-frequency fluctuations in regional activation patterns. The voxelwise amplitude of low-frequency fluctuations (ALFF) was computed as the sum (discretised integral) over frequency bins in the low-frequency (0.01-0.08Hz) band of the voxelwise power spectrum, computed using a Fourier transform of the time-domain of the voxelwise signal. ALFF was calculated on data smoothed in fslmaths at 6mm FWHM.
+
+####Region of interest (ROI) analysis
+
+Voxelwise ALFF and ReHo metrics were complemented using region of interest-based (ROI-wise) quantification of the voxelwise measures. Regions of interest were selected from a number of parcellations:
+
+* Joint label fusion (JLF)
+* Multimodal HCP (Glasser et al., 2016)
+* Task-free homogeneity (Gordon et al., 2015)
+* Lausanne diffusion (Cammoun et al., 2012)
+
+For each parcellation, the mean ReHo and ALFF were computed in each parcel.
 
 ####Network analysis
 
