@@ -15,6 +15,10 @@ Task-free data were processed using the XCP Engine, a multi-modal toolkit for pr
 
 ####Distortion correction
 
+During echoplanar image acquisition, the magnetic field introduces artefactual distortions into the acquired image, resulting in artefactual compaction or expansion (warping) of certain image regions. These distortions can be problematic; for instance, they may reduce the quality of image registration. Using information in B0-weighted fieldmaps (acquired concurrently with the echoplanar sequence), it is possible to correct for these field-induced distortions and "unwarp" the acquired image. Pre-processing of fieldmaps is described [elsewhere](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps).
+
+The XCP Engine's distortion-correction module is currently designed for internal (BBL) use only. It deploys an internal [BBL-only script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh), which itself enwraps FSL's [FUGUE](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE) utility. During the distortion correction procedure, an approximation of the temporal signal-to-noise ratio (tSNR) was computed in AFNI as the ratio of mean voxelwise intensity over time ("signal") divided by the standard deviation of (detrended) voxelwise intensity over time ("noise").
+
 ####Preprocessing
 
 ####Coregistration
