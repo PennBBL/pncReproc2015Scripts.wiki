@@ -14,8 +14,6 @@ The final output of this script is the pcasl JLF mars quantification csv with qu
 
 `/data/joy/BBL/projects/pncReproc2015/pcasl/cbfValues/n1601_jlfPcasl.csv`
 
-[@aorsen-- need to create a data dictionary for this file and link to it here, or describe each columns here in this wiki]
-
 ####Results
 The main job of this script was to identify the images that are not useable from the n1601 cohort due to coverage, motion, poor signal, and outlier CBF values. The resulting values applied can be found below:
 
