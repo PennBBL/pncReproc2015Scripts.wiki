@@ -33,7 +33,7 @@ Any image with a tSNR below 30 was rm'ed from the final cohort. This resulted in
 ##### [Rel Mean RMS(Motion)](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL#rel-mean-rmsmotion)
 Any image with a rel mean rms above .5 was rm'ed from the final cohort. This result in 42 subjects being excluded for tSNR alone.
 
-##### Mean GM CBF
+##### [Mean GM CBF](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL#mean-cbf-value)
 Mean CBF signal was computed using a GM mask derived from the [PNC Template](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/template). The GM prior image was thresholded at .2 and then binarized. The output binary mask can be found on chead at:
 
 `/data/joy/BBL/studies/pnc/template/priors/prior_grey_thr20_2mm.nii.gz`
@@ -74,6 +74,3 @@ F = pcaslMeanGMValueExclude
 *Total Processed*: 1578
 *Total Useable for ROI wise studies*:1460
 *Total Useable for voxelwise studies*:106
-
-
-[@arosen-- this is fantastic.  Would supplement with a final summary which paralells the processing table-- of 1601, how many acquired, how many processed, how many usable for regional analyses, how many usable for voxelwise analyses.]
