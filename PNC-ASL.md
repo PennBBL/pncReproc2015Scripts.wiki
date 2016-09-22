@@ -41,7 +41,7 @@ The [norm module](https://github.com/PennBBL/restBold/blob/master/modules/norm/n
 ROI values are produced within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module. The ROI quantification is performed in the quantified ASL space. To perform this a transformation must be applied to the segmentation. Application of the transformations is dependent on the segmentation's original space. For JLF the transformation is applied to move the JLF segmentation from native structural space into asl quantified image space. This is performed using antsApplyTransformation. Following the transformation, the mean of the ROI's values is taken using [3dROIstat](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) from [afni](https://afni.nimh.nih.gov/afni/about). An example of a processed roiquant module can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/roiquant)
 
 
-# How PCASL Images were QA'ed
+# PCASL QA Metrics
 
 [@arosen, nearly all the necessary info is here-- although some minor comments below-- but I think the separation of the description / results makes it confusing and forces the reader to jump around. I would combine the "methods" and "results" of the QA-- for a paper they will all be in the methods section.]
 
