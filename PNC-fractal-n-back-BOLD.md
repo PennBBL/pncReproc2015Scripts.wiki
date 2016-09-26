@@ -1,0 +1,16 @@
+##Materials and methods
+###Fractal n-back BOLD imaging data from the Philadelphia Neurodevelopmental Cohort
+
+##Overview
+
+Fractal n-back BOLD imaging data were acquired for a total 1461 subjects aged between 8 and 21 ([Satterthwaite et al., 2014](https://www.ncbi.nlm.nih.gov/pubmed/23921101), [2016](https://www.ncbi.nlm.nih.gov/pubmed/25840117)). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
+
+##Acquisition
+
+Task-free data were acquired on a Siemens Tim Trio 3T scanner with a 32-channel head receive coil. For each subject, approximately 11 1/2 minutes of functional data were acquired as BOLD-weighted timeseries (231 volumes; T<sub>R</sub> = 3000ms; T<sub>E</sub> = 32ms; FoV = 192 × 192mm; resolution 3mm isotropic). During the scan epoch, subjects were presented with 60s blocks of fractal stimuli in three task conditions, alternating with three 24s periods of rest. During rest, subjects were instructed to keep their eyes open and fixate on a white crosshair against a dark background. Additionally, each block of stimuli was preceded by a 9s period during which instructions for the upcoming block were displayed.
+
+Performance of the fractal n-back task ([Ragland et al., 2002](http://www.ncbi.nlm.nih.gov/pubmed/12146684)) reliably activates the executive system; furthermore, the fractal version of this task can probe the developmental trajectory of working memory without the confound of lexical processing ([Schlaggar et al., 2002](http://www.ncbi.nlm.nih.gov/pubmed/12029136); [Brown et al., 2005](http://www.ncbi.nlm.nih.gov/pubmed/15297366)). Each task condition included a series of 60 fractal stimuli separated over three 20-stimulus blocks. Each stimulus was presented for 500ms with interstimulus intervals of 2500ms (60s per block). The three task conditions, ordered according to increasing working memory load, were the _0-back_, _1-back_, and _2-back_ conditions. During the _0-back_ condition, subjects were instructed to press a button in response to a single target stimulus. During the _1-back_ condition, subjects were instructed to press a button if the current stimulus matched the previous stimulus. During the _2-back_ condition, subjects were instructed to press a button if the current stimulus matched the stimulus presented two trials prior. The overall ratio of target stimuli to foil stimuli was maintained over all conditions as 1:3, with a total 15 target stimuli and 45 foil stimuli in each condition. Prior to the scan session, a mock scanning session was conducted to acclimate subjects to the scan environment.
+
+##Processing
+
+Fractal n-back data were processed using the XCP Engine, a multi-modal toolkit for processing of neuroimages that deploys processing instruments from frequently used software libraries, including FSL, ANTs, and AFNI. The processing design specifications are freely and publicly available online as an XCP design file (.dsn).
