@@ -3,7 +3,7 @@
 
 ##Overview
 
-Task-free data were acquired for a total 1397 subjects aged between 8 and 21 ([Satterthwaite et al., 2014](https://www.ncbi.nlm.nih.gov/pubmed/23921101), [2016](https://www.ncbi.nlm.nih.gov/pubmed/25840117)). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
+Task-free data were acquired for a total 1398 subjects aged between 8 and 21 ([Satterthwaite et al., 2014](https://www.ncbi.nlm.nih.gov/pubmed/23921101), [2016](https://www.ncbi.nlm.nih.gov/pubmed/25840117)). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
 
 ##Acquisition
 
@@ -40,7 +40,7 @@ Subject movement during image acquisition introduces spurious variance into the 
 
 These nuisance timeseries were removed from the BOLD signal using a general linear model to estimate residuals. When combined with the voxelwise despiking procedure completed during preprocessing, this confound regression approach is among the most effective methods for attenuating motion-related noise (Ciric et al.). To ensure that the spectral content of the BOLD timeseries and nuisance regressors matched, temporal filtering of data was performed simultaneously with confound regression ([Hallquist et al., 2013](https://www.ncbi.nlm.nih.gov/pubmed/23747457)) using a passband of 0.01-0.08Hz (first-order Butterworth filter).
 
-Furthermore, in order to ensure subjects that displayed inordinately high levels of motion (for which retrospective regression approaches may not be as effective) did not bias outcomes of further analyses, high-motion subjects were flagged for exclusion on the basis of two measures. First, __QQQQ__ subjects were excluded from the sample because they exhibited an average framewise motion in excess of 0.20mm according to the mean relative RMS metric computed by MCFLIRT. Second, a further __VVVV__ subjects were excluded on the basis of excessive single-frame displacements: any subjects with more than 20 frames exhibiting over 0.25mm movement (relative RMS metric, MCFLIRT) were flagged for exclusion. This resulted in a total sample of __XXXX__ subjects that passed inclusion criteria on the basis of head motion.
+Furthermore, in order to ensure subjects that displayed inordinately high levels of motion (for which retrospective regression approaches may not be as effective) did not bias outcomes of further analyses, high-motion subjects were flagged for exclusion on the basis of two measures. First, 230 subjects were excluded from the sample because they exhibited an average framewise motion in excess of 0.20mm according to the mean relative RMS metric computed by MCFLIRT. Second, a further 45 subjects were excluded on the basis of excessive single-frame displacements: any subjects with more than 20 frames exhibiting over 0.25mm movement (relative RMS metric, MCFLIRT) were flagged for exclusion. This resulted in a total sample of 1123 subjects that passed inclusion criteria on the basis of head motion.
 
 ####Regional homogeneity quantification
 
@@ -71,7 +71,7 @@ Both the primary image and all derivatives were normalised to a common [template
 
 ####Voxelwise coverage assessment
 
-Following the normalisation procedure, the quality of normalisation was assessed for all standardised brains using a voxelwise coverage metric. In brief, a number of _a priori_ control points were first specified in a manually generated mask. Control points were selected on the basis of their location near the boundaries of low-signal regions. Subsequently, the fraction of all control points included in each subject's normalised mask was computed. If any subject's normalised mask did not include all of the control points, then that subject was flagged for exclusion from a reduced voxelwise version of the imaging cohort. Above the __XXXX__ images excluded from the main resting-state cohort, a further __YYYY__ images were indentified for exclusion from voxelwise analyses in this manner.
+Following the normalisation procedure, the quality of normalisation was assessed for all standardised brains using a voxelwise coverage metric. In brief, a number of _a priori_ control points were first specified in a manually generated mask. Control points were selected on the basis of their location near the boundaries of low-signal regions. Subsequently, the fraction of all control points included in each subject's normalised mask was computed. If any subject's normalised mask did not include all of the control points, then that subject was flagged for exclusion from a reduced voxelwise version of the imaging sample. Above the 275 subjects excluded from the main resting-state cohort on the basis of motion, a further 47 subjects were indentified for exclusion from voxelwise analyses in this manner. Thus, the final resting-state sample included a total __1123__ subjects, while the final voxelwise resting-state sample included a total __1076__ subjects.
 
 (The manually generated mask specifying the points that should be treated as control points is located here:
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/CATMASKS_PROB-mask.nii.gz`)
@@ -84,4 +84,11 @@ The first two columns represent anonymised subject identifiers. The third column
 
 ####CSV assembly
 
-A combined `.csv` file containing
+(The script used to prepare a combined `.csv` file containing all subject variables and ROI-wise values is located here:
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/restQA`)
+
+(The output of this script is located here:
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/REST_QA.csv`)
+
+(Post-processed versions of this output are located here:
+`ls /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/n1601_*`)
