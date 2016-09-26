@@ -57,15 +57,23 @@ Voxelwise ALFF and ReHo metrics were complemented using region of interest-based
 * Task-free homogeneity (Gordon et al., 2015)
 * Lausanne diffusion (Cammoun et al., 2012)
 
-For each parcellation, the mean ReHo and ALFF were computed in each parcel.
+For each parcellation, the mean derivative measures (ReHo and ALFF) were computed in each parcel. ROI-wise quantification of image derivatives was computed using the XCP Engine's `roiquant` module. All quantification was completed in the subject's functional space; the `roiquant` module deployed ANTs transformation scripts to move structural-space parcellations (such as JLF) and template-space parcellations (such as the multimodal Glasser parcellation) into functional space. As part of the quantification procedure, a check was performed to ensure that at least 50 percent of each (functional-space) region of interest contained brain tissue; regions of interest that failed to meet this criterion were assigned NA values for all derivative measures.
 
 ####Network analysis
 
+For each parcellation detailed above, a connectome was computed across all parcels. The functional connectivity between any pair of brain regions was operationalised as the Pearson correlation coefficient between the mean activation timeseries extracted from those regions (Biswal et al., 1995). For each parcellation, a n x n adjacency matrix encoding the connectome was thus obtained, where n represents the total number of parcels in that parcellation. Multiresolution community detection was performed on all adjacency matrices thus obtained. Community detection was performed according to a generalisation of the Louvain heuristic (Blondel et al., 2008; Mucha et al., 2010) using a consensus procedure over 1000 iterations.
+
 ####Normalisation
+
+Both the primary image and all derivatives were normalised to a common [template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) space, defined from a representative cohort of PNC subjects. The XCP Engine's `norm` module deploys ANTs-based diffeomorphic transforms to warp the subject's BOLD image into the conformation of the template, resulting in alignment of major neuroanatomical features across subjects.
 
 ##Image quality assessment
 
+Image quality was assessed according to subject motion and voxelwise coverage.
+
 ####Subject movement
+
+
 
 ####Voxelwise coverage
 
