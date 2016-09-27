@@ -45,7 +45,7 @@ ROI values are produced within the [roiquant](https://github.com/PennBBL/restBol
 [@arosen, nearly all the necessary info is here-- although some minor comments below-- but I think the separation of the description / results makes it confusing and forces the reader to jump around. I would combine the "methods" and "results" of the QA-- for a paper they will all be in the methods section.]
 
 
-General Overview: Quality assessment of PCASL images involves three steps, identifying high motion time series, identifying  with high noise, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
+General Overview: Quality assessment of PCASL images involves three steps, identifying high motion time series, identifying time series with high noise, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
 
 [Combine and identify outliers](https://github.com/PennBBL/restBold/blob/master/utils/qualityWrapper):  
 `${XCPEDIR}/utils/qualityWrapper -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/xcpFiles/pcasl_201606231423.dsn -S 3 -m "temporalSignalNoiseRatio relMeanRMSmotion"  -M "30 0.5"  -E "0 1"`   
