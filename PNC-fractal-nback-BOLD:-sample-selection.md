@@ -44,14 +44,21 @@ More extensive documentation for each specific inclusion criterion follows.
 #### 0-back performance and behavioural data acquisition
 
 Performance on the 0-back resulted in exclusion if the subject's score was under 2 standard deviations below the mean score. Furthermore, one subject did not have a complete behavioural dataset and was consequently excluded. These exclusionary criteria was obtained from the deprecated first-timepoint PNC data release:
+
 `/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_020716.csv`
 
 #### Voxelwise coverage
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
+
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz`
+
 For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed:
-`/data/joy/BBL/applications/xcpEngine/utils/coverMask.R -i /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/NBACK_STD_MASKS.csv  -m /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz`
+
+`/data/joy/BBL/applications/xcpEngine/utils/coverMask.R \
+   -i /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/NBACK_STD_MASKS.csv  \
+   -m /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz`
+
 Subjects whose masks did not cover all inclusion points were then flagged for exclusion from the sample.
 
 #### Mean activation
