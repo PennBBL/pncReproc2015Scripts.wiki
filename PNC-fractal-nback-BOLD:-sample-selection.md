@@ -55,9 +55,11 @@ Voxelwise coverage was assessed on the basis of point-by-point exclusion. First,
 
 For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed:
 
-`/data/joy/BBL/applications/xcpEngine/utils/coverMask.R \
+```
+/data/joy/BBL/applications/xcpEngine/utils/coverMask.R \
    -i /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/NBACK_STD_MASKS.csv  \
-   -m /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz`
+   -m /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz
+```
 
 Subjects whose masks did not cover all inclusion points were then flagged for exclusion from the sample.
 
