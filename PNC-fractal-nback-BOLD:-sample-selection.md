@@ -1,4 +1,4 @@
-# N1601 QA Results
+# Selection of the final sample for fractal n-back BOLD data: metrics for assessment of image quality
 As part of the processing procedure for fractal n-back BOLD imaging data, the quality of all acquired images was assessed according to a number of metrics. For each of seven quality metrics, a minimal inclusion threshold was established. Subjects that failed to meet this threshold were omitted from the final sample.
 
 Reasons for exclusion/metrics of quality included (thresholds in parentheses):
@@ -58,13 +58,15 @@ Subjects whose masks did not cover all inclusion points were then flagged for ex
 
 Mean activation was assessed on the basis of activation differences between the _2-back_ and _0-back_ conditions, computed within a data-driven group-level mask. Prior work has demonstrated that increased WM load during the n-back task reliably correlates with activation in executive systems, including the fronto-parietal and cingulo-opercular control networks ([Ragland et al., 2002](http://www.ncbi.nlm.nih.gov/pubmed/12146684)).
 
-The single-subject contrasts corresponding to the __2-back > 0-back WM load__ were concatenated, and a one-sample t-test was performed to identify regions of consistent WM-related activation:
+The single-subject contrasts corresponding to the _2-back > 0-back WM load_ were concatenated, and a one-sample t-test was performed to identify regions of consistent WM-related activation:
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/oneSampleT.R`
 Next, the output t-statistic map was thresholded at a value of 10 and then binarised to produce a map of the cognitive control regions probed by the n-back task.
 `fslmaths /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/tstatSigchangeNback.nii.gz -thr 10 -bin tstatSigchangeNbackThr.nii.gz`
-Finally, the mean __2-back > 0-back__ value within the cognitive-control mask was computed for each subject.
+Finally, the mean _2-back > 0-back_ value within the cognitive-control mask was computed for each subject.
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/computeMeanActivation.R`
-Subjects whose __2-back > 0-back__ activation fell outside of 2 standard deviations of the group mean were flagged for individual inspection. A subsequent round of qualitative inspection was used to identify nonspecific activation patterns, major edge artefacts, and other indications for exclusion.
+Subjects whose _2-back > 0-back_ activation fell outside of 2 standard deviations of the group mean were flagged for individual inspection. A subsequent round of qualitative inspection was used to identify nonspecific activation patterns, major edge artefacts, and other indications for exclusion.
 
 #### Relative RMS displacement
 
+Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The _maximum relative displacement_ indicates the maximum single-volume motion of the subject according to the root-mean-square metric. For the purposes of n-back sample inclusion, hard thresholds were established at 0.5mm for mean relative RMS displacement and 6mm for maximum relative RMS displacement. Aggregation of motion variables and application of exclusion criteria were handled by the primary quality assessment script:
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA2`
