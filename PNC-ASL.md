@@ -15,9 +15,7 @@ The raw PCASL images were all preprocessed within the [xcpEngine](https://github
 2. prestats  
 3. Co-registration   
 
-####1.1) DICO preprocessing
-
-[@arosen: Perhaps clarify the importance of 4095? e.g..]
+####1.1) Preprocessing with distortion correction ("dico")
 
 The dico module performs several features such as calculating # of clips, calculation of tSNR, and most importantly the application of the RPS map to the raw time series. Nclips is the number of voxels which have an intensity value of 4095. Note that 4095 is the maximal (12-bit) intensity value that the scanner can register; any values exceeding 4095 are automatically truncated (or "clipped"), thus this value is used to quantify number of reading errors during the acquisition of the time series. Temporal SNR is also computed on the raw time series. The creation of the rps map is documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps). The application of the rps map is performed by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh) which has a brief write up which can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#2-apply-b0-maps-to-functional-and-perfusion-acquisitions). An example of a processed DICO module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/dico)
 
