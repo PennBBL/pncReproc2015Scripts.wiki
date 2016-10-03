@@ -29,9 +29,9 @@ The final binary mask to be used for voxelwise analyses was intersected with the
 [@arosen would place the final mask in a pcasl/masks folder as well]
 
 
-ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 is removed from the analysis.
+ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 was labeled `NA`.  Note that all mean CBF was calculated within an ROI only over non-zero voxels.  
 
-[@arosen can you provide any rough data regarding how common this was?]
+[@arosen can you provide any rough data regarding how common this was?  would check by looking at someone who was excluded for voxelwise coverage and checking an ROI that didn't ]
 
 
 ##### [tSNR](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL#tsnr)
