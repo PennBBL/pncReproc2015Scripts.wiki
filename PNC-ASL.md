@@ -25,11 +25,11 @@ The prestats module performs various steps in order to clean the data prior to c
 
 #####1.3) Co-registration 
 
-The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)). The registration is performed using flirt more specifically using BBR as the cost function. An example of a processed coreg module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/coreg)
+The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)). The registration is performed using [flirt](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FLIRT) more specifically using BBR as the cost function. An example of a processed coreg module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/coreg)
 
 ## ASL Quantification
 
-The dico module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantification is performed by one of Mark Elliots scripts which can be found on chead @ [/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh.](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/scripts/pcasl_quant_v7_afgr.sh) An example of a processed ASL module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/asl) 
+The asl module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantification is performed by one of Mark Elliots scripts which can be found on chead @ [/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh.](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/scripts/pcasl_quant_v7_afgr.sh) An example of a processed ASL module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/asl) 
 
 ## ASL Normalization
 
@@ -42,13 +42,12 @@ ROI values are produced within the [roiquant](https://github.com/PennBBL/restBol
 
 # PCASL QA Metrics
 
-General Overview: Quality assessment of PCASL images involves three steps, identifying high motion time series, identifying time series with high noise, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
+General Overview: Quality assessment of PCASL images grossly involves four steps, identifying high motion time series, identifying time series with high noise, computing mean GM values, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
 
+
+## Script to combine and flag PCASL QA outliers
 [Combine and identify outliers](https://github.com/PennBBL/restBold/blob/master/utils/qualityWrapper):  
 `${XCPEDIR}/utils/qualityWrapper -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/xcpFiles/pcasl_201606231423.dsn -S 3 -m "temporalSignalNoiseRatio relMeanRMSmotion"  -M "30 0.5"  -E "0 1"`   
-
-[Identify Coverage Issues](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n1601.R):
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore.R`
 
 ## tSNR
 
