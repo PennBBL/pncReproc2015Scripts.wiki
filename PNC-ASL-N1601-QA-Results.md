@@ -87,7 +87,7 @@ JLF Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_j
 Glasser Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_glasserPcaslValues.csv
 
 
-Brief: This csv contains the mean CBF value for each of the JLF ROI's 
+Brief: These csv contains the mean CBF value for each of the JLF ROI's 
 
 #### PCASL QA Values:
 
