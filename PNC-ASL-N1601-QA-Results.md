@@ -92,7 +92,7 @@ Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPc
 
 Brief: This csv contains the mean CBF value for each of the JLF ROI's 
 
-[@arosen: do we have glasser done for PCASl as well?]
+[@arosen: do we have glasser done for PCASl as well? If so would mention that in the prior document in ROIQUANT section]
 
 #### PCASL QA Values:
 
