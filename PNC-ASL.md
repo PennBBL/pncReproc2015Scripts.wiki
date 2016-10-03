@@ -39,6 +39,8 @@ The [norm module](https://github.com/PennBBL/restBold/blob/master/modules/norm/n
 
 ROI values are produced within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module. The ROI quantification is performed in the quantified ASL space. To perform this a transformation must be applied to the segmentation. Application of the transformations is dependent on the segmentation's original space. For JLF the transformation is applied to move the JLF segmentation from native structural space into asl quantified image space. This is performed using antsApplyTransformation. Following the transformation, the mean of the ROI's values is taken using [3dROIstat](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) from [afni](https://afni.nimh.nih.gov/afni/about). An example of a processed roiquant module can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/roiquant)
 
+[@arosen would mention glasser parcellation here as well]
+
 # PCASL QA Metrics
 
 General Overview: Quality assessment of PCASL images grossly involves four steps, identifying high motion time series, identifying time series with high noise, computing mean GM values, and identifying images with poor coverage. This is done to ensure that the reported values are usable and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
