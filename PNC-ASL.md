@@ -5,6 +5,7 @@ General Overview: Perfusion images are acquired as a time series with tagged and
 XCP Design file: [/data/joy/BBL/projects/pncReproc2015/pcasl/xcpFiles/pcasl.dsn](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/xcpFiles/pcasl.dsn)
 
 XCP Cohort file: /data/joy/BBL/projects/pncReproc2015/pcasl/xcpFiles/aslAllCohort.csv  
+
 XCP Version: xcpEngine-v0.3.6-localrelease 
 
 ##1.) Preprocessing steps
