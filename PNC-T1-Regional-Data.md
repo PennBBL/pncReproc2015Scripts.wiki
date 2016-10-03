@@ -1,7 +1,10 @@
-@arosen-- might consider splitting off regional quantification from QA into a separate wiki as they are actually conceptually different-- and this is long already.
+# How Anatomical Images were Processed 
 
+General Overview: Various metrics can be derived from the anatomical T1 mprage image. These inculde, but are not limited to, cortical thickness, ROI volume, and gray matter density. Various pipelines are used in order create these values, these specific pipelines are detailed below. 
 
-General Overview: T1 images received QA of two main types. 
+## Cortical Thickness
+
+  
 
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
 
