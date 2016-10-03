@@ -16,6 +16,8 @@ This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical t
   
 A more detailed breakdown of the ANTsCT pipeline can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)#pipeline)
 
+Cortical thickness values were computed using [this]() script following similar to logic to the [roiquant]() module in the xcpEngine
+
 ## Joint Label Fusion
 
 Joint label fusion is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT). 
