@@ -1,9 +1,18 @@
 # How Anatomical Images were Processed 
 
-General Overview: Various metrics can be derived from the anatomical T1 mprage image. These inculde, but are not limited to, cortical thickness, ROI volume, and gray matter density. Various pipelines are used in order create these values, these specific pipelines are detailed below. 
+General Overview: Various metrics can be derived from the anatomical T1 mprage image. These inculde, but are not limited to:  
+
+1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf) 
+2. [ROI volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3837555/)  
+3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
+
+The respective pipeline is elucidated upon below.
 
 ## Cortical Thickness
 
+Cortical thickness looks to find the respective voxel's distance from the white matter to the csf. The required input for this operation to occur is a raw structural mprage image.  
+
+This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The pipeline is detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). The major workhorse behind this pipeline is a bash script which is found within the ANTs release, [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh) is a link to the script. The BBL implemented this script and called it using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh) bash script in order to run this on the PNC sample. 
   
 
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
