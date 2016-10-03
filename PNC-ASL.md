@@ -82,3 +82,5 @@ Normalized images can be used to determine if there were prescription issues mad
 ## Mean CBF Value
 
 Generally neuroimaging perfusion values tend to be between [50-60](https://goo.gl/p4C7UN). While that value was derived from computerized topographic perfusion, it should be well understood that tissue that does not have sufficient perfusion will not be able to survive. While this may not work for subjects which may have suffered from ischemic events, subjects were flagged for poor image quality if they had generally negative or very low CBF GM values. This was done by taking the mean of the quantified pcasl image's GM using the template that the image was normalized to grey matter values. No hard cut off value is agreed upon within the BBL although 2.5 std's below the mean is generally used. 
+
+@arosen-- can you specify which GM segment you used for calcualting mean CBF? and what was the criteria you used here? i.e., what was 2.5SD?
