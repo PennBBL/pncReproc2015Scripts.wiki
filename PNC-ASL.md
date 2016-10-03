@@ -34,8 +34,6 @@ The coregistration brings the time series into the subjects brain extracted T1 s
 
 The asl module takes the input which is the filtered time series from the output of the previous three modules and outputs a quantified image. The quantification is performed by one of Mark Elliots scripts which can be found on chead @ [/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/scripts/pcasl_quant_v7_afgr.sh.](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/scripts/pcasl_quant_v7_afgr.sh) An example of a processed ASL module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/asl) 
 
-@arosen: is `pcasl_quant_v7_afgr.sh` in the github repo also?
-
 ## ASL Normalization
 
 The [norm module](https://github.com/PennBBL/restBold/blob/master/modules/norm/norm.mod) normalizes a list of inputs, which includes the quantified asl images, the reference slice, the brain mask used, as well as others, and puts them into the template space. The template used for the PNC reprocessing was the PNC specific template. Creation of the template details can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation). Normalization is performed using the transformation from the output of the [ANTsCT](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)) processing pipeline. The transformation is applied using antsApplyTransform. An example of a processed norm module can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/norm)
