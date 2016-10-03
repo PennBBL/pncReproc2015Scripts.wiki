@@ -91,12 +91,10 @@ Brief: This csv contains the mean CBF value for each of the JLF ROI's
 
 #### PCASL QA Values:
 
-Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPcaslQaData.csv  
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_PcaslQaData.csv  
 
-[@arosen-- would remove `jlf` from this name as is general across all pcasl data.  would also remove last col-- image path-- as it has PHI and am worried about it being emailed around]/
+Breif: This csv conatins the QA variables and their respective values, as well as exclusion flags 
 
 #### PCASL QA Values Dictionary:
 
 Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/pcaslQADataDictionary.csv
-
-[@arosen-- would make this a tab delimited .txt file so when loads it is easier to read (commas in description lead to odd parsing).  Also `sufficient` is mis-spelled].
