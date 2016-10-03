@@ -46,7 +46,7 @@ ROI values are produced within the [roiquant](https://github.com/PennBBL/restBol
 
 # PCASL QA Metrics
 
-General Overview: Quality assessment of PCASL images grossly involves four steps, identifying high motion time series, identifying time series with high noise, computing mean GM values, and identifying images with poor coverage. This is done to ensure that the reported values are trustable, and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
+General Overview: Quality assessment of PCASL images grossly involves four steps, identifying high motion time series, identifying time series with high noise, computing mean GM values, and identifying images with poor coverage. This is done to ensure that the reported values are usable and of high quality. The goal of this wiki is to discuss briefly how these tasks were performed.
 
 
 ## Script to combine and flag PCASL QA outliers
