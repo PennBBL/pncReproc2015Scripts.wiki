@@ -77,6 +77,7 @@ Based on previous work by [Ryan Hopson](https://scholar.google.com/citations?use
 
 Normalized images can be used to determine if there were prescription issues made during the acquisition of the stage of the sequence. Images with poor coverage generally have to be identified with some manual input. Locations of the brain such as the prefrontal cortex, temporal horns, and occipital poles, are generally areas where images can suffer due to coverage issues. 
 
+@arosen-- did you use a script to do this?
 
 ## Mean CBF Value
 
