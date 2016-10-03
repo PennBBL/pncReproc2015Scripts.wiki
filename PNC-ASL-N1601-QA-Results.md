@@ -21,13 +21,8 @@ The main job of this script was to identify the images that are not useable from
 (Those values are indexed at 1 - fslview indexes' at 0)
 Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort. This resulted in 67 subjects being flagged. 
 
-The final coverage mask can be found on chead @ `/data/joy/BBL/projects/pncReproc2015/pcasl/QA/n1601-QA/allNonFlaggeImage_Tmean_mul1511.nii.gz`. Which is a mask of all subjects that were not flagged based on coverage issues. 
+The final coverage mask can be found on chead @ `/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_PcaslCoverageMask.nii.gz`. Which is a mask of all subjects that were not flagged based on coverage issues. 
 The coverage exclude should only be applied to a voxel wise analysis. 
-
-The final binary mask to be used for voxelwise analyses was intersected with the cortical GM prior from the template and is here:
-
-[@arosen would place the final mask in a pcasl/masks folder as well]
-
 
 ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 was labeled `NA`.  Note that all mean CBF was calculated within an ROI only over non-zero voxels.  
 
@@ -88,11 +83,11 @@ This script has two output CSV's the first is the PCASL values using the JLF seg
 
 #### PCASL Values:  
 
-Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPcaslValues.csv
+JLF Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPcaslValues.csv
+Glasser Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_glasserPcaslValues.csv
+
 
 Brief: This csv contains the mean CBF value for each of the JLF ROI's 
-
-[@arosen: do we have glasser done for PCASl as well? If so would mention that in the prior document in ROIQUANT section]
 
 #### PCASL QA Values:
 
