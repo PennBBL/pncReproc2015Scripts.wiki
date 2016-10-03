@@ -79,12 +79,14 @@ This script has two output CSV's the first is the PCASL values, and the second i
 
 #### PCASL Values:  
 
-Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/n1601_jlfPcaslValues.csv
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPcaslValues.csv
 
 Brief: This csv contains the mean CBF value for each of the JLF ROI's 
 
 #### PCASL QA Values:
 
-Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/n1601_jlfPcaslQaData.csv  
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPcaslQaData.csv  
 
-Breif: This csv contains the quality and exclusion data for the pcasl n1601 data. A csv header library can be found
+#### PCASL QA Values Dictionary:
+
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/pcaslQADataDictionary.csv
