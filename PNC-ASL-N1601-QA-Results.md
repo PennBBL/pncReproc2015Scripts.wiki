@@ -72,3 +72,19 @@ F = pcaslMeanGMValueExclude
 *Total Processed*: 1578  
 *Total Useable for ROI wise studies*:1460  
 *Total Useable for voxelwise studies*:1406  
+
+## Script Output
+
+This script has two output CSV's the first is the PCASL values, and the second is the PCASL QA values, find details about both below:
+
+#### PCASL Values:  
+
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/n1601_jlfPcaslValues.csv
+
+Brief: This csv contains the mean CBF value for each of the JLF ROI's 
+
+#### PCASL QA Values:
+
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/n1601_jlfPcaslQaData.csv  
+
+Breif: This csv contains the quality and exclusion data for the pcasl n1601 data. A csv header library can be found
