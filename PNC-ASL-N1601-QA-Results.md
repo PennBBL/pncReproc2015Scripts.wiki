@@ -6,13 +6,9 @@
 
 ## Script brief
 
-This script QA's the n1601 asl images using the metrics listed above. This script requires for all of the asl images to be have been run through the [xcpEngine](https://github.com/PennBBL/restBold) and for them to be stored in:
+This script QA's the n1601 asl images using the metrics listed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL#pcasl-qa-metrics). This script requires for all of the asl images to be have been run through the [xcpEngine](https://github.com/PennBBL/restBold) and for them to be stored in:
 
 `/data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/`
-
-The final output of this script is the pcasl JLF mars quantification csv with quality metrics and quality flag status, the output csv can be found here:
-
-`/data/joy/BBL/projects/pncReproc2015/pcasl/cbfValues/n1601_jlfPcasl.csv`
 
 ####Results
 The main job of this script was to identify the images that are not useable from the n1601 cohort due to coverage, motion, poor signal, and outlier CBF values. The resulting values applied can be found below:
