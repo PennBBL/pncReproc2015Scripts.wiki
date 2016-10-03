@@ -23,9 +23,6 @@ The dico module performs several features such as calculating # of clips, calcul
 
 The prestats module performs various steps in order to clean the data prior to co-registration and quantification, these include, discarding volumes, calculation of motion parameters, correction of the subjects motion, brain extraction, and finally applying a spatial filter. The final 8 volumes of pcasl time series are discarded. This is because the fat signal suppression from the sequence begins to fail later in the sequence. Fat suppression is used because fat has a very high T1 signal, and because the signal difference between tagged and untagged images is very small, without the fat suppression the % difference is very small. The fat signal suppression begins to deteriorate over time, to counteract for this phenomenon the final 8 TR's of the time series are discarded.  Motion parameters are calculated and registration is performed using [mcflirt](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT). Brain extraction is performed using [bet](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET). A spatial filter is applied using [susan](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/SUSAN) with a 6 mm kernel. An example of a processed prestats module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/prestats).
 
-@arosen, I love example directory structure link, but would still describe in words what each of these images are here and throughout.  Let's talk about the best way to do this
-
-
 #####1.3) Co-registration 
 
 The coregistration brings the time series into the subjects brain extracted T1 space from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)). The registration is performed using [flirt](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FLIRT) more specifically using BBR as the cost function. An example of a processed coreg module directory can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/coreg)
@@ -41,8 +38,6 @@ The [norm module](https://github.com/PennBBL/restBold/blob/master/modules/norm/n
 ## ASL ROI Quantification
 
 ROI values are produced within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module. The ROI quantification is performed in the quantified ASL space. To perform this a transformation must be applied to the segmentation. Application of the transformations is dependent on the segmentation's original space. For JLF the transformation is applied to move the JLF segmentation from native structural space into asl quantified image space. This is performed using antsApplyTransformation. Following the transformation, the mean of the ROI's values is taken using [3dROIstat](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) from [afni](https://afni.nimh.nih.gov/afni/about). An example of a processed roiquant module can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/pcasl/xcpExampleDirectory/roiquant)
-
-@arosen: may want to note which segmentations you used for this up front. also may want to provide 1 line about how missing data (coverage) is handled (i.e., <50%).
 
 # PCASL QA Metrics
 
@@ -77,10 +72,8 @@ Based on previous work by [Ryan Hopson](https://scholar.google.com/citations?use
 
 Normalized images can be used to determine if there were prescription issues made during the acquisition of the stage of the sequence. Images with poor coverage generally have to be identified with some manual input. Locations of the brain such as the prefrontal cortex, temporal horns, and occipital poles, are generally areas where images can suffer due to coverage issues. 
 
-@arosen-- did you use a script to do this?
 
 ## Mean CBF Value
 
 Generally neuroimaging perfusion values tend to be between [50-60](https://goo.gl/p4C7UN). While that value was derived from computerized topographic perfusion, it should be well understood that tissue that does not have sufficient perfusion will not be able to survive. While this may not work for subjects which may have suffered from ischemic events, subjects were flagged for poor image quality if they had generally negative or very low CBF GM values. This was done by taking the mean of the quantified pcasl image's GM using the template that the image was normalized to grey matter values. No hard cut off value is agreed upon within the BBL although 2.5 std's below the mean is generally used. 
 
-@arosen-- can you specify which GM segment you used for calcualting mean CBF? and what was the criteria you used here? i.e., what was 2.5SD?
