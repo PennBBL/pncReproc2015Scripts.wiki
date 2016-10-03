@@ -19,7 +19,20 @@ The main job of this script was to identify the images that are not useable from
 `zCoord.a <- c(29, 27, 27, 32, 33, 28)`   
 
 (Those values are indexed at 1 - fslview indexes' at 0)
-Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort. This resulted in 67 subjects being flagged. The final coverage mask can be found on chead @ `/data/joy/BBL/projects/pncReproc2015/pcasl/QA/n1601-QA/allNonFlaggeImage_Tmean_mul1511.nii.gz`. Which is a mask of all subjects that were not flagged based on coverage issues. The coverage exclude should only be applied to a voxel wise analysis. ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 is removed from the analysis.
+Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort. This resulted in 67 subjects being flagged. 
+
+The final coverage mask can be found on chead @ `/data/joy/BBL/projects/pncReproc2015/pcasl/QA/n1601-QA/allNonFlaggeImage_Tmean_mul1511.nii.gz`. Which is a mask of all subjects that were not flagged based on coverage issues. 
+The coverage exclude should only be applied to a voxel wise analysis. 
+
+The final binary mask to be used for voxelwise analyses was intersected with the cortical GM prior from the template and is here:
+
+[@arosen would place the final mask in a pcasl/masks folder as well]
+
+
+ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 is removed from the analysis.
+
+[@arosen can you provide any rough data regarding how common this was?]
+
 
 ##### [tSNR](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL#tsnr)
 Any image with a tSNR below 30 was rm'ed from the final cohort. This resulted in 61 subjects being excluded for tSNR alone. 
@@ -71,7 +84,7 @@ F = pcaslMeanGMValueExclude
 
 ## Script Output
 
-This script has two output CSV's the first is the PCASL values, and the second is the PCASL QA values, find details about both below:
+This script has two output CSV's the first is the PCASL values using the JLF segmentation, and the second is the PCASL QA values, find details about both below:
 
 #### PCASL Values:  
 
@@ -79,10 +92,16 @@ Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPc
 
 Brief: This csv contains the mean CBF value for each of the JLF ROI's 
 
+[@arosen: do we have glasser done for PCASl as well?]
+
 #### PCASL QA Values:
 
 Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_jlfPcaslQaData.csv  
 
+[@arosen-- would remove `jlf` from this name as is general across all pcasl data.  would also remove last col-- image path-- as it has PHI and am worried about it being emailed around]/
+
 #### PCASL QA Values Dictionary:
 
 Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/pcaslQADataDictionary.csv
+
+[@arosen-- would make this a tab delimited .txt file so when loads it is easier to read (commas in description lead to odd parsing).  Also `sufficient` is mis-spelled].
