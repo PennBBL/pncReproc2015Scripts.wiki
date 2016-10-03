@@ -6,7 +6,7 @@ General Overview: Various metrics can be derived from the anatomical T1 mprage i
 2. [ROI volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3837555/)  
 3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
 
-The respective pipeline is elucidated upon below.
+Each respective pipeline is elucidated upon below.
 
 ## Cortical Thickness
 
@@ -14,6 +14,26 @@ Cortical thickness looks to find the respective voxel's distance from the white 
 
 This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The pipeline is detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). The major workhorse behind this pipeline is a bash script which is found within the ANTs release, [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh) is a link to the script. The BBL implemented this script and called it using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh) bash script in order to run this on the PNC sample. 
   
+A more detailed breakdown of the ANTsCT pipeline can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)#pipeline)
+
+## Joint Label Fusion
+
+Joint label fusion is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT). 
+
+The hierarchy of scripts required to call ants JLF is as follows 1 being the highest level script which is called:
+
+1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/submitWrapper.sh)  
+2. [run_JLF_wrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/run_JLF_wrapper.sh)
+3. [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl)
+4. [antsJointLabelFusion.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsJointLabelFusion.sh)
+
+
+JLF scripts can be found 
+
+
+
+
+
 
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
 
