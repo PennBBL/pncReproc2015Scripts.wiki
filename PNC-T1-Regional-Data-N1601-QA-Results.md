@@ -88,8 +88,8 @@ Scripts:
 
 Output: Manual outlier inspection output csv's can be found her on chead:
 
-Angel: `/data/joy/BBL/projects/pncReproc2015/n1601QAT1/manualQAOutput/agarzaoutfile16_08_18_15_52_00.csv` 
-Adon: `/data/joy/BBL/projects/pncReproc2015/n1601QAT1/manualQAOutput/arosenoutfile16_08_18_13_23_16.csv`
+Angel: `/data/joy/BBL/projects/pncReproc2015/n1601QAT1/manualQAOutput/agarzaoutfile16_08_18_15_52_00.csv`   
+Adon: `/data/joy/BBL/projects/pncReproc2015/n1601QAT1/manualQAOutput/arosenoutfile16_08_18_13_23_16.csv`  
 
 The final n1601 inclusion list can be found here on chead:
 
