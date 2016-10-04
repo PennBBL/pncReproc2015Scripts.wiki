@@ -3,7 +3,7 @@
 General Overview: Various metrics can be derived from the anatomical T1 mprage image. These inculde, but are not limited to:  
 
 1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf) 
-2. [ROI volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3837555/)  
+2. [ROI volume](http://www.sciencedirect.com/science/article/pii/S1053811903007316)  
 3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
 
 Each respective pipeline is expanded upon below.
@@ -20,7 +20,7 @@ Cortical thickness ROI values were produced using [this script](https://github.c
 
 ## Joint Label Fusion
 
-Joint label fusion is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT).
+[Joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427) is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT).
 
 JLF Also required a specific ANTs build which can be found on chead here:
 
