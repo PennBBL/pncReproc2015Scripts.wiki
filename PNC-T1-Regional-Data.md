@@ -41,7 +41,7 @@ In order to run one subject specifically run the antsJLF_OASIS30CustomSubset_afg
 
 `antsJLF_OASIS30CustomSubset_afgr.pl <inputBrain.nii.gz> <outputFileRoot> <brainExtractedFlag> <keepWarpsFlag> <atlasSubset>`
 
-The atlas subset used to process the PNC was the Younger24 subset here are the demographics of this atlas subset:
+The atlas subset used to process the PNC was the Younger24 subset of the [OASIS](http://www.oasis-brains.org/) label set. Here are the demographics of this atlas subset:
 
   Sex   
   F:16  
@@ -55,7 +55,9 @@ The atlas subset used to process the PNC was the Younger24 subset here are the d
  3rd Qu.:28.25  
  Max.   :45.00  
 
+The OASIS label set can be found here on chead:
 
+`/data/joy/BBL/labelSets/OASIS30/`
 
 
 
