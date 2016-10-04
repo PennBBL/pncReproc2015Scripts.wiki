@@ -74,22 +74,22 @@ Example Output Contents and explanation of what they are:
 ####Example Images
 **mag1_brain.nii example images**
 
-![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1Brain/Screen%20Shot%202016-01-29%20at%202.47.04%20PM.png)
+![Sagital Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.42%20PM.png)
 
 
 
 **mag1.nii example images**
 
-![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag1/Screen%20Shot%202016-01-29%20at%202.36.48%20PM.png)
+![Sagital Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mag1Brain/Screen%20Shot%202016-01-29%20at%202.47.00%20PM.png)
 
 
 **mag2.nii example images**
 
-![Sagital Phase](https://raw.githubusercontent.com/PennBBL/pncReproc2015Scripts/master/wikiImages/dicoWikiImages/mag2/Screen%20Shot%202016-01-29%20at%202.50.03%20PM.png)
+![Sagital Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mag2/Screen%20Shot%202016-01-29%20at%202.50.01%20PM.png)
 
 **mask.nii example images**
 
-![Sagital Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mask/Screen%20Shot%202016-01-29%20at%202.50.54%20PM.png)
+![Sagital Phase](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/wikiImages/dicoWikiImages/mask/Screen%20Shot%202016-01-29%20at%202.50.52%20PM.png)
 
 **rpsmap.nii example image**
 
