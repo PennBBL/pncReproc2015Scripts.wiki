@@ -20,7 +20,11 @@ Cortical thickness ROI values were produced using [this script](https://github.c
 
 ## Joint Label Fusion
 
-Joint label fusion is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT). 
+Joint label fusion is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT).
+
+JLF Also required a specific ANTs build which can be found on chead here:
+
+`/data/joy/BBL/applications/ANTsJLF_201603/`
 
 The hierarchy of scripts required to call ants JLF is as follows 1 being the highest level script which is called:
 
@@ -29,8 +33,25 @@ The hierarchy of scripts required to call ants JLF is as follows 1 being the hig
 3. [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl)
 4. [antsJointLabelFusion.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsJointLabelFusion.sh)
 
+In order to submit JLF jobs in bulk to [CFN's](https://cfn.upenn.edu/index.htm) sge grid run the submitWrapper script as follows:
 
-JLF scripts can be found 
+`submitWrapper.sh 1`
+
+In order to run one subject specifically run the antsJLF_OASIS30CustomSubset_afgr.pl script as follows:
+
+`antsJLF_OASIS30CustomSubset_afgr.pl <inputBrain.nii.gz> <outputFileRoot> <brainExtractedFlag> <keepWarpsFlag> <atlasSubset>`
+
+The atlas subset used to process the PNC was the Younger24 subset here are the demographics of this atlas subset:
+
+  Younger24 - Maintains the same 2:1 female:male ratio of the original, but biased towards younger subjects
+
+  Sex         Age
+  F:16   Min.   :18.00
+  M: 8   1st Qu.:20.00
+         Median :22.50
+         Mean   :24.96
+         3rd Qu.:28.25
+         Max.   :45.00
 
 
 
