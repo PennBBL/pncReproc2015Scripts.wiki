@@ -38,7 +38,11 @@ Brief: JLF volumes were produced using [fslstats's](http://fsl.fmrib.ox.ac.uk/fs
 
 `fslstats <yourJlfLabels.nii.gz> -H 208 0 207`
 
-This was performed and the output was prepared by various scripts. The scripts can all be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/volumeValuesScripts). 
+Scripts: The final output for the JLF volume values were produced by scripts which can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/volumeValuesScripts). Find a brief explanation of these scripts and what they do below:
+
+1. [prepareDataValues.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepareDataValues.sh): This is the top level script which should be called to produce all of the output. It can be called by:
+
+`/bin/bash prepareDataValues.sh`
 
 
 JLF volumes were produced by 
