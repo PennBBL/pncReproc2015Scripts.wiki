@@ -14,7 +14,15 @@ Brief: Raw anatomical images were viewed by three independent raters from within
 
 Scripts: Manual QA was performed on monstrum, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
 
-When combining 
+Here are the resulting mean across raters n for each bin:
+
+0: 11  
+.33: 9  
+.66: 30  
+1: 49  
+1.33: 56  
+1.66: 166  
+2: 1280
 
 
 
