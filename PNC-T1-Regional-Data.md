@@ -16,7 +16,7 @@ This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical t
   
 A more detailed breakdown of the ANTsCT pipeline, specific to the BBL's implementation, can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)#pipeline)
 
-Cortical thickness ROI values were produced using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). It follows logic similar to that of the [roiqaunt](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod), in that [afni's](https://afni.nimh.nih.gov/afni/) [3dROIstats](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) was used to produce the average value within each ROI for the specified mask. GMD values are also produced in this script and will be further expanded upon lower in this wiki. 
+Cortical thickness ROI values were produced using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). It follows logic similar to that of the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod), in that [afni's](https://afni.nimh.nih.gov/afni/) [3dROIstats](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) was used to produce the average value within each ROI for the specified mask. GMD values are also produced in this script and will be further expanded upon lower in this wiki. 
 
 ## Joint Label Fusion
 
