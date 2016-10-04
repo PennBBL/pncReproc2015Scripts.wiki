@@ -10,9 +10,9 @@ Each of these steps is further expanded upon below
 
 ## Tertiary Rating 
 
-Images were viewed by three independent raters from within the BBL, who were trained by [David Roalf](http://davidroalf.com/) and [Theodore Satterthwaite](http://www.satterthwaitelab.com/tds/). Images were flagged on a tertiary scale(0-2). A zero indicates a non useable image. A one indicates a image of decent quality. A two indicates a image of superior quality. Images were flagged based on apparent motion, bias field issues, and ringing. **ADD QAP VALIDATION PAPER LINK WHEN PUBLISHED HERE**  
+Brief: Raw anatomical images were viewed by three independent raters from within the BBL, who were trained by [David Roalf](http://davidroalf.com/) and [Theodore Satterthwaite](http://www.satterthwaitelab.com/tds/). Images were flagged on a tertiary scale(0-2). A zero indicates a non useable image. A one indicates a image of decent quality. A two indicates a image of superior quality. Images were flagged based on apparent motion, bias field issues, and ringing. **ADD QAP VALIDATION PAPER LINK WHEN PUBLISHED HERE**  
 
-
+Scripts: Manual QA was performed on monstrum, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
 
 
 
