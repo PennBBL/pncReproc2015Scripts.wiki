@@ -43,15 +43,17 @@ In order to run one subject specifically run the antsJLF_OASIS30CustomSubset_afg
 
 The atlas subset used to process the PNC was the Younger24 subset here are the demographics of this atlas subset:
 
-  Younger24 - Maintains the same 2:1 female:male ratio of the original, but biased towards younger subjects
+  Sex 
+  F:16
+  M: 8   
 
-  Sex         Age
-  F:16   Min.   :18.00  
-  M: 8   1st Qu.:20.00  
-         Median :22.50  
-         Mean   :24.96  
-         3rd Qu.:28.25  
-         Max.   :45.00  
+ Age
+ Min.   :18.00  
+ 1st Qu.:20.00          
+ Median :22.50  
+ Mean   :24.96  
+ 3rd Qu.:28.25  
+ Max.   :45.00  
 
 
 
