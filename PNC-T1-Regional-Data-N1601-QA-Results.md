@@ -44,6 +44,22 @@ Scripts: The final output for the JLF volume values were produced by scripts whi
 
 `/bin/bash prepareDataValues.sh`
 
+2. [prepSubjFields.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepSubjFields.R): This script is called from within prepareDataValues.sh and creates the proper bblid and scanid fields.
+
+3. [prepVolHeader.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepVolHeader.R): This script is called within prepareDataValues.sh and creates the JLF column names.
+
+4. [prepCtHeader.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/prepCtHeader.R): This script is called within prepareDataValues.sh and creates the ANTsCT segmentation column names.
+
+5. [combineAllVolVals.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/combineAllVolVals.R): This script is called within prepareDataValues.sh and combines the QA variables and writes the proper output.
+
+Output: The properly formatted volume values for the n1601 can be found here on chead:
+
+`/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_antsCtVol_jlfVol.csv`
+
+#### ANTsCT Values
+
+
+
 
 JLF volumes were produced by 
 
