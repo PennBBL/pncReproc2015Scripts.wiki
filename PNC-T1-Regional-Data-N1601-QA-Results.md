@@ -24,6 +24,25 @@ Here are the resulting mean across raters n for each bin:
 1.66: 166  
 2:    1280
 
+## Outlier flagging
+
+Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) deviant images were identified for the JLF, CT, CT Seg, and GMD pipelines based on ROI outliers and a laterality check. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). This script was run on monstrum by [Angel](https://github.com/angelgar). 
+
+This script resulted in various flags, the break down of flagging can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/chead/n1601_anatomicalFlagStatus.csv)
+
+## Manual Check of Outliers
+
+To ensure that the outliers were not flagged for 
+
+
+
+
+
+
+
+
+
+
 
 
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
