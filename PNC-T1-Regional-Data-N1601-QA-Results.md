@@ -94,3 +94,9 @@ Adon: `/data/joy/BBL/projects/pncReproc2015/n1601QAT1/manualQAOutput/arosenoutfi
 The final n1601 inclusion list can be found here on chead:
 
 `/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_t1QaData.csv`
+
+The final results of these QA steps were:
+
+Include: 1521  
+Exclude: 80  
+Reprocess: 19  
