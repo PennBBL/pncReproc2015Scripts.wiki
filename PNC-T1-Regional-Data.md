@@ -46,12 +46,12 @@ The atlas subset used to process the PNC was the Younger24 subset here are the d
   Younger24 - Maintains the same 2:1 female:male ratio of the original, but biased towards younger subjects
 
   Sex         Age
-  F:16   Min.   :18.00
-  M: 8   1st Qu.:20.00
-         Median :22.50
-         Mean   :24.96
-         3rd Qu.:28.25
-         Max.   :45.00
+  F:16   Min.   :18.00  
+  M: 8   1st Qu.:20.00  
+         Median :22.50  
+         Mean   :24.96  
+         3rd Qu.:28.25  
+         Max.   :45.00  
 
 
 
