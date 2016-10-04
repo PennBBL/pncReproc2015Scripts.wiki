@@ -1,3 +1,23 @@
+# T1 Regional Modality QA Process
+
+Brief: Regional data derived from various pipelines (detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Regional-Data)) went through various QA steps. These involved:
+
+1. Tertiary rating by three raters
+2. Flagging for based on standard deviation
+3. Manual review of flagged images
+
+Each of these steps is further expanded upon below
+
+## Tertiary Rating 
+
+Images were viewed by three independent raters from within the BBL, who were trained by [David Roalf](http://davidroalf.com/) and [Theodore Satterthwaite](http://www.satterthwaitelab.com/tds/). Images were flagged on a tertiary scale(0-2). A zero indicates a non useable image. A one indicates a image of decent quality. A two indicates a image of superior quality. Images were flagged based on apparent motion, bias field issues, and ringing. **ADD QAP VALIDATION PAPER LINK WHEN PUBLISHED HERE**  
+
+
+
+
+
+
+
 a) manual QA of raw images.  All images were rated by three independent raters (KS, PV, JB), on a 0-2 scale
 
 b) post-processing QA. Images received post-processing QA based on the output of three related pipelines: JLF, antsCT, and Atropos GMD. 
