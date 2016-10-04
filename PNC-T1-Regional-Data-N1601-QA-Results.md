@@ -32,6 +32,17 @@ This script resulted in various flags, the break down of flagging can be found [
 
 The inputs to this script are the quantified modality values for the JLF parcellation find below how these values were created:
 
+#### JLF Volumes:
+
+Brief: JLF volumes were produced using [fslstats's](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) histogram option. An example for how to call fslstats to produce a histogram for a JLF parcellation can be found below:
+
+`fslstats <yourJlfLabels.nii.gz> -H 208 0 207`
+
+This was performed and the output was prepared by various scripts. The scripts can all be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/volumeValuesScripts). 
+
+
+JLF volumes were produced by 
+
 ## Manual Check of Outliers
 
 To ensure that the outliers were not flagged for 
