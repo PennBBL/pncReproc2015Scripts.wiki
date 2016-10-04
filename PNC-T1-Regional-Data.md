@@ -6,7 +6,7 @@ General Overview: Various metrics can be derived from the anatomical T1 mprage i
 2. [ROI volume](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3837555/)  
 3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
 
-Each respective pipeline is elucidated upon below.
+Each respective pipeline is expanded upon below.
 
 ## Cortical Thickness
 
@@ -14,9 +14,9 @@ Cortical thickness looks to find the respective voxel's distance from the white 
 
 This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The pipeline is detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). The major workhorse behind this pipeline is a bash script which is found within the ANTs release, [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh) is a link to the script. The BBL implemented this script and called it using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh) bash script in order to run this on the PNC sample. 
   
-A more detailed breakdown of the ANTsCT pipeline can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)#pipeline)
+A more detailed breakdown of the ANTsCT pipeline, specific to the BBL's implementation, can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)#pipeline)
 
-Cortical thickness values were computed using [this]() script following similar to logic to the [roiquant]() module in the xcpEngine
+Cortical thickness ROI values were produced using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). It follows logic similar to that of the [roiqaunt](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod), in that [afni's](https://afni.nimh.nih.gov/afni/) [3dROIstats](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) was used to produce the average value within each ROI for the specified mask. GMD values are also produced in this script and will be further expanded upon lower in this wiki. 
 
 ## Joint Label Fusion
 
