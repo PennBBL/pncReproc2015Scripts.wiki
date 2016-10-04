@@ -16,13 +16,13 @@ Scripts: Manual QA was performed on monstrum, the script used to QA all of the n
 
 Here are the resulting mean across raters n for each bin:
 
-0: 11  
-.33: 9  
-.66: 30  
-1: 49  
+0:    11  
+.33:  9  
+.66:  30  
+1:    49  
 1.33: 56  
 1.66: 166  
-2: 1280
+2:    1280
 
 
 
