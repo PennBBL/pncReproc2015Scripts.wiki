@@ -30,6 +30,8 @@ Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncRep
 
 This script resulted in various flags, the break down of flagging can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/chead/n1601_anatomicalFlagStatus.csv)
 
+The inputs to this script are the quantified modality values for the JLF parcellation find below how these values were created:
+
 ## Manual Check of Outliers
 
 To ensure that the outliers were not flagged for 
