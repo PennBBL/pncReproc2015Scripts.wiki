@@ -59,6 +59,17 @@ The OASIS label set can be found here on chead:
 
 `/data/joy/BBL/labelSets/OASIS30/`
 
+## GMD
+
+GMD values are actually the results from a soft segmentation of a structural image. The soft segmentation used to produce the GMD values came from [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) tool which is part of the [ANTs'](https://github.com/stnava/ANTs/) toolkit.
+
+The GMD processing is dependent upon the completion of the ANTsCT pipeline, following the completion of cortical thickness processing GMD and CT values were produced using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)
+
+
+
+
+
+
 
 
 
