@@ -56,8 +56,21 @@ Output: The properly formatted volume values for the n1601 can be found here on 
 
 `/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_antsCtVol_jlfVol.csv`
 
+#### Atropos 3 Class GMD Values:
+
+Brief: GMD values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepAtroposGMDJLFOutput.R).
+
+Output: The n1601 GMD values can be found here on chead:
+
+`/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_jlfGMD.csv`
+
 #### ANTsCT Values
 
+Breif: CT values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepAntsCTJLFOutput.R).
+
+Output: The n1601 CT values can be found here on chead:
+
+`/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_jlfCt.csv`
 
 
 
