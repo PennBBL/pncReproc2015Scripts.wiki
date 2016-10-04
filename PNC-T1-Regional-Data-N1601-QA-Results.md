@@ -14,7 +14,7 @@ Brief: Raw anatomical images were viewed by three independent raters from within
 
 Scripts: Manual QA was performed on monstrum, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
 
-
+When combining 
 
 
 
