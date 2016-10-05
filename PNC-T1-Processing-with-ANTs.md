@@ -3,7 +3,7 @@
 General Overview: Various metrics can be derived from the anatomical T1 mprage image. These inculde, but are not limited to:  
 
 1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf) 
-2. [ROI volume](http://www.sciencedirect.com/science/article/pii/S1053811903007316)  
+2. [ROI volume](http://www.sciencedirect.com/science/article/pii/S1053811906006458)  
 3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
 
 Each respective pipeline is expanded upon below.
