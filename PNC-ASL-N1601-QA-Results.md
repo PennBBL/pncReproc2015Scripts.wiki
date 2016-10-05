@@ -89,6 +89,30 @@ Glasser Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n16
 
 Brief: These csv contains the mean CBF value for each of the JLF ROI's 
 
+#### Regression testing
+
+In order to ensure the replicability of PCASL processing outputs, a subsample of 19 subjects was selected at random from among the members of the PCASL cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 19 subjects. Voxelwise and ROI-wise PCASL values were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
+
+To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the 
+
+```
+for s in $subj
+do
+echo "${s} Voxelwise cross-correlation: Subject-specific quantification, subject space"
+fslcc /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/*aslQuantSST1.nii.gz /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/*aslQuantSST1.nii.gz
+echo "${s} Voxelwise cross-correlation: Standard quantification, subject space"
+fslcc /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/*aslQuantStdT1.nii.gz /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/*aslQuantStdT1.nii.gz
+echo "${s} Voxelwise cross-correlation: Subject-specific quantification, standard space"
+fslcc /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/norm/*asl_quant_ssT1Std.nii.gz /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/norm/*asl_quant_ssT1Std.nii.gz
+echo "${s} Voxelwise cross-correlation: Standard quantification, standard space"
+fslcc /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/norm/*asl_quant_stdT1Std.nii.gz /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/norm/*asl_quant_stdT1Std.nii.gz
+echo "${s} ROI-wise quantification: Standard quantification"
+diff /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/roi/JLF/*_JLF_val_asl_quant_stdT1.1D /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/roi/JLF/*_JLF_val_asl_quant_stdT1.1D
+echo "${s} ROI-wise quantification: Subject-specific quantification"
+diff /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/roi/JLF/*_JLF_val_asl_quant_ssT1.1D /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/roi/JLF/*_JLF_val_asl_quant_ssT1.1D
+done
+```
+
 #### PCASL QA Values:
 
 Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/n1601_PcaslQaData.csv  
@@ -97,4 +121,4 @@ Breif: This csv conatins the QA variables and their respective values, as well a
 
 #### PCASL QA Values Dictionary:
 
-Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/pcaslQADataDictionary.csv
+Location: /data/joy/BBL/studies/pnc/summaryData_n1601_20160823/pcasl/pcaslQADataDictionary.txt
