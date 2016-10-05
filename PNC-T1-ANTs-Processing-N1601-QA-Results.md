@@ -45,6 +45,8 @@ This script resulted in various flags, the break down of flagging can be found [
 
 The inputs to this script are the quantified modality values for the JLF parcellation find below how these values were created:
 
+[@arosen-- let's talk, but the steps below seem more focused on actually assembling the regional data, not flagging outliers. Is that true?]
+
 #### JLF Volumes:
 
 Brief: JLF volumes were produced using [fslstats's](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) histogram option. An example for how to call fslstats to produce a histogram for a JLF parcellation can be found below:
@@ -85,6 +87,7 @@ Output: The n1601 CT values can be found here on chead:
 
 `/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_jlfCt.csv`
 
+[@arosen-- it seems like now you have a .csv's with the regional volumes. . . what script did you use to to identify outliers? that was the header for this section but as far as I can tell it has not been done yet.]
 
 ## Manual Check of Outliers
 
