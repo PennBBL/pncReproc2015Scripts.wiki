@@ -35,7 +35,11 @@ Images with rating >0 were considered usable, and the "average rating" across th
 
 ## Outlier flagging
 
-Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) deviant images were identified for the JLF, CT, CT Seg, and GMD pipelines based on ROI outliers and a laterality check. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). This script was run on monstrum by [Angel](https://github.com/angelgar). 
+Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) images of potentially poor quality were identified based on outlying values from the quantified regional summary measures.  This was done for JLF, CT, CT Seg, and GMD pipelines.  Regional measures were flagged based on both raw regional values and laterality. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). T
+
+Note that this script was run on monstrum by [Angel](https://github.com/angelgar). 
+
+[@arosen: why run on monstrum?]
 
 This script resulted in various flags, the break down of flagging can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/chead/n1601_anatomicalFlagStatus.csv)
 
