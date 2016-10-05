@@ -2,19 +2,23 @@
 
 Brief: Regional data derived from various pipelines (detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Regional-Data)) went through various QA steps. These involved:
 
-1. Tertiary rating by three raters
-2. Flagging for based on standard deviation
-3. Manual review of flagged images
+1. Manual, independent rating of raw images in triplicate
+2. Distribution-based flagging of quantified measures from pipeline output
+3. Manual review of flagged images from #2
 
 Each of these steps is further expanded upon below
 
-## Tertiary Rating 
+## Manual rating of raw T1 images
 
-Brief: Raw anatomical images were viewed by three independent raters from within the BBL, who were trained by [David Roalf](http://davidroalf.com/) and [Theodore Satterthwaite](http://www.satterthwaitelab.com/tds/). Images were flagged on a tertiary scale(0-2). A zero indicates a non useable image. A one indicates a image of decent quality. A two indicates a image of superior quality. Images were flagged based on apparent motion, bias field issues, and ringing. **ADD QAP VALIDATION PAPER LINK WHEN PUBLISHED HERE**  
+Raw anatomical images were viewed by three independent raters from within the BBL. Images were flagged on a 0-2 scale, where zero indicates an unusable image, one indicate a usable image with some visible artifact, and two indicates an image with no or only minimal artifact.  
 
-Scripts: Manual QA was performed on monstrum, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
+Scripts: Manual QA was performed on monstrum, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) 
 
-Here are the resulting mean across raters n for each bin:
+Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
+
+[@arosen: what is up with the "blob" subfolder? Not intuitive]
+
+The resulting mean across raters n for each bin are as follows:
 
 0:    11  
 .33:  9  
@@ -24,7 +28,10 @@ Here are the resulting mean across raters n for each bin:
 1.66: 166  
 2:    1280
 
-**Anything with atleast 1 '0' rating was collapsed into the 0 bin**
+**Note that any image that received one or more "0" rating was assigned a manual rating of 0 and considered unusable.**
+
+Images with rating >0 were considered usable, and the "average rating" across the three raters can be used as an indicator of image quality and a useful covariate for group-level analyses.
+
 
 ## Outlier flagging
 
