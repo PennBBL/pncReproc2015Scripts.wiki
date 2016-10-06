@@ -1,6 +1,6 @@
 # How Anatomical Images were Processed 
 
-General Overview: Various metrics can be derived from the anatomical T1 mprage image. These inculde, but are not limited to:  
+General Overview: Various metrics can be derived from the anatomical T1 mprage image. The metrics of interst include but are not limited to, cortical thickness, region of interest segmentation, and gray matter density. Papers explaining the introduction to these methods can be found below:  
 
 1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf) 
 2. [ROI volume](http://www.sciencedirect.com/science/article/pii/S1053811906006458)  
@@ -9,6 +9,15 @@ General Overview: Various metrics can be derived from the anatomical T1 mprage i
 Each respective pipeline is expanded upon below.
 
 ## Cortical Thickness
+
+Brief: Cortical thickness aims to find the respective voxel's distance from the white matter and cerebral spinal fluid's respective boundary for every cortical gray matter voxel.  This goal was performed on the CFN cluster for the PNC data using 
+[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). 
+
+
+
+
+
+
 
 Cortical thickness looks to find the respective voxel's distance from the white matter to the csf. The required input for this operation to occur is a raw structural mprage image.  
 
