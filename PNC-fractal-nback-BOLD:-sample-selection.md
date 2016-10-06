@@ -1,57 +1,51 @@
-# Selection of the final sample for fractal n-back BOLD data: metrics for assessment of image quality
-As part of the processing procedure for fractal n-back BOLD imaging data, the quality of all acquired images was assessed according to a number of metrics. For each of seven quality metrics, a minimal inclusion threshold was established. Subjects that failed to meet this threshold were omitted from the final sample.
+(Repository current as of commit fbbf110)
 
+# Selection of the final sample for fractal n-back BOLD data: metrics for assessment of image quality
+As part of the processing procedure for fractal n-back BOLD imaging data, the quality of all acquired images was assessed according to a number of metrics. For each of five quality metrics, a minimal inclusion threshold was established. Subjects that failed to meet this threshold were omitted from the final sample.
+
+The final tabulation of quality values and the dictionary are located here:
+```
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_NbackQAData.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/nbackQADataDictionary.csv
+```
 Reasons for exclusion/metrics of quality included (thresholds in parentheses):
 * __A.__ n-back data not acquired
-* __B.__ 0-back performance (< 2SD)
-* __C.__ Behavioural data acquisition (incomplete)
-* __D.__ Voxelwise coverage (>0 inclusion points not covered)
-* __E.__ Mean activation (+/- 2SD in an _a posteriori_ map of the executive network, combined with qualitative visual inspection)
-* __F.__ Maximum relative RMS displacement (> 6 mm framewise)
-* __G.__ Mean relative RMS displacement (> 0.5 mm framewise)
+* __B.__ Voxelwise coverage (>0 inclusion points not covered)
+* __C.__ Mean activation (+/- 2SD in an _a posteriori_ map of the executive network, combined with qualitative visual inspection)
+* __D.__ Maximum relative RMS displacement (> 6 mm framewise)
+* __E.__ Mean relative RMS displacement (> 0.5 mm framewise)
 
 The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
 
 ```
 n      FLAGS
 -----------------
-1259   [No flags]
+1319   [No flags]
 140    A
-17     G
-16     F
-29     FG
-6      E
-9      EFG
-46     D
-2      DG
-2      DF
-6      DFG
-1      DEF
-2      DEFG
-1      CEFG
-60     B
-2      BF
-2      BFG
-1      BDFG
+46     B
+6      C
+18     D
+17     E
+2      BD
+2      BE
+31     DE
+1      BCD
+7      BDE
+10     CDE
+2      BCDE
 ```
-In summary, the total sample size was __n = 1259__ with voxelwise exclusion applied and __n = 1305__ without applying voxelwise exclusion (criterion __D__).
+In summary, the total sample size was __n = 1319__ with voxelwise exclusion applied and __n = 1365__ without applying voxelwise exclusion (criterion __B__).
 
-Quality variables were aggregated by the n-back quality assessment script, located here:
+Quality variables were aggregated by the [n-back quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/nbackQA2):
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA2`
 
 More extensive documentation for each specific inclusion criterion follows.
-
-#### 0-back performance and behavioural data acquisition
-
-Performance on the 0-back resulted in exclusion if the subject's score was under 2 standard deviations below the mean score. Furthermore, one subject did not have a complete behavioural dataset and was consequently excluded. These exclusionary criteria was obtained from the deprecated first-timepoint PNC data release:
-
-`/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_020716.csv`
 
 #### Voxelwise coverage
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
 
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_NbackCoverageMask.nii.gz`
 
 For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed:
 
@@ -67,7 +61,7 @@ Subjects whose masks did not cover all inclusion points were then flagged for ex
 
 Mean activation was assessed on the basis of activation differences between the _2-back_ and _0-back_ conditions, computed within a data-driven group-level mask. Prior work has demonstrated that increased WM load during the n-back task reliably correlates with activation in executive systems, including the fronto-parietal and cingulo-opercular control networks ([Ragland et al., 2002](http://www.ncbi.nlm.nih.gov/pubmed/12146684)).
 
-The single-subject contrasts corresponding to the _2-back > 0-back WM load_ were concatenated, and a one-sample t-test was performed to identify regions of consistent WM-related activation:
+The single-subject contrasts corresponding to the _2-back > 0-back WM load_ were concatenated, and a [one-sample t-test](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/oneSampleT.R) was performed to identify regions of consistent WM-related activation:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/oneSampleT.R`
 
@@ -75,7 +69,7 @@ Next, the output t-statistic map was thresholded at a value of 10 and then binar
 
 `fslmaths /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/tstatSigchangeNback.nii.gz -thr 10 -bin tstatSigchangeNbackThr.nii.gz`
 
-Finally, the mean _2-back > 0-back_ value within the cognitive-control mask was computed for each subject.
+Finally, the mean _2-back > 0-back_ value within the cognitive-control mask was [computed](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/computeMeanActivation.R) for each subject.
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/computeMeanActivation.R`
 
@@ -83,6 +77,6 @@ Subjects whose _2-back > 0-back_ activation fell outside of 2 standard deviation
 
 #### Relative RMS displacement
 
-Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The _maximum relative displacement_ indicates the maximum single-volume motion of the subject according to the root-mean-square metric. For the purposes of n-back sample inclusion, hard thresholds were established at 0.5mm for mean relative RMS displacement and 6mm for maximum relative RMS displacement. Aggregation of motion variables and application of exclusion criteria were handled by the primary quality assessment script:
+Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The [_maximum relative displacement_](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/maxRelDisp.R) indicates the maximum single-volume motion of the subject according to the root-mean-square metric. For the purposes of n-back sample inclusion, hard thresholds were established at 0.5mm for mean relative RMS displacement and 6mm for maximum relative RMS displacement. Aggregation of motion variables and application of exclusion criteria were handled by [a helper script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/nbackQA_assembleVars.R):
 
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA2`
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA_assembleVars.R`
