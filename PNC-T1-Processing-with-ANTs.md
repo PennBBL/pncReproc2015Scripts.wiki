@@ -65,7 +65,7 @@ Scripts below are ordered in the hierarchy in which they are called, one being t
 `   -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz \`  
 `   -o /data/joy/BBL/projects/pncReproc2015/antsCT/${bblid}/${dovisit}x${scanid}/`  
   
-Flags Explanation can be found below:  
+Flags Explanation:   
 -d: Is the dimensionality of the input image.  
 -a: This is the input raw image, these images can be found by following the path below:  
 `/data/joy/BBL/studies/pnc/rawData/<bblid>/<datexscanid>/mprage/<bblid>_<datexscanid>_t1.nii.gz`  
@@ -143,7 +143,7 @@ Example Call:
 `  0` # 4  
 `  Younger24` # 5  
 
-Input Explanation:
+Flags Explanation:  
 * 1. This is the brain extracted image from the output of the ants CT pipeline  
 * 2. This is the file root which will be prepended to your output  
 * 3. This binary flag indicates if your subject has been skull stripped or not  
@@ -192,7 +192,7 @@ Example Call:
 `  -g <atlastToWarpToYourImageN.nii.gz>`  
 `  -l <atlasLabelsToWarpToYourImageN.nii.gz>`    
 
-Input Explanation:
+Flags Explanation:  
 -d: This indicates the dimensionality of your input image to segment    
 -q: A binary flag indicating if quick registration should be used   
 -f: A binary flag indicating if float precision should be used   
@@ -206,6 +206,10 @@ Input Explanation:
 
 
 ## GMD
+
+Brief: Gray matter density are the values resulting from a soft segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class. 
+
+
 
 GMD values are actually the results from a soft segmentation of a structural image. A soft segmentation is a set of probability for each voxel belonging into a hard label. The sum of a set of probability labels will equal to 1 for each voxel within a masked area. The soft segmentation used to produce the GMD values came from [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) tool which is part of the [ANTs](https://github.com/stnava/ANTs/) toolkit.
 
