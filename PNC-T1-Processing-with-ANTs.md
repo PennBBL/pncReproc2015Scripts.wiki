@@ -112,14 +112,14 @@ Brief: Segmenting an image with multiple atlas images requires registering a set
 
 `/data/joy/BBL/labelSets/OASIS30/`
 
-A plethora of scripts were utilized in order to acquire the image's segmentation these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
+A plethora of scripts were utilized in order to acquire the subject specific image segmentations, these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin`
 
 The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline.
 
 ### BBL JLF Execution Scripts
-The bbl wrote various scripts in order to wrap up the execution of the joint label fusion process. These scripts were in charge of submitting the required calls to the sge grid in an efficient an parallel method. These scripts are listed below in a hierarchy, 1 being the highest level script to call. Find details of these scripts below, they can be found in the BBL repo [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) and on the chead cluster by following the link below:  
+The bbl wrote various scripts in order to wrap up the execution of the joint label fusion process. These scripts were in charge of submitting the required calls to the sge grid in an efficient and parallel method. These scripts are listed below in a hierarchy, 1 being the highest level script to call. Find details of these scripts below, they can be found in the BBL repo [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) and on the chead cluster by following the link below:  
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/jlf/procScripts`
 
@@ -162,53 +162,47 @@ Input Explanation:
  3rd Qu.:28.25  
  Max.   :45.00  
 
-[Joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427) is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT).
+### ANTs Joint Label Fusion Pipeline
+Ants releases a bash wrapper for all of the prerequisite steps in order to perform joint label fusion. This script can be found on the ants repo [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsJointLabelFusion.sh). The pipeline used for the PNC processing can be found on chead by following the link below:
 
-JLF Also required a specific ANTs build which can be found on chead here:
+`/data/joy/BBL/applications/ANTsJLF_201603/bin/antsJointLabelFusion_afgr.sh`  
 
-`/data/joy/BBL/applications/ANTsJLF_201603/`
+The script above wraps up the steps below. An example of how to call the pipeline and explanation of the provided scripts can be found further below.:  
+  1. Register all images to the image that you would like to label. This step is performed using ants' [antsRegistrationSyN.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsRegistrationSyN.sh) pipeline. This is performed for each atlas and label set within the subset of the OASIS labels specified within the [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl) call.   
+2. Perform the joint label fusion by running all of the registered images and label sets through the antsJointLabelFusion command. The default parameters were used when running this script through the ants JLF pipeline. This command can be found by following the path below on chead:
 
-The hierarchy of scripts required to call ants JLF is as follows 1 being the highest level script which is called:
-
-1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/submitWrapper.sh)  
-2. [run_JLF_wrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/run_JLF_wrapper.sh)
-3. [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl)
-4. [antsJointLabelFusion.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsJointLabelFusion.sh)
-
-In order to submit JLF jobs in bulk to [CFN's](https://cfn.upenn.edu/index.htm) sge grid run the submitWrapper script as follows:
-
-`submitWrapper.sh 1`
-
-This script can be run on a subject specific basis. It requires 5 inputs which will be detailed further below. An example call can also be found below:
+`/data/joy/BBL/applications/ANTsJLF_201603/bin/antsJointFusion `
 
 
-Example Call:  
-`antsJLF_OASIS30CustomSubset_afgr.pl`  
-  `/your/input/brain/extrcated/image.nii.gz` # 1  
-  `/your/output/file/root` # 2  
-  `1` # 3  
-  `0` # 4  
-  `Younger24` # 5  
+An example call for the antsJointLabelFusion_afgr.sh can be found below as well as explanation of the input flags:
+
+Example Call:    
+`antsJointLabelFusion_afgr.sh -d 3`  
+`  -q 0`  
+`  -f 0`  
+`  -j 2`  
+`  -k 0`  
+`  -t <yourBrainToSegment.nii.gz>`  
+`  -o </your/output/file/root>`  
+`  -c 1`  
+`  -g <atlastToWarpToYourImage0.nii.gz>`  
+`  -l <atlasLabelsToWarpToYourImage0.nii.gz>`  
+`  -g <atlastToWarpToYourImage1.nii.gz>`  
+`  -l <atlasLabelsToWarpToYourImage1.nii.gz>`  
+`  -g <atlastToWarpToYourImageN.nii.gz>`  
+`  -l <atlasLabelsToWarpToYourImageN.nii.gz>`  
 
 Input Explanation:
-* 1. This is the brain extracted image from the output of the ants CT pipeline  
-* 2. This is the file root which will be prepended to your output  
-* 3. This binary flag indicates if your subject has been skull stripped or not  
-* 4. This binary flag indicates if the transformed images should be removed or kept after pipeline completion  
-* 5. This indicates the subset that should be used, for BBL PNC processing the subset of interest was the Younger 24 cohort. Details of this cohort can be found below: 
-
-  Sex   
-  F:16  
-  M: 8   
-
- Age  
- Min.   :18.00  
- 1st Qu.:20.00          
- Median :22.50  
- Mean   :24.96  
- 3rd Qu.:28.25  
- Max.   :45.00  
-
+-d: This indicates the dimensionality of your input image to segment  
+-q: A binary flag indicating if quick registration should be used  
+-f: A binary flag indicating if float precision should be used 
+-j: Number of CPU cores to use  
+-k: A binary flag indicating if flags should be kept or rm'ed at the end of the pipeline
+-t: The brain extracted image from the output of the ants CT image that you would like to have segmented.
+-o: The output file root that will be prepended to your output segmented image 
+-c: A value indicating to use the sge grid to run the registration process in parallel
+-g: This value is accepted multiple times and should have the atlas intensity image that you would like to register to your input image
+-l This value is accepted multiple times and should have the atlas label set for which you would like to register to your input image
 
 
 ## GMD
