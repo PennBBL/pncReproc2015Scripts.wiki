@@ -93,18 +93,18 @@ Post processing of the ANTsCT output was required in order to perform several ta
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
   This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon further below in this wiki. The inputs to this script can be found below as well as an example call:
 
-`antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`
-`  -o atropos3class.nii.gz`
-`  -p /data/joy/BBL/studies/pnc/processedData/structural/jlf/<bblid>/<datexscanid>/<bblid>_<datexscanid>_jlfLabels.nii.gz`
-`  -P JLF`
-`  -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz`
+`antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`  
+`  -o atropos3class.nii.gz`  
+`  -p /data/joy/BBL/studies/pnc/processedData/structural/jlf/<bblid>/<datexscanid>/<bblid>_<datexscanid>_jlfLabels.nii.gz`  
+`  -P JLF`  
+`  -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz`  
   
 Flags Explanation:  
--d: This is the path to the subject's antsCT output directory
--o: This is the output image name root  
--p: This is a path to the subject's parcellation for which to compute the CT values over  
--P: This is the name of the directory that the CT values will be stored in  
--t: The brain extracted template used for the ants CT pipeline
+-d: This is the path to the subject's antsCT output directory  
+-o: This is the output image name root    
+-p: This is a path to the subject's parcellation for which to compute the CT values over    
+-P: This is the name of the directory that the CT values will be stored in    
+-t: The brain extracted template used for the ants CT pipeline  
 
 ## Image segmentation with multi-atlas labeling
 
