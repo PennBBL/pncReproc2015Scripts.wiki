@@ -37,7 +37,32 @@ The ants cortical thickness pipeline involves various steps. All of these are pe
 ### BBL Specific Scripts
 Execution of the ants cortical thickness pipeline was performed by the scripts which can be found both [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) and by following the link below on chead:
 
-``
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
+
+Scripts below are ordered in the hierarchy in which they are called, one being the highest.
+
+1. [antsCT_call.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_call.sh)  
+  This script was used to wrap up the individual ants ct calls. Execution of this script can be performed by calling:
+
+  `antsCT_call.sh </path/to/your/cohort.csv> <# of people submitting script> <your index/# of people submitting script>`  
+   
+  </path/to/your/cohort.csv> is a csv containing 3 columns, this columns are bblid,scanid,dateid
+  <# of people submitting script> is a a integer of the total number of people the ants ct job submission will be split apart of.   
+  <your index> is a value ranging from 1 - # of people submitting script, it indicates which portion of the cohort file you will be submitting to the grid.  
+
+2. [antsCT_sge.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh)  
+   This script is called from within the antsCT_call.sh command and it submits the ants ct shell pipeline to the sge grid.
+   The antsCT call is detailed below:
+`/data/joy/BBL/applications/ants_20151007/bin/antsCorticalThickness.sh \`
+`   -d 3 \`
+`   -a ${input} \`
+`   -e /data/joy/BBL/studies/pnc/template/template.nii.gz \`
+`   -m /data/joy/BBL/studies/pnc/template/templateMask.nii.gz \`
+`   -f /data/joy/BBL/studies/pnc/template/templateMaskDil.nii.gz \`
+`   -p /data/joy/BBL/studies/pnc/template/priors/prior_00%d.nii.gz \`
+`   -w 0.2 \`
+`   -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz \`
+`   -o /data/joy/BBL/projects/pncReproc2015/antsCT/${bblid}/${dovisit}x${scanid}/`
 
 
 
