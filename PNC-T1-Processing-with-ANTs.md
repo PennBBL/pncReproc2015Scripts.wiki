@@ -34,7 +34,7 @@ The ants cortical thickness pipeline involves various steps. All of these are pe
   Cortical thickness is computed using ants' KellyKapowski command. KellyKapowski uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
 
 
-### BBL Specific Scripts Ants CT Pipeline
+### BBL Specific Ants CT Pipeline Execution Scripts
 Execution of the ants cortical thickness pipeline was performed by the scripts which can be found both [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) and by following the link below on chead:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
@@ -78,8 +78,20 @@ Flags Explanation can be found below:
 -o: Output file root  
 
 ### ANTs CT Post Proc Scripts
+Post processing of the ANTsCT output was required in order to perform several tasks in relation to cortical thickness values. This tasks include, production of ROI cortical thickness values, and normalization of the cortical thickness values into template space using the transformation computed during the cortical thickness pipeline. These actions were performed by a hierarchy of scripts which are detailed below, 1 indicates the highest level script submitted. All of these can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) in the repo, and also by following the link on chead found below:
 
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
 
+1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/submitWrapper.sh)  
+  This script is used to submit an array job for all of the ants CT post processing jobs required to run given the input subject csv. The cohort list is a csv with 3 columns, these columns are the bblid, scanid, and the dateid. This script can be submitted by running what can be found below:  
+
+`/bin/bash submitWrapper.sh`  
+
+2. [runCombineWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/runCombineWrapper.sh)  
+  This scripts is called from within the submitWrapper.sh script and is used to wrap up the post processing script call. It should not be called from outside of the submitWrapper.sh script. 
+
+3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
+  This script is used to produce the CT values, and also GMD values. GMD value production will be exanded upon further below in this wiki. The inputs to this script include
 
 ## Joint Label Fusion
 
