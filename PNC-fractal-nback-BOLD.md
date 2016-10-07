@@ -9,7 +9,7 @@ The final outputs of regional quantification and quality assessment are tabulate
 ```
 /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_jlfNbackValues.csv
 /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_glasserNbackValues.csv
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/nbackQADataDictionary.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_NbackQAData.csv
 ```
 
 ##Acquisition
