@@ -207,9 +207,11 @@ Flags Explanation:
 
 ## GMD
 
-Brief: Gray matter density are the values resulting from a soft segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class. 
+Brief: Gray matter density are the values resulting from a soft segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. The segmentation program used to form GMD values within the BBL was [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below:  
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`  
 
 
+#### GMD Production Scripts
 
 GMD values are actually the results from a soft segmentation of a structural image. A soft segmentation is a set of probability for each voxel belonging into a hard label. The sum of a set of probability labels will equal to 1 for each voxel within a masked area. The soft segmentation used to produce the GMD values came from [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) tool which is part of the [ANTs](https://github.com/stnava/ANTs/) toolkit.
 
