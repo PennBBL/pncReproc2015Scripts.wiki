@@ -91,7 +91,12 @@ Post processing of the ANTsCT output was required in order to perform several ta
   This scripts is called from within the submitWrapper.sh script and is used to wrap up the post processing script call. It should not be called from outside of the submitWrapper.sh script. 
 
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT values, and also GMD values. GMD value production will be exanded upon further below in this wiki. The inputs to this script include
+  This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon further below in this wiki. The inputs to this script include the:  
+*-d: </path/to/antsCT/output/directory/>  
+*-o: <outputImageName.nii.gz>  
+*-p: </path/to/Parcellation/Mask.nii.gz>    
+*-P: <parcOutputDir>  
+*-t: <templateAntsCTWasPerformedWith.nii.gz>  
 
 ## Joint Label Fusion
 
