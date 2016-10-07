@@ -5,13 +5,52 @@
 
 Task-free data were acquired for a total 1398 subjects aged between 8 and 21 ([Satterthwaite et al., 2014](https://www.ncbi.nlm.nih.gov/pubmed/23921101), [2016](https://www.ncbi.nlm.nih.gov/pubmed/25840117)). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
 
+The final outputs of regional quantification and quality assessment are tabulated below:
+```
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_glasserRestALFFValues.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_jlfRestALFFValues.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_glasserRestReHoValues.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_jlfRestReHoValues.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_RestQAData.csv
+```
+
 ##Acquisition
 
 Task-free data were acquired on a Siemens Tim Trio 3T scanner with a 32-channel head receive coil. For each subject, approximately 6 minutes of functional data were acquired as BOLD-weighted timeseries (124 volumes; T<sub>R</sub> = 3000ms; T<sub>E</sub> = 32ms; FoV = 192 × 192mm; resolution 3mm isotropic). During the scan epoch, subjects were instructed to keep their eyes open and fixate on a white crosshair against a dark background. Prior to the scan session, a mock scanning session was conducted to acclimate subjects to the scan environment.
 
 ##Processing
 
-Task-free data were processed using the XCP Engine, a multi-modal toolkit for processing of neuroimages that deploys processing instruments from frequently used software libraries, including FSL, ANTs, and AFNI. The processing design specifications are freely and publicly available online as an XCP design file (.dsn).
+Task-free data were processed using the XCP Engine, a multi-modal toolkit for processing of neuroimages that deploys processing instruments from frequently used software libraries, including FSL, ANTs, and AFNI. The processing design specifications are freely and publicly available online as an [XCP design file (.dsn)](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/restbold/rsfc_cedric_xcp_201608231231.dsn).
+
+The n-back processing pipeline was executed using the following XCP command:
+
+`xcpEngine -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/rsfc_cedric_xcp_201608231231.dsn -m c`
+
+The software environment for data processing is also presented here for reference:
+
+```
+▤▥ ▤▤▥▤▤ ▤▥ DEPENDENCY/ENVIRONMENT CHECK RESULTS ▥▤ ▤▤▥▤▤ ▥▤
+▥▤ ▤▤▥▤▤ ▥▤                                      ▤▥ ▤▤▥▤▤ ▤▥
+
+ANALYSIS: rsfc_cedric_xcp_20160823
+ * Version AFNI_2011_12_21_1014
+ * Version ANTs 34df7
+ * Version FSL 5.0.8
+ * Version ITK snap-3.4.0-beta
+ * R version 3.2.3 (2015-12-10) -- "Wooden Christmas-Tree"
+ * R scripting front-end version 3.2.3 (2015-12-10)
+ ** ANTsR version      1.0 
+ ** igraph version     1.0.1 
+ ** optparse version   1.3.2 
+ ** pracma version     1.9.3 
+ ** signal version     0.7.6 
+ * Version XCP Engine xcpEngine-v0.5.0-localrelease
+ * FSLDIR=/share/apps/fsl/5.0.8
+ * ANTSPATH=/data/joy/BBL/applications/ants_20151007/bin/
+ * XCPEDIR=/data/joy/BBL/applications/xcpEngine
+...Checking module-specific dependencies...
+ * MATLAB version /share/apps/matlab/R2014b/bin/matlab
+```
 
 ####Distortion correction
 
@@ -40,7 +79,7 @@ Subject movement during image acquisition introduces spurious variance into the 
 
 These nuisance timeseries were removed from the BOLD signal using a general linear model to estimate residuals. When combined with the voxelwise despiking procedure completed during preprocessing, this confound regression approach is among the most effective methods for attenuating motion-related noise (Ciric et al.). To ensure that the spectral content of the BOLD timeseries and nuisance regressors matched, temporal filtering of data was performed simultaneously with confound regression ([Hallquist et al., 2013](https://www.ncbi.nlm.nih.gov/pubmed/23747457)) using a passband of 0.01-0.08Hz (first-order Butterworth filter).
 
-Furthermore, in order to ensure subjects that displayed inordinately high levels of motion (for which retrospective regression approaches may not be as effective) did not bias outcomes of further analyses, high-motion subjects were flagged for exclusion on the basis of two measures. First, 230 subjects were excluded from the sample because they exhibited an average framewise motion in excess of 0.20mm according to the mean relative RMS metric computed by MCFLIRT. Second, a further 45 subjects were excluded on the basis of excessive single-frame displacements: any subjects with more than 20 frames exhibiting over 0.25mm movement (relative RMS metric, MCFLIRT) were flagged for exclusion. This resulted in a total sample of 1123 subjects that passed inclusion criteria on the basis of head motion.
+Furthermore, in order to ensure subjects that displayed inordinately high levels of motion (for which retrospective regression approaches may not be as effective) did not bias outcomes of further analyses, high-motion subjects were flagged for exclusion on the basis of two measures. First, _XXXX_ subjects were excluded from the sample because they exhibited an average framewise motion in excess of 0.20mm according to the mean relative RMS metric computed by MCFLIRT. Second, a further _XXXX_ subjects were excluded on the basis of excessive single-frame displacements: any subjects with more than _XXXX_ frames exhibiting over 0.25mm movement (relative RMS metric, MCFLIRT) were flagged for exclusion. This resulted in a total sample of _XXXX_ subjects that passed inclusion criteria on the basis of head motion.
 
 ####Regional homogeneity quantification
 
@@ -57,7 +96,7 @@ Voxelwise ALFF and ReHo metrics were complemented using region of interest-based
 * [OASIS challenge labels](https://masi.vuse.vanderbilt.edu/workshop2012/index.php/Challenge_Labels) (generated for structural images using [joint-label fusion, JLF](https://www.ncbi.nlm.nih.gov/pubmed/22732662))
 * Multimodal HCP ([Glasser et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/27437579))
 * Task-free homogeneity ([Gordon et al., 2015](https://www.ncbi.nlm.nih.gov/pubmed/25316338))
-* Lausanne diffusion ([Cammoun et al., 2012](https://www.ncbi.nlm.nih.gov/pubmed/22001222))
+* Lausanne atlas at scale 125 ([Cammoun et al., 2012](https://www.ncbi.nlm.nih.gov/pubmed/22001222))
 
 For each parcellation, the mean derivative measures (ReHo and ALFF) were computed in each parcel. ROI-wise quantification of image derivatives was computed using the XCP Engine's `roiquant` module. All quantification was completed in the subject's functional space; the `roiquant` module deployed ANTs transformation scripts to move structural-space parcellations (such as JLF) and template-space parcellations (such as the multimodal Glasser parcellation) into functional space. As part of the quantification procedure, a check was performed to ensure that at least 50 percent of each (functional-space) region of interest contained brain tissue; regions of interest that failed to meet this criterion were assigned NA values for all derivative measures.
 
@@ -71,24 +110,4 @@ Both the primary image and all derivatives were normalised to a common [template
 
 ####Voxelwise coverage assessment
 
-Following the normalisation procedure, the quality of normalisation was assessed for all standardised brains using a voxelwise coverage metric. In brief, a number of _a priori_ control points were first specified in a manually generated mask. Control points were selected on the basis of their location near low-signal regions. Subsequently, the fraction of all control points included in each subject's normalised mask was computed. If any subject's normalised mask did not include all of the control points, then that subject was flagged for exclusion from a reduced voxelwise version of the imaging sample. Above the 275 subjects excluded from the main resting-state cohort on the basis of motion, a further 47 subjects were indentified for exclusion from voxelwise analyses in this manner. Thus, the final resting-state sample included a total __1123__ subjects, while the final voxelwise resting-state sample included a total __1076__ subjects.
-
-(The manually generated mask specifying the points that should be treated as control points is located here:
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/CATMASKS_PROB-mask.nii.gz`)
-
-(The script used to identify the fraction of control points included in the mask is located here:
-`/data/joy/BBL/applications/xcpEngine/utils/coverMask.R`)
-
-(The output of the voxelwise coverage assessment is located here: `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/REST_COVERAGE.csv`
-The first two columns represent anonymised subject identifiers. The third column encodes the fractional coverage of control points, and the fourth is a binary value indicating whether the image passed this dimension of quality assessment.)
-
-####CSV assembly
-
-(The script used to prepare a combined `.csv` file containing all subject variables and ROI-wise values is located here:
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/restQA`)
-
-(The output of this script is located here:
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/REST_QA.csv`)
-
-(Post-processed versions of this output are located here:
-`ls /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/n1601_*`)
+Following the normalisation procedure, the quality of normalisation was assessed for all standardised brains using a voxelwise coverage metric. In brief, a number of _a priori_ control points were first specified in a manually generated mask. Control points were selected on the basis of their location near low-signal regions. Subsequently, the fraction of all control points included in each subject's normalised mask was computed. If any subject's normalised mask did not include all of the control points, then that subject was flagged for exclusion from a reduced voxelwise version of the imaging sample. Above the _XXXX_ subjects excluded from the main resting-state cohort on the basis of motion, a further _XXXX_ subjects were indentified for exclusion from voxelwise analyses in this manner. Thus, the final resting-state sample included a total _XXXX_ subjects, while the final voxelwise resting-state sample included a total _XXXX_ subjects.
