@@ -3,15 +3,15 @@
 General Overview: Various metrics can be derived from the anatomical T1 mprage image. The metrics of interst include but are not limited to, cortical thickness, region of interest segmentation, and gray matter density. Papers explaining the introduction to these methods can be found below:  
 
 1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf) 
-2. [ROI volume](http://www.sciencedirect.com/science/article/pii/S1053811906006458)  
+2. [Image segmentation with multi-atlas labeling](http://www.sciencedirect.com/science/article/pii/S1053811906006458)  
 3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
 
 Each respective pipeline is expanded upon below.
 
 ## Cortical Thickness
 
-Brief: Cortical thickness aims to find the respective voxel's distance from the white matter and cerebral spinal fluid's respective boundary for every cortical gray matter voxel.  This was performed on the CFN cluster for the PNC data using 
-[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the BBL used a plethora of scripts, these include scripts from within ants, and wrappers written specifically for BBL implementation. Find details of these scripts below.
+Brief: Cortical thickness aims to find the respective voxel's distance from the white matter boundary for every cortical gray matter voxel.  This was performed on the CFN cluster for the PNC data using 
+[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the BBL used a plethora of scripts, these include scripts from within ants, and wrappers written specifically for BBL implementation, as well as a set of scripts to perform post processing. Find details of these scripts below.
 
 ####ANTs Scripts:
 
@@ -91,14 +91,44 @@ Post processing of the ANTsCT output was required in order to perform several ta
   This scripts is called from within the submitWrapper.sh script and is used to wrap up the post processing script call. It should not be called from outside of the submitWrapper.sh script. 
 
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon further below in this wiki. The inputs to this script include the:  
-*-d: /path/to/antsCT/output/directory/  
-*-o: outputImageName.nii.gz  
-*-p: /path/to/Parcellation/Mask.nii.gz    
-*-P: parcOutputDir  
-*-t: templateAntsCTWasPerformedWith.nii.gz  
+  This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon further below in this wiki. The inputs to this script can be found below as well as an example call:
 
-## Joint Label Fusion
+`antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`
+`  -o atropos3class.nii.gz`
+`  -p /data/joy/BBL/studies/pnc/processedData/structural/jlf/<bblid>/<datexscanid>/<bblid>_<datexscanid>_jlfLabels.nii.gz`
+`  -P JLF`
+`  -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz`
+  
+Flags Explanation:  
+-d: This is the path to the subject's antsCT output directory
+-o: This is the output image name root  
+-p: This is a path to the subject's parcellation for which to compute the CT values over  
+-P: This is the name of the directory that the CT values will be stored in  
+-t: The brain extracted template used for the ants CT pipeline
+
+## Image segmentation with multi-atlas labeling
+
+Brief: Segmenting an image with multiple atlas images requires registering a set of segmented atlases into the subject's anatomical space. A algorithm is then used in order to combine the multiple atlases into one segmented image. The algorithm of interest utilized in order to segment the PNC data was [joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427). The atlas set with the segmented images was the [OASIS](http://www.oasis-brains.org/) label set. These images can be found on chead by following the link below:
+
+`/data/joy/BBL/labelSets/OASIS30/`
+
+A plethora of scripts were utilized in order to acquire the image's segmentation these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
+
+`/data/joy/BBL/applications/ANTsJLF_201603/bin`
+
+The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline.
+
+### BBL JLF Execution Scripts
+The bbl wrote various scripts in order to wrap up the execution of the joint label fusion process. These scripts were in charge of submitting the required calls to the sge grid in an efficient an parallel method. These scripts are listed below in a hierarchy, 1 being the highest level script to call. Find details of these scripts below, they can be found in the BBL repo [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) and on the chead cluster by following the link below:  
+
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/jlf/procScripts`
+
+1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/submitWrapper.sh) 
+  This script is used to submit an array of JLF jobs to the basic.q and all.q on the cfn cluster. A correct call for this script can be found below:
+  `submitWrapper.sh 1`
+  The 1 indicates the value of a cohort csv which points to the subjects for which the sge array will cycle thoruhg and perform JLF on. These csv's can be found by following the link below:
+  `/data/joy/BBL/projects/pncReproc2015/jlf/cohortList/`
+The cohort list is a text file which contains one row of subject's <bblid>/<datexscanid>
 
 [Joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427) is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT).
 
