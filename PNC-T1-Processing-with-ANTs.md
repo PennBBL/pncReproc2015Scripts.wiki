@@ -34,7 +34,7 @@ The ants cortical thickness pipeline involves various steps. All of these are pe
   Cortical thickness is computed using ants' KellyKapowski command. KellyKapowski uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
 
 
-### BBL Specific Scripts
+### BBL Specific Scripts Ants CT Pipeline
 Execution of the ants cortical thickness pipeline was performed by the scripts which can be found both [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) and by following the link below on chead:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
@@ -69,7 +69,7 @@ Flags Explanation can be found below:
 -d: Is the dimensionality of the input image.  
 -a: This is the input raw image, these images can be found by following the path below:  
 `/data/joy/BBL/studies/pnc/rawData/<bblid>/<datexscanid>/mprage/<bblid>_<datexscanid>_t1.nii.gz`  
--e: This is the *non brain extracted* template image, creationg is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation)  
+-e: This is the **non brain extracted** template image, creationg is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation)  
 -m: Template brain extraction mask  
 -f: Template dialted brain extraction mask  
 -p: Template 6 class tissue priors  
@@ -77,13 +77,9 @@ Flags Explanation can be found below:
 -t: Brain extracted template  
 -o: Output file root  
 
+### ANTs CT Post Proc Scripts
 
 
-This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The pipeline is detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). The major workhorse behind this pipeline is a bash script which is found within the ANTs release [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh). The BBL implemented this script and called it using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh) bash script in order to run this on the PNC sample. 
-  
-A more detailed breakdown of the ANTsCT pipeline, specific to the BBL's implementation, can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/ANTs-Cortical-Thickness-(ANTsCT)#pipeline)
-
-Cortical thickness ROI values were produced using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). It follows logic similar to that of the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod), in that [afni's](https://afni.nimh.nih.gov/afni/) [3dROIstats](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dROIstats.html) was used to produce the average value within each ROI for the specified mask. GMD values are also produced in this script and will be further expanded upon lower in this wiki. 
 
 ## Joint Label Fusion
 
