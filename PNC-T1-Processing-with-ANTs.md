@@ -10,16 +10,17 @@ Each respective pipeline is expanded upon below.
 
 ## Cortical Thickness
 
-Brief: Cortical thickness aims to find the respective voxel's distance from the white matter and cerebral spinal fluid's respective boundary for every cortical gray matter voxel.  This goal was performed on the CFN cluster for the PNC data using 
-[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the BBL used a plethora of scripts, the scripts can be found on the BBL github repository [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT), they can also be found on the cfn cluster by following the link below:
+Brief: Cortical thickness aims to find the respective voxel's distance from the white matter and cerebral spinal fluid's respective boundary for every cortical gray matter voxel.  This was performed on the CFN cluster for the PNC data using 
+[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the BBL used a plethora of scripts, these include scripts from within ants, and wrappers written specifically for BBL implementation. Find details of these scripts below.
 
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
+####ANTs Scripts:
 
-The ants version used to run the antsCT pipeline git hash can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/version.txt). The ants binary's can be found on chead by following the links below:
+All of the following ants scripts came from this [ANTs Version](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/version.txt). These scripts can be found here on the cfn cluster:
 
 `/data/joy/BBL/applications/ants_20151007/bin/`
 
-A detailed explanation of the pipeline can be found below.
+An explanation of these scripts can be found below. 
+
 
 The ants cortical thickness pipeline involves various steps. All of these are performed within the ants [cortical thickness pipeline](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh). A brief of the steps can be found below:
 
@@ -30,9 +31,13 @@ The ants cortical thickness pipeline involves various steps. All of these are pe
   A 6 class (1.Cortical GM, 2. WM, 3. Subcortial GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to successfully identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and it's respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
 
   3. Cortical thickness  
-  Cortical thickness is computed using ants' KellyKapowski command.   
+  Cortical thickness is computed using ants' KellyKapowski command. KellyKapowski uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
 
-Execution of the ants cortical thickness pipeline was performed by the scripts found below:
+
+### BBL Specific Scripts
+Execution of the ants cortical thickness pipeline was performed by the scripts which can be found both [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) and by following the link below on chead:
+
+``
 
 
 
