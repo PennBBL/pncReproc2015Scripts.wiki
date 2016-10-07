@@ -54,17 +54,17 @@ Scripts below are ordered in the hierarchy in which they are called, one being t
    This script is called from within the antsCT_call.sh command and it submits the ants ct shell pipeline to the sge grid.
    The antsCT call is detailed below:  
   
-`/data/joy/BBL/applications/ants_20151007/bin/antsCorticalThickness.sh \`
-`   -d 3 \`
-`   -a ${input} \`
-`   -e /data/joy/BBL/studies/pnc/template/template.nii.gz \`
-`   -m /data/joy/BBL/studies/pnc/template/templateMask.nii.gz \`
-`   -f /data/joy/BBL/studies/pnc/template/templateMaskDil.nii.gz \`
-`   -p /data/joy/BBL/studies/pnc/template/priors/prior_00%d.nii.gz \`
-`   -w 0.2 \`
-`   -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz \`
-`   -o /data/joy/BBL/projects/pncReproc2015/antsCT/${bblid}/${dovisit}x${scanid}/`
-
+`/data/joy/BBL/applications/ants_20151007/bin/antsCorticalThickness.sh \`  
+`   -d 3 \`  
+`   -a ${input} \`  
+`   -e /data/joy/BBL/studies/pnc/template/template.nii.gz \`  
+`   -m /data/joy/BBL/studies/pnc/template/templateMask.nii.gz \`  
+`   -f /data/joy/BBL/studies/pnc/template/templateMaskDil.nii.gz \`  
+`   -p /data/joy/BBL/studies/pnc/template/priors/prior_00%d.nii.gz \`  
+`   -w 0.2 \`  
+`   -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz \`  
+`   -o /data/joy/BBL/projects/pncReproc2015/antsCT/${bblid}/${dovisit}x${scanid}/`  
+  
 Flags Explanation can be found below:  
 -d: Is the dimensionality of the input image.  
 -a: This is the input raw image, these images can be found by following the path below:  
