@@ -190,19 +190,19 @@ Example Call:
 `  -g <atlastToWarpToYourImage1.nii.gz>`  
 `  -l <atlasLabelsToWarpToYourImage1.nii.gz>`  
 `  -g <atlastToWarpToYourImageN.nii.gz>`  
-`  -l <atlasLabelsToWarpToYourImageN.nii.gz>`  
+`  -l <atlasLabelsToWarpToYourImageN.nii.gz>`    
 
 Input Explanation:
--d: This indicates the dimensionality of your input image to segment  
--q: A binary flag indicating if quick registration should be used  
--f: A binary flag indicating if float precision should be used 
--j: Number of CPU cores to use  
--k: A binary flag indicating if flags should be kept or rm'ed at the end of the pipeline
--t: The brain extracted image from the output of the ants CT image that you would like to have segmented.
--o: The output file root that will be prepended to your output segmented image 
--c: A value indicating to use the sge grid to run the registration process in parallel
--g: This value is accepted multiple times and should have the atlas intensity image that you would like to register to your input image
--l This value is accepted multiple times and should have the atlas label set for which you would like to register to your input image
+-d: This indicates the dimensionality of your input image to segment    
+-q: A binary flag indicating if quick registration should be used   
+-f: A binary flag indicating if float precision should be used   
+-j: Number of CPU cores to use     
+-k: A binary flag indicating if flags should be kept or rm'ed at the end of the pipeline  
+-t: The brain extracted image from the output of the ants CT image that you would like to have segmented   
+-o: The output file root that will be prepended to your output segmented image   
+-c: A value indicating to use the sge grid to run the registration process in parallel  
+-g: This value is accepted multiple times and should have the atlas intensity image that you would like to register to your input image  
+-l This value is accepted multiple times and should have the atlas label set for which you would like to register to your input image  
 
 
 ## GMD
