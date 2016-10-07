@@ -26,10 +26,10 @@ The ants cortical thickness pipeline involves various steps. All of these are pe
   1. [Brain extraction](https://github.com/stnava/ANTs/blob/master/Scripts/antsBrainExtraction.sh)  
     Brain extraction is used in order to get a more accurate segmentation of the input anatomical image, the first step in performing this action is to bias field correct the images using ants' [N4 Bias field correction](https://www.ncbi.nlm.nih.gov/pubmed/20378467). Following bias field correction, images are brain extracted by registering a brain extraction template into the subject's structural space. This gives a rough extraction, the extraction is refined performing tissue classification using ants' atropos tool, and dilating the masks from a 3 class tissue segmentation. 
   
-  2. Brain n-tissue segmentation
+  2. Brain n-tissue segmentation  
   A 6 class (1.Cortical GM, 2. WM, 3. Subcortial GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to successfully identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and it's respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
 
-  3. Cortical thickness
+  3. Cortical thickness  
   Cortical thickness is computed using ants' KellyKapowski command.   
 
 Execution of the ants cortical thickness pipeline was performed by the scripts found below:
