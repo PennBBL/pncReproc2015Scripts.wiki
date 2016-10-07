@@ -11,15 +11,32 @@ Each respective pipeline is expanded upon below.
 ## Cortical Thickness
 
 Brief: Cortical thickness aims to find the respective voxel's distance from the white matter and cerebral spinal fluid's respective boundary for every cortical gray matter voxel.  This goal was performed on the CFN cluster for the PNC data using 
-[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). 
+[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the BBL used a plethora of scripts, the scripts can be found on the BBL github repository [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT), they can also be found on the cfn cluster by following the link below:
+
+`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
+
+The ants version used to run the antsCT pipeline git hash can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/version.txt). The ants binary's can be found on chead by following the links below:
+
+`/data/joy/BBL/applications/ants_20151007/bin/`
+
+A detailed explanation of the pipeline can be found below.
+
+The ants cortical thickness pipeline involves various steps. All of these are performed within the ants [cortical thickness pipeline](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh). A brief of the steps can be found below:
+
+  1. [Brain extraction](https://github.com/stnava/ANTs/blob/master/Scripts/antsBrainExtraction.sh)  
+    Brain extraction is used in order to get a more accurate segmentation of the input anatomical image, the first step in performing this action is to bias field correct the images using ants' [N4 Bias field correction](https://www.ncbi.nlm.nih.gov/pubmed/20378467). Following bias field correction, images are brain extracted by registering a brain extraction template into the subject's structural space. This gives a rough extraction, the extraction is refined performing tissue classification using ants' atropos tool, and dilating the masks from a 3 class tissue segmentation. 
+  
+  2. Brain n-tissue segmentation
+  A 6 class (1.Cortical GM, 2. WM, 3. Subcortial GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to successfully identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and it's respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
+
+  3. Cortical thickness
+  Cortical thickness is computed using ants' KellyKapowski command.   
+
+Execution of the ants cortical thickness pipeline was performed by the scripts found below:
 
 
 
 
-
-
-
-Cortical thickness looks to find the respective voxel's distance from the white matter to the csf. The required input for this operation to occur is a raw structural mprage image.  
 
 This task was performed using [ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The pipeline is detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). The major workhorse behind this pipeline is a bash script which is found within the ANTs release [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh). The BBL implemented this script and called it using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh) bash script in order to run this on the PNC sample. 
   
