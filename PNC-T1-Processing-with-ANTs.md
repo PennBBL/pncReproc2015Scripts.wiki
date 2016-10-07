@@ -126,9 +126,41 @@ The bbl wrote various scripts in order to wrap up the execution of the joint lab
 1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/submitWrapper.sh) 
   This script is used to submit an array of JLF jobs to the basic.q and all.q on the cfn cluster. A correct call for this script can be found below:
   `submitWrapper.sh 1`
-  The 1 indicates the value of a cohort csv which points to the subjects for which the sge array will cycle thoruhg and perform JLF on. These csv's can be found by following the link below:
+  The 1 indicates the value of a cohort csv which points to the subjects for which the sge array will cycle through and perform JLF on. These csv's can be found by following the link below:
   `/data/joy/BBL/projects/pncReproc2015/jlf/cohortList/`
 The cohort list is a text file which contains one row of subject's <bblid>/<datexscanid>
+
+2. [run_JLF_wrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/run_JLF_wrapper.sh)  
+  This script is called within the submitWrapper.sh script and should not be called individually. It is used to wrap up the preceding scripts calls within the sge array submission architecture. 
+
+3. [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl)  
+  This script is used to submit the ants JLF pipeline to the sge grid using the specified OASIS atlas label subset's. An example call for this script can be found below:
+Example Call:  
+`antsJLF_OASIS30CustomSubset_afgr.pl`  
+`  /your/input/brain/extrcated/image.nii.gz` # 1  
+`  /your/output/file/root` # 2  
+`  1` # 3  
+`  0` # 4  
+`  Younger24` # 5  
+
+Input Explanation:
+* 1. This is the brain extracted image from the output of the ants CT pipeline  
+* 2. This is the file root which will be prepended to your output  
+* 3. This binary flag indicates if your subject has been skull stripped or not  
+* 4. This binary flag indicates if the transformed images should be removed or kept after pipeline completion  
+* 5. This indicates the subset that should be used, for BBL PNC processing the subset of interest was the Younger 24 cohort. Details of this cohort can be found below: 
+
+  Sex   
+  F:16  
+  M: 8   
+
+ Age  
+ Min.   :18.00  
+ 1st Qu.:20.00          
+ Median :22.50  
+ Mean   :24.96  
+ 3rd Qu.:28.25  
+ Max.   :45.00  
 
 [Joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427) is a system to apply a ROI label to a anatomical image using a registration based segmentation method. The required input in order to run JLF following the BBL's steps are a brain extracted image from the output of the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT).
 
@@ -147,11 +179,23 @@ In order to submit JLF jobs in bulk to [CFN's](https://cfn.upenn.edu/index.htm) 
 
 `submitWrapper.sh 1`
 
-In order to run one subject specifically run the antsJLF_OASIS30CustomSubset_afgr.pl script as follows:
+This script can be run on a subject specific basis. It requires 5 inputs which will be detailed further below. An example call can also be found below:
 
-`antsJLF_OASIS30CustomSubset_afgr.pl <inputBrain.nii.gz> <outputFileRoot> <brainExtractedFlag> <keepWarpsFlag> <atlasSubset>`
 
-The atlas subset used to process the PNC was the Younger24 subset of the [OASIS](http://www.oasis-brains.org/) label set. Here are the demographics of this atlas subset:
+Example Call:  
+`antsJLF_OASIS30CustomSubset_afgr.pl`  
+  `/your/input/brain/extrcated/image.nii.gz` # 1  
+  `/your/output/file/root` # 2  
+  `1` # 3  
+  `0` # 4  
+  `Younger24` # 5  
+
+Input Explanation:
+* 1. This is the brain extracted image from the output of the ants CT pipeline  
+* 2. This is the file root which will be prepended to your output  
+* 3. This binary flag indicates if your subject has been skull stripped or not  
+* 4. This binary flag indicates if the transformed images should be removed or kept after pipeline completion  
+* 5. This indicates the subset that should be used, for BBL PNC processing the subset of interest was the Younger 24 cohort. Details of this cohort can be found below: 
 
   Sex   
   F:16  
@@ -165,9 +209,7 @@ The atlas subset used to process the PNC was the Younger24 subset of the [OASIS]
  3rd Qu.:28.25  
  Max.   :45.00  
 
-The OASIS label set can be found here on chead:
 
-`/data/joy/BBL/labelSets/OASIS30/`
 
 ## GMD
 
