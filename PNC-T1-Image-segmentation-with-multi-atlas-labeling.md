@@ -105,12 +105,12 @@ Because the OASIS labels used to segment the images did not contain white matter
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/jlf/wmSegmentation`
 
-1. [createDistanceMetricsMask.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/wmSegmentation/createDistanceMetricsMask.sh)
+1.) [createDistanceMetricsMask.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/wmSegmentation/createDistanceMetricsMask.sh)
   This shell script requires the output from the JLF pipeline as the input and returns a white matter segmented label set. It wraps up various tasks which includes, creating the lobar segmented image, computing distance for each WM voxels inclusion into the lobar segmentation, and returning the lobe value for which the corresponding white matter voxel belongs to based on distance. Distance is computed by using the ants ImageMath command. The distance metric being used is the "Danielson Distance Transform" which is equivalent to a [euclidean distance](http://homepages.inf.ed.ac.uk/rbf/HIPR2/metric.htm). A more in depth description of the distance metric can be found [here](http://webstaff.itn.liu.se/~stegu/JFA/Danielsson.pdf). An example call for how to create the WM segmentation can be found below:
 
 `createDistanceMetricMask.sh <yourJLFLabelImage.nii.gz> <yourOutputWMSegmentedImage.nii.gz>`  
 
-2. [oasisLabelsToLobar.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/wmSegmentation/oasisLabelsToLobar.sh)  
+2.) [oasisLabelsToLobar.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/wmSegmentation/oasisLabelsToLobar.sh)  
 This script written by [Dr. Phil Cook](https://scholar.google.com/citations?user=Nhl7_a0AAAAJ) takes the output labeled JLF image and returns a 6 class lobar segmentation. The lobes include:
   1. Limbic  
   2. Insular  
@@ -122,7 +122,7 @@ This script written by [Dr. Phil Cook](https://scholar.google.com/citations?user
 An example call for the how to seperate a jlf label set image into lobes can be found below:
 `oasisLabelsToLobar.sh <yourJLFLabelImage.nii.gz> <yourOutputLobeSegmentation.nii.gz>`
 
-3. [findMaskMinimum.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/wmSegmentation/findMaskMinimum.R)
+3.) [findMaskMinimum.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/wmSegmentation/findMaskMinimum.R)
 
 This script assigns a lobe based on the distance metric computed from within the createDistanceMetricMask.sh script based on the minimum value. One important process in the execution of this was dealing with voxels that are equal distance from two separate lobes, in order to deal with this nearest neighbor interpolation was performed. This script should not be called individually, and should only called from within the createDistanceMetricMask.sh script. 
 
