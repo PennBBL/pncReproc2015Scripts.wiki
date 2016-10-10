@@ -189,7 +189,3 @@ Contents of subject's specific time point processing can be found below:
 * **atropos3class_prob02SubjToTemp2mm.nii.gz** : The subject's GM soft segmentation in down sampled template space.  
 
 ```
-
-## Structural Module
-
-A structural xcp module was produced although for the n1601 each of these modalities were produced using the methodology found above. The structural module was written in order to wrap up the goals of the CT, GMD, and JLF specific pipelines. The structural module can be found [here](https://github.com/PennBBL/restBold/blob/master/modules/structural/structural.mod). 
