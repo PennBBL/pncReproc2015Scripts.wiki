@@ -169,6 +169,27 @@ Flags Explanation:
 -P: This is the name of the directory that the CT values will be stored in  
 -t: The brain extracted template used for the ants CT pipeline
 
+### Outputs
+
+Images for the output of the ants CT post processing script can be found in the same location as the output of the ants CT pipeline
+
+Contents of subject's specific time point processing can be found below:
+
+```shell
+* **atropos3class_norm.nii.gz** : A normalized brain extracted and bias field corrected subject image
+* **atropos3class_seg.nii.gz** : The hard 3 class segmentation from the output of ants' Atropos command
+* **atropos3class_prob01.nii.gz** : The image's soft segmentation of the CSF area
+* **atropos3class_prob02.nii.gz** : The image's soft segmentation of the GM area
+* **atropos3class_prob03.nii.gz** : The image's soft segmentation of the WM area
+* **atropos3class_prob02SubjToTemp.nii.gz** : The image's GMD image in template space
+* **subjectToTemplateJacobian.nii.gz** : The transformation between the subject's brain extracted and bias field corrected image and the PNC template
+* **atropos3class_prob02SubjToTempVolumeModulated.nii.gz** : The output from the multiplication of the GMD image in template space and the subject to template jacobian image.
+* **atropos3class_seg_GmMask.nii.gz** : The subject's isolated GM hard segmentation
+* **atropos3class_prob02_IsolatedGM.nii.gz** : The output of the subject's GM soft segmentation multiplied the subject's hard GM segmentation
+* **atropos3class_prob02SubjToTemp2mm.nii.gz** : The subject's GM soft segmentation in down sampled template space.  
+
+```
+
 ## Structural Module
 
 A structural xcp module was produced although for the n1601 each of these modalities were produced using the methodology found above. The structural module was written in order to wrap up the goals of the CT, GMD, and JLF specific pipelines. The structural module can be found [here](https://github.com/PennBBL/restBold/blob/master/modules/structural/structural.mod). 
