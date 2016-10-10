@@ -77,6 +77,39 @@ Flags Explanation:
 -t: Brain extracted template  
 -o: Output file root  
 
+Output for the BBL's implementation of the ants CT pipeline can be found here:
+
+`/data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/<bblid>/<datexscanid>`
+
+Contents of subject's specific time point processing can be found below:
+
+### Outputs
+```shell
+* **BrainExtractionMask.nii.gz** : A binary voxelwise mask indicating whether each voxel of the structural acquisition represents brain tissue.
+* **BrainNormalizedToTemplate.nii.gz** : The structural image, warped into template space.
+* **BrainSegmentation0N4.nii.gz** : A bias-field corrected version of the structural image. Why it is labelled as "segmentation" is not evident at this time.
+* **BrainSegmentationConvergence.txt** : A text file documenting iterations of the segmentation process prior to its convergence. It is unclear what this might be used for.
+* **BrainSegmentation.nii.gz** : A deterministic segmentation of the brain into tissue classes.
+* **BrainSegmentationPosteriors1.nii.gz** : A probabilistic map of cerebrospinal fluid in the subject's structural space.
+* **BrainSegmentationPosteriors2.nii.gz** : A probabilistic map of cortical grey matter in the subject's structural space.
+* **BrainSegmentationPosteriors3.nii.gz** : A probabilistic map of cerebral white matter in the subject's structural space.
+* **BrainSegmentationPosteriors4.nii.gz** : A probabilistic map of subcortical grey matter in the subject's structural space.
+* **BrainSegmentationPosteriors5.nii.gz** : A probabilistic map of the brainstem in the subject's structural space.
+* **BrainSegmentationPosteriors6.nii.gz** : A probabilistic map of the cerebellum in the subject's structural space.
+* **BrainSegmentationTiledMosaic.png** : Slices of the probabilistic segmentation overlaid on the subject's structural image.
+* **CorticalThickness.nii.gz** : The computed voxelwise cortical thickness, in the subject's structural space.
+* **CorticalThicknessNormalizedToTemplate.nii.gz** : The computed voxelwise cortical thickness, in template space.
+* **CorticalThicknessTiledMosaic.png** : Slices of the cortical thickness map overlaid on the subject's structural image.
+* **ExtractedBrain0N4.nii.gz** : The bias field-corrected image containing only brain voxels.
+* **RegistrationTemplateBrainMask.nii.gz** : A binary-valued voxelwise image indicating whether each voxel of the template corresponds to brain tissue.
+* **sge** : If this directory exists in the ANTsCT output, then it contains logs of the ANTs Cortical Thickness routine.
+* **SubjectToTemplate0GenericAffine.mat** : Affine transform from the subject's structural space into template space
+* **SubjectToTemplate1Warp.nii.gz** : Diffeomorphic warp transform from the subject's structural space into template space
+* **SubjectToTemplateLogJacobian.nii.gz** : It's important, but I don't know why.
+* **TemplateToSubject0Warp.nii.gz** : Diffeomorphic warp transform from template space into the subject's structural space
+* **TemplateToSubject1GenericAffine.mat** : Affine transform from template space into the subject's structural space
+```
+
 ### ANTs CT Post Proc Scripts
 Post processing of the ANTsCT output was required in order to perform several tasks in relation to cortical thickness values. This tasks include, production of ROI cortical thickness values, and normalization of the cortical thickness values into template space using the transformation computed during the cortical thickness pipeline. These actions were performed by a hierarchy of scripts which are detailed below, 1 indicates the highest level script submitted. All of these can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) in the repo, and also by following the link on chead found below:
 
