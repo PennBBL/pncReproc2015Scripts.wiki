@@ -3,10 +3,11 @@
 
 ##Overview
 
-Fractal n-back BOLD imaging data were acquired for 1461 subjects aged between 8 and 21 ([Satterthwaite et al., 2014](https://www.ncbi.nlm.nih.gov/pubmed/23921101), [2016](https://www.ncbi.nlm.nih.gov/pubmed/25840117)). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
+Fractal n-back BOLD imaging data were acquired for subjects aged between 8 and 21 ([Satterthwaite et al., 2014](https://www.ncbi.nlm.nih.gov/pubmed/23921101), [2016](https://www.ncbi.nlm.nih.gov/pubmed/25840117)). Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
 
-The final outputs of regional quantification and quality assessment are tabulated below:
+The processing output directory and final outputs of regional quantification and quality assessment are tabulated below:
 ```
+/data/joy/BBL/studies/pnc/processedData/nback/nback_201607/
 /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_jlfNbackValues.csv
 /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_glasserNbackValues.csv
 /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_NbackQAData.csv
