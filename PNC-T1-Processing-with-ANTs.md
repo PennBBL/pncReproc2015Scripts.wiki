@@ -1,10 +1,9 @@
 # How Anatomical Images were Processed 
 
-General Overview: Various metrics can be derived from the anatomical T1 mprage image. The metrics of interst include but are not limited to, cortical thickness, region of interest segmentation, and gray matter density. Papers explaining the introduction to these methods can be found below:  
+General Overview: Various metrics can be derived from the anatomical T1 mprage image. The metrics of interest for this wiki include cortical thickness, and gray matter density. Papers explaining the introduction to these methods can be found below:  
 
-1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf) 
-2. [Image segmentation with multi-atlas labeling](http://www.sciencedirect.com/science/article/pii/S1053811906006458)  
-3. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
+1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf)  
+2. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
 
 Each respective pipeline is expanded upon below.
 
@@ -141,120 +140,7 @@ Flags Explanation:
 -P: This is the name of the directory that the CT values will be stored in    
 -t: The brain extracted template used for the ants CT pipeline  
 
-## Image segmentation with multi-atlas labeling
 
-Brief: Segmenting an image with multiple atlas images requires registering a set of segmented atlases into the subject's anatomical space. A algorithm is then used in order to combine the multiple atlases into one segmented image. The algorithm of interest utilized in order to segment the PNC data was [joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427). The atlas set with the segmented images was the [OASIS](http://www.oasis-brains.org/) label set. These images can be found on chead by following the link below:
-
-`/data/joy/BBL/labelSets/OASIS30/`
-
-A plethora of scripts were utilized in order to acquire the subject specific image segmentations, these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
-
-`/data/joy/BBL/applications/ANTsJLF_201603/bin`
-
-The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline.
-
-### BBL JLF Execution Scripts
-The bbl wrote various scripts in order to wrap up the execution of the joint label fusion process. These scripts were in charge of submitting the required calls to the sge grid in an efficient and parallel method. These scripts are listed below in a hierarchy, 1 being the highest level script to call. Find details of these scripts below, they can be found in the BBL repo [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) and on the chead cluster by following the link below:  
-
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/jlf/procScripts`
-
-1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/submitWrapper.sh) 
-  This script is used to submit an array of JLF jobs to the basic.q and all.q on the cfn cluster. A correct call for this script can be found below:
-  `submitWrapper.sh 1`
-  The 1 indicates the value of a cohort csv which points to the subjects for which the sge array will cycle through and perform JLF on. These csv's can be found by following the link below:
-  `/data/joy/BBL/projects/pncReproc2015/jlf/cohortList/`
-The cohort list is a text file which contains one row of subject's <bblid>/<datexscanid>
-
-2. [run_JLF_wrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/run_JLF_wrapper.sh)  
-  This script is called within the submitWrapper.sh script and should not be called individually. It is used to wrap up the preceding scripts calls within the sge array submission architecture. 
-
-3. [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl)  
-  This script is used to submit the ants JLF pipeline to the sge grid using the specified OASIS atlas label subset's. An example call for this script can be found below:
-Example Call:  
-`antsJLF_OASIS30CustomSubset_afgr.pl`  
-`  /your/input/brain/extrcated/image.nii.gz` # 1  
-`  /your/output/file/root` # 2  
-`  1` # 3  
-`  0` # 4  
-`  Younger24` # 5  
-
-Flags Explanation:  
-* 1. This is the brain extracted image from the output of the ants CT pipeline  
-* 2. This is the file root which will be prepended to your output  
-* 3. This binary flag indicates if your subject has been skull stripped or not  
-* 4. This binary flag indicates if the transformed images should be removed or kept after pipeline completion  
-* 5. This indicates the subset that should be used, for BBL PNC processing the subset of interest was the Younger 24 cohort. Details of this cohort can be found below: 
-
-  Sex   
-  F:16  
-  M: 8   
-
- Age  
- Min.   :18.00  
- 1st Qu.:20.00          
- Median :22.50  
- Mean   :24.96  
- 3rd Qu.:28.25  
- Max.   :45.00  
-
-### ANTs Joint Label Fusion Pipeline
-Ants releases a bash wrapper for all of the prerequisite steps in order to perform joint label fusion. This script can be found on the ants repo [here](https://github.com/stnava/ANTs/blob/master/Scripts/antsJointLabelFusion.sh). The pipeline used for the PNC processing can be found on chead by following the link below:
-
-`/data/joy/BBL/applications/ANTsJLF_201603/bin/antsJointLabelFusion_afgr.sh`  
-
-The script above wraps up the steps below. An example of how to call the pipeline and explanation of the provided scripts can be found further below.:  
-  1. Register all images to the image that you would like to label. This step is performed using ants' [antsRegistrationSyN.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsRegistrationSyN.sh) pipeline. This is performed for each atlas and label set within the subset of the OASIS labels specified within the [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl) call.   
-2. Perform the joint label fusion by running all of the registered images and label sets through the antsJointLabelFusion command. The default parameters were used when running this script through the ants JLF pipeline. This command can be found by following the path below on chead:
-
-`/data/joy/BBL/applications/ANTsJLF_201603/bin/antsJointFusion `
-
-
-An example call for the antsJointLabelFusion_afgr.sh can be found below as well as explanation of the input flags:
-
-Example Call:    
-`antsJointLabelFusion_afgr.sh -d 3`  
-`  -q 0`  
-`  -f 0`  
-`  -j 2`  
-`  -k 0`  
-`  -t <yourBrainToSegment.nii.gz>`  
-`  -o </your/output/file/root>`  
-`  -c 1`  
-`  -g <atlastToWarpToYourImage0.nii.gz>`  
-`  -l <atlasLabelsToWarpToYourImage0.nii.gz>`  
-`  -g <atlastToWarpToYourImage1.nii.gz>`  
-`  -l <atlasLabelsToWarpToYourImage1.nii.gz>`  
-`  -g <atlastToWarpToYourImageN.nii.gz>`  
-`  -l <atlasLabelsToWarpToYourImageN.nii.gz>`    
-
-Flags Explanation:  
--d: This indicates the dimensionality of your input image to segment    
--q: A binary flag indicating if quick registration should be used   
--f: A binary flag indicating if float precision should be used   
--j: Number of CPU cores to use     
--k: A binary flag indicating if flags should be kept or rm'ed at the end of the pipeline  
--t: The brain extracted image from the output of the ants CT image that you would like to have segmented   
--o: The output file root that will be prepended to your output segmented image   
--c: A value indicating to use the sge grid to run the registration process in parallel  
--g: This value is accepted multiple times and should have the atlas intensity image that you would like to register to your input image  
--l This value is accepted multiple times and should have the atlas label set for which you would like to register to your input image  
-
-### Output
-
-The output from the BBL's implementation of the joint label fusion piepline can be found on chead by following the path below:
-
-`/data/joy/BBL/studies/pnc/processedData/structural/jlf/<bblid>/<datexscanid>`
-
-Contents of subject's specific time point processing can be found below:
-
-```shell
-* **_jlfLabels.nii.gz** : The labeled image from the output of the JLF pipeline
-* **_jlfIntensity.nii.gz** : The intensity image from the output of the JLF pipeline 
-* **jlf10??_?_*_log.txt** : This is a text file which contains the input and output information for the registration called for each specific label set template from within the OASIS label sets
-* **jlf10??_?_*_qsubLog.txt** : This is the error output from the associated ants registration call
-* **jlfJLF.sh** : This is the joint label fusion command called for the specific subject
-* **jlfantsJointFusionLog.txt** : This is the output for the subject's joint label fusion command call
-```
 ## GMD
 
 Brief: Gray matter density are the values resulting from a soft segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. The segmentation program used to form GMD values within the BBL was [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below. Briefs of these script can also be found below, if is also important to note that a hierarchy exists in calling these scripts, 1. indicates the top level script being called. 
