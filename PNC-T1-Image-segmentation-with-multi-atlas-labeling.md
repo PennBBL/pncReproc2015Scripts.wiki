@@ -12,7 +12,7 @@ A plethora of scripts were utilized in order to acquire the subject specific ima
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin`
 
-The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline.
+The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline which is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs#cortical-thickness).
 
 ### BBL JLF Execution Scripts
 The bbl wrote various scripts in order to wrap up the execution of the joint label fusion process. These scripts were in charge of submitting the required calls to the sge grid in an efficient and parallel method. These scripts are listed below in a hierarchy, 1 being the highest level script to call. Find details of these scripts below, they can be found in the BBL repo [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/jlf/procScripts) and on the chead cluster by following the link below:  
