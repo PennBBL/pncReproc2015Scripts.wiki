@@ -31,7 +31,7 @@ The ants cortical thickness pipeline involves various steps. All of these are pe
   A 6 class (1.Cortical GM, 2. WM, 3. Subcortial GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to successfully identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and it's respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
 
   3. Cortical thickness  
-  Cortical thickness is computed using ants' KellyKapowski command. KellyKapowski uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
+  Cortical thickness is computed using ants' antsJointFusion  command. antsJointFusion  uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
 
 
 ### BBL Specific Ants CT Pipeline Execution Scripts
@@ -77,13 +77,15 @@ Flags Explanation:
 -t: Brain extracted template  
 -o: Output file root  
 
+### Outputs
+
 Output for the BBL's implementation of the ants CT pipeline can be found here:
 
 `/data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/<bblid>/<datexscanid>`
 
 Contents of subject's specific time point processing can be found below:
 
-### Outputs
+
 ```shell
 * **BrainExtractionMask.nii.gz** : A binary voxelwise mask indicating whether each voxel of the structural acquisition represents brain tissue.
 * **BrainNormalizedToTemplate.nii.gz** : The structural image, warped into template space.
@@ -237,7 +239,22 @@ Flags Explanation:
 -g: This value is accepted multiple times and should have the atlas intensity image that you would like to register to your input image  
 -l This value is accepted multiple times and should have the atlas label set for which you would like to register to your input image  
 
+### Output
 
+The output from the BBL's implementation of the joint label fusion piepline can be found on chead by following the path below:
+
+`/data/joy/BBL/studies/pnc/processedData/structural/jlf/<bblid>/<datexscanid>`
+
+Contents of subject's specific time point processing can be found below:
+
+```shell
+* **_jlfLabels.nii.gz** : The labeled image from the output of the JLF pipeline
+* **_jlfIntensity.nii.gz** : The intensity image from the output of the JLF pipeline 
+* **jlf10??_?_*_log.txt** : This is a text file which contains the input and output information for the registration called for each specific label set template from within the OASIS label sets
+* **jlf10??_?_*_qsubLog.txt** : This is the error output from the associated ants registration call
+* **jlfJLF.sh** : This is the joint label fusion command called for the specific subject
+* **jlfantsJointFusionLog.txt** : This is the output for the subject's joint label fusion command call
+```
 ## GMD
 
 Brief: Gray matter density are the values resulting from a soft segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. The segmentation program used to form GMD values within the BBL was [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below. Briefs of these script can also be found below, if is also important to note that a hierarchy exists in calling these scripts, 1. indicates the top level script being called. 
