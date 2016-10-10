@@ -1,6 +1,6 @@
 # How Anatomical Images were Processed 
 
-General Overview: Various metrics can be derived from the anatomical T1 mprage image. One such metric is a multi-atlas segmentation, which can be used to derive volumetric information for a specific subject. The goal of this wiki page is to briefly explain how this was performed for the PNC T1 data. A breif introduction for how multi atlas segmentation was performed can be found [here](http://www.sciencedirect.com/science/article/pii/S1053811906006458).
+General Overview: Various metrics can be derived from the anatomical T1 mprage image. One such metric is a multi-atlas segmentation, which can be used to predict volumetric ROI information for a specific subject. The goal of this wiki page is to briefly explain how this was performed for the PNC T1 data. A breif introduction for how multi atlas segmentation was performed can be found [here](http://www.sciencedirect.com/science/article/pii/S1053811906006458).
 
 ## Scripts involved  
 
