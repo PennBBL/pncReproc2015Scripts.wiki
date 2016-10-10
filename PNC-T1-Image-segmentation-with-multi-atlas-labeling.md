@@ -24,7 +24,7 @@ The bbl wrote various scripts in order to wrap up the execution of the joint lab
   `submitWrapper.sh 1`  
   The 1 indicates the value of a cohort csv which points to the subjects for which the sge array will cycle through and perform JLF on. These csv's can be found by following the link below:
   `/data/joy/BBL/projects/pncReproc2015/jlf/cohortList/`
-The cohort list is a text file which contains one row of subject's "<bblid>/<datexscanid>"
+The cohort list is a text file which contains one row of subject's "bblid/datexscanid"
 
 2. [run_JLF_wrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/run_JLF_wrapper.sh)  
   This script is called within the submitWrapper.sh script and should not be called individually. It is used to wrap up the preceding scripts calls within the sge array submission architecture. 
