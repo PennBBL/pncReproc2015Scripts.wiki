@@ -10,11 +10,11 @@ Each respective pipeline is expanded upon below.
 ## Cortical Thickness
 
 Brief: Cortical thickness aims to find the respective voxel's distance from the white matter boundary for every cortical gray matter voxel.  This was performed on the CFN cluster for the PNC data using 
-[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the BBL used a plethora of scripts, these include scripts from within ants, and wrappers written specifically for BBL implementation, as well as a set of scripts to perform post processing. Find details of these scripts below.
+[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the cortical thickness analysis, the BBL used a plethora of scripts; these include scripts from within ants, and wrappers written specifically for BBL implementation, as well as a set of scripts to perform post processing. Find details of these scripts below.
 
 ####ANTs Scripts:
 
-All of the following ants scripts came from this [ANTs Version](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/version.txt). These scripts can be found here on the cfn cluster:
+All of the following ants scripts came from [ANTs version 34df70fc04dc5ba7436a267908da817fc8a12d15](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/version.txt). These scripts can be found here on the cfn cluster:
 
 `/data/joy/BBL/applications/ants_20151007/bin/`
 
@@ -24,10 +24,10 @@ An explanation of these scripts can be found below.
 The ants cortical thickness pipeline involves various steps. All of these are performed within the ants [cortical thickness pipeline](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh). A brief of the steps can be found below:
 
   1. [Brain extraction](https://github.com/stnava/ANTs/blob/master/Scripts/antsBrainExtraction.sh)  
-    Brain extraction is used in order to get a more accurate segmentation of the input anatomical image, the first step in performing this action is to bias field correct the images using ants' [N4 Bias field correction](https://www.ncbi.nlm.nih.gov/pubmed/20378467). Following bias field correction, images are brain extracted by registering a brain extraction template into the subject's structural space. This gives a rough extraction, the extraction is refined performing tissue classification using ants' atropos tool, and dilating the masks from a 3 class tissue segmentation. 
+    Brain extraction is used in order to get a more accurate segmentation of the input anatomical image, the first step in performing this action is to bias field correct the images using ants' [N4 Bias field correction](https://www.ncbi.nlm.nih.gov/pubmed/20378467). Following bias field correction, images are brain extracted by registering a brain extraction template into the subject's structural space. This gives a rough extraction, the extraction is refined performing tissue classification using ants' atropos tool, and dilating the masks from a 3-class tissue segmentation. 
   
   2. Brain n-tissue segmentation  
-  A 6 class (1.Cortical GM, 2. WM, 3. Subcortial GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to successfully identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and it's respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
+  A 6-class (1.Cortical GM, 2. WM, 3. Subcortical GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and its respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
 
   3. Cortical thickness  
   Cortical thickness is computed using ants' antsJointFusion  command. antsJointFusion  uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
@@ -45,8 +45,8 @@ Scripts below are ordered in the hierarchy in which they are called, one being t
 
   `antsCT_call.sh </path/to/your/cohort.csv> <# of people submitting script> <your index/# of people submitting script>`  
    
-  </path/to/your/cohort.csv> is a csv containing 3 columns, this columns are bblid,scanid,dateid
-  <# of people submitting script> is a a integer of the total number of people the ants ct job submission will be split apart of.   
+  </path/to/your/cohort.csv> is a csv containing 3 columns; these columns are bblid,scanid,dateid
+  <# of people submitting script> is an integer representing the total number of people the ants ct job submission will be split apart of.   
   <your index> is a value ranging from 1 - # of people submitting script, it indicates which portion of the cohort file you will be submitting to the grid.  
 
 2. [antsCT_sge.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh)  
@@ -68,9 +68,9 @@ Flags Explanation:
 -d: Is the dimensionality of the input image.  
 -a: This is the input raw image, these images can be found by following the path below:  
 `/data/joy/BBL/studies/pnc/rawData/<bblid>/<datexscanid>/mprage/<bblid>_<datexscanid>_t1.nii.gz`  
--e: This is the **non brain extracted** template image, creationg is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation)  
+-e: This is the **non brain extracted** template image, creation is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation)  
 -m: Template brain extraction mask  
--f: Template dialted brain extraction mask  
+-f: Template dilated brain extraction mask  
 -p: Template 6 class tissue priors  
 -w: Template prior weighting to use  
 -t: Brain extracted template  
@@ -112,7 +112,7 @@ Contents of subject's specific time point processing can be found below:
 ```
 
 ### ANTs CT Post Proc Scripts
-Post processing of the ANTsCT output was required in order to perform several tasks in relation to cortical thickness values. This tasks include, production of ROI cortical thickness values, and normalization of the cortical thickness values into template space using the transformation computed during the cortical thickness pipeline. These actions were performed by a hierarchy of scripts which are detailed below, 1 indicates the highest level script submitted. All of these can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) in the repo, and also by following the link on chead found below:
+Post-processing of the ANTsCT output was required in order to perform several tasks in relation to cortical thickness values. This tasks include, production of ROI cortical thickness values, and normalization of the cortical thickness values into template space using the transformation computed during the cortical thickness pipeline. These actions were performed by a hierarchy of scripts which are detailed below, 1 indicates the highest level script submitted. All of these can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) in the repo, and also by following the link on chead found below:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
 
@@ -125,7 +125,7 @@ Post processing of the ANTsCT output was required in order to perform several ta
   This scripts is called from within the submitWrapper.sh script and is used to wrap up the post processing script call. It should not be called from outside of the submitWrapper.sh script. 
 
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon further below in this wiki. The inputs to this script can be found below as well as an example call:
+  This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon below in this wiki. The inputs to this script can be found below as well as an example call:
 
 `antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`  
 `  -o atropos3class.nii.gz`  
@@ -143,18 +143,18 @@ Flags Explanation:
 
 ## GMD
 
-Brief: Gray matter density are the values resulting from a soft segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. The segmentation program used to form GMD values within the BBL was [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below. Briefs of these script can also be found below, if is also important to note that a hierarchy exists in calling these scripts, 1. indicates the top level script being called. 
+Brief: Gray matter density are the values resulting from a soft (probabilistic) segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. The segmentation program used to form GMD values within the BBL was [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below. Briefs of these scripts can also be found below. It is also important to note that a hierarchy exists in calling these scripts, 1. indicates the top level script being called. 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`  
 
 
 #### GMD Production Scripts
 
 1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/submitWrapper.sh)  
-  This script should be used to create an array job for the ants CT post processing script. The required input is a cohort csv file which has three columns, bblid, scanid, and date id.  
+  This script should be used to create an array job for the ants CT post processing script. The required input is a cohort csv file which has three columns: bblid, scanid, and date id.  
 2. [runCombineWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/runCombineWrapper.sh)  
-  This script is called from within the submitWrapper.sh and should not be called individually. It requires to be called from within a sge array.  
+  This script is called from within the submitWrapper.sh and should not be called individually. It must be called from within a sge array.  
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT and GMD values. It uses the template free method for GMD production by initializsing a 3 tissue class segmentation using k means, and the refines the segmentation in two iterative segmentation using the preceding segmentation's prior maps. Details for how to call the script and input explanation can be found below
+  This script is used to produce the CT and GMD values. It uses the template free method for GMD production by initialising a 3 tissue class segmentation using k-means clustering, and the refines the segmentation in two iterative segmentation steps using the prior maps derived from the previous segmentations. Details for how to call the script and input explanation can be found below
 
 `antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`
 `  -o atropos3class.nii.gz`
@@ -173,7 +173,7 @@ Flags Explanation:
 
 Images for the output of the ants CT post processing script can be found in the same location as the output of the ants CT pipeline
 
-Contents of subject's specific time point processing can be found below:
+Contents of subject-level processing output are enumerated below:
 
 ```shell
 * **atropos3class_norm.nii.gz** : A normalized brain extracted and bias field corrected subject image
@@ -186,6 +186,5 @@ Contents of subject's specific time point processing can be found below:
 * **atropos3class_prob02SubjToTempVolumeModulated.nii.gz** : The output from the multiplication of the GMD image in template space and the subject to template jacobian image.
 * **atropos3class_seg_GmMask.nii.gz** : The subject's isolated GM hard segmentation
 * **atropos3class_prob02_IsolatedGM.nii.gz** : The output of the subject's GM soft segmentation multiplied the subject's hard GM segmentation
-* **atropos3class_prob02SubjToTemp2mm.nii.gz** : The subject's GM soft segmentation in down sampled template space.  
-
+* **atropos3class_prob02SubjToTemp2mm.nii.gz** : The subject's GM soft segmentation in down sampled template space.
 ```
