@@ -65,7 +65,7 @@ Ants releases a bash wrapper for all of the prerequisite steps in order to perfo
 
 The script above wraps up the steps below. An example of how to call the pipeline and explanation of the provided scripts can be found further below.:  
   1. Register all images to the image that you would like to label. This step is performed using ants' [antsRegistrationSyN.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsRegistrationSyN.sh) pipeline. This is performed for each atlas and label set within the subset of the OASIS labels specified within the [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl) call.   
-2. Perform the joint label fusion by running all of the registered images and label sets through the antsJointLabelFusion command. The default parameters were used when running this script through the ants JLF pipeline. This command can be found by following the path below on chead:
+1. Perform the joint label fusion by running all of the registered images and label sets through the antsJointLabelFusion command. The default parameters were used when running this script through the ants JLF pipeline. This command can be found by following the path below on chead:
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin/antsJointFusion `
 
