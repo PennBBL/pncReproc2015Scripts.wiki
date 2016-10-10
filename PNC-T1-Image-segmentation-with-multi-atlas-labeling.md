@@ -20,8 +20,8 @@ The bbl wrote various scripts in order to wrap up the execution of the joint lab
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/jlf/procScripts`
 
 1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/submitWrapper.sh) 
-  This script is used to submit an array of JLF jobs to the basic.q and all.q on the cfn cluster. A correct call for this script can be found below:
-  `submitWrapper.sh 1`
+  This script is used to submit an array of JLF jobs to the basic.q and all.q on the cfn cluster. A correct call for this script can be found below:  
+  `submitWrapper.sh 1`  
   The 1 indicates the value of a cohort csv which points to the subjects for which the sge array will cycle through and perform JLF on. These csv's can be found by following the link below:
   `/data/joy/BBL/projects/pncReproc2015/jlf/cohortList/`
 The cohort list is a text file which contains one row of subject's <bblid>/<datexscanid>
