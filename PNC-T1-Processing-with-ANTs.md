@@ -10,7 +10,7 @@ Each respective pipeline is expanded upon below.
 ## Cortical Thickness
 
 Brief: Cortical thickness aims to find the respective voxel's distance from the white matter boundary for every cortical gray matter voxel.  This was performed on the CFN cluster for the PNC data using 
-[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the cortical thickness analysis, the BBL used a plethora of scripts; these include scripts from within ants, and wrappers written specifically for BBL implementation, as well as a set of scripts to perform post processing. Find details of these scripts below.
+[ANTs'](https://github.com/stnava/ANTs) cortical thickness pipeline. The methods and theory behind the cortical thickness pipeline are detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502). In order to perform the cortical thickness analysis, the BBL used a several scripts; these include scripts from within ants, and wrappers written specifically for BBL implementation, as well as a set of scripts to perform post processing. Find details of these scripts below.  Note that these scripts will likely be consolidated for future implementations, but the current wiki describes 
 
 ####ANTs Scripts:
 
