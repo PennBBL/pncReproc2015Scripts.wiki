@@ -1,16 +1,18 @@
 # How Anatomical Images were Processed 
 
-General Overview: Various metrics can be derived from the anatomical T1 mprage image. One such metric is a multi-atlas segmentation, which can be used to predict volumetric ROI information for a specific subject. The goal of this wiki page is to briefly explain how this was performed for the PNC T1 data. A breif introduction for how multi atlas segmentation was performed can be found [here](http://www.sciencedirect.com/science/article/pii/S1053811906006458).
+General Overview: Various metrics can be derived from the anatomical T1 mprage image. One such metric is a multi-atlas segmentation, which can be used to estimate volumetric ROI information for a specific subject. The goal of this wiki page is to briefly explain how this was performed for the PNC T1 data. A brief introduction for how multi atlas segmentation was performed can be found [here](http://www.sciencedirect.com/science/article/pii/S1053811906006458).
 
 ## Scripts involved  
 
-Brief: Segmenting an image with multiple atlas images requires registering a set of segmented atlases into the subject's anatomical space. A algorithm is then used in order to combine the multiple atlases into one segmented image. The algorithm of interest utilized in order to segment the PNC data was [joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427). The atlas set with the segmented images was the [OASIS](http://www.oasis-brains.org/) label set. These images can be found on chead by following the link below:
+In brief: Segmenting an image with multiple atlas images requires registering a set of segmented atlases into the subject's anatomical space. A algorithm is then used in order to combine the multiple atlases into one segmented image. The algorithm of interest utilized in order to segment the PNC data was [joint label fusion](https://www.ncbi.nlm.nih.gov/pubmed/24319427). The atlas set with the segmented images was the [OASIS](http://www.oasis-brains.org/) label set. These images can be found on chead by following the link below:
 
 `/data/joy/BBL/labelSets/OASIS30/`
 
-A plethora of scripts were utilized in order to acquire the subject specific image segmentations, these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
+A set of scripts were utilized in order to acquire the subject specific image segmentations, these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin`
+
+PLEASE NOTE: This is a different version of ANTs than was used for the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs#cortical-thickness) on the PNC [@arosen can you remind us why?].
 
 The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline which is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs#cortical-thickness).
 
