@@ -2,6 +2,7 @@
 
 **FINAL OUTPUT IS HERE**
 Template images: /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/
+
 Normalized priors: /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/priorsNormFinal
 
 
