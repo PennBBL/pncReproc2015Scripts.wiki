@@ -77,3 +77,38 @@ Normalized images can be used to determine if there were prescription issues mad
 
 Generally neuroimaging perfusion values tend to be between [50-60](https://goo.gl/p4C7UN). While that value was derived from computerized topographic perfusion, it should be well understood that tissue that does not have sufficient perfusion will not be able to survive. While this may not work for subjects which may have suffered from ischemic events, subjects were flagged for poor image quality if they had generally negative or very low CBF GM values. This was done by taking the mean of the quantified pcasl image's GM using the template that the image was normalized to grey matter values. No hard cut off value is agreed upon within the BBL although 2.5 std's below the mean is generally used. 
 
+
+#PNC ASL Methods section
+
+Clearly, the above is too detailed for a methods section of a paper.   See below for standard ways of writing these procedures.
+
+###ASL Preprocessing and CBF Quantification
+
+ASL data  was pre-processed using standard tools included with FSL (Jenkinson et al., 2012).  Following distortion correction using the B0 map with FUGUE, the first four image pairs were removed, the timeseries was realigned MCFLIRT (Jenkinson et al., 2002)), the skull was removed with BET  (Smith, 2002), and the image was smoothed at 6mm FWHM using SUSAN  (Smith and Brady, 1997).  CBF was quantified from control-label pairs using ASL Toolbox  (Wang et al., 2008)).  As prior  (Satterthwaite et al., 2014), the T1 relaxation parameter was modeled on an age- and sex-specific basis  (Wu et al., 2010). This model accounts for the fact that T1 relaxation time differs according to age and sex, and has been shown to enhance the accuracy and reliability of results in developmental samples (Jain et al., 2012).
+
+
+###Normalization to template space for group level analyses
+The CBF image was co-registered to the T1 image using boundary-based registration (Greve and Fischl, 2009), and normalized to the custom PNC adolescent template using the the top-performing diffeomorphic SyN registration included in ANTs (Avants et al., 2011; Klein et al., 2009). Images were down-sampled to 2-mm resolution prior to group-level analysis. All transformations were concatenated so that only one interpolation was performed. 
+
+
+###For studies that only use regional summary data from parcels
+The CBF image was co-registered to the T1 image using boundary-based registration (Greve and Fischl, 2009), and regional CBF values were averaged within each parcel.  
+
+###References
+
+Avants, B.B., Tustison, N.J., Song, G., Cook, P.A., Klein, A., and Gee, J.C. (2011). A reproducible evaluation of ANTs similarity metric performance in brain image registration. Neuroimage 54, 2033-2044.
+Greve, D.N., and Fischl, B. (2009). Accurate and robust brain image alignment using boundary-based registration. Neuroimage 48, 63-72.
+Jain, V., Duda, J., Avants, B., Giannetta, M., Xie, S.X., Roberts, T., Detre, J.A., Hurt, H., Wehrli, F.W., and Wang, D.J. (2012). Longitudinal reproducibility and accuracy of pseudo-continuous arterial spin--labeled perfusion MR imaging in typically developing children. Radiology 263, 527-536.
+Jenkinson, M., Bannister, P., Brady, M., and Smith, S. (2002). Improved optimization for the robust and accurate linear registration and motion correction of brain images. Neuroimage 17, 825-841.
+Jenkinson, M., Beckmann, C.F., Behrens, T.E., Woolrich, M.W., and Smith, S.M. (2012). Fsl. Neuroimage 62, 782-790.
+Klein, A., Andersson, J., Ardekani, B.A., Ashburner, J., Avants, B., Chiang, M.-C., Christensen, G.E., Collins, D.L., Gee, J., and Hellier, P. (2009). Evaluation of 14 nonlinear deformation algorithms applied to human brain MRI registration. Neuroimage 46, 786-802.
+Satterthwaite, T.D., Shinohara, R.T., Wolf, D.H., Hopson, R.D., Elliott, M.A., Vandekar, S.N., Ruparel, K., Calkins, M.E., Roalf, D.R., and Gennatas, E.D. (2014). Impact of puberty on the evolution of cerebral perfusion during adolescence. Proceedings of the National Academy of Sciences 111, 8643-8648.
+Smith, S.M. (2002). Fast robust automated brain extraction. Hum Brain Mapp 17, 143-155.
+Smith, S.M., and Brady, J.M. (1997). SUSANa new approach to low level image processing. International journal of computer vision 23, 45-78.
+Wang, Z., Aguirre, G.K., Rao, H., Wang, J., Fernández-Seara, M.A., Childress, A.R., and Detre, J.A. (2008). Empirical optimization of ASL data analysis using an ASL data processing toolbox: ASLtbx. Magn Reson Imaging 26, 261-269.
+Wu, W.-C., Jain, V., Li, C., Giannetta, M., Hurt, H., Wehrli, F.W., and Wang, D.J. (2010). In vivo venous blood T1 measurement using inversion recovery true-FISP in children and adults. Magnetic Resonance in Medicine 64, 1140-1147.
+
+
+
+
+
