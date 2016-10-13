@@ -178,7 +178,7 @@ Images for the output of the ants CT post processing script can be found in the 
 
 Contents of subject-level processing output are enumerated below:
 
-```shell
+```
 atropos3class_norm.nii.gz : A normalized brain extracted and bias field corrected subject image
 atropos3class_seg.nii.gz : The hard 3 class segmentation from the output of ants' Atropos command
 atropos3class_prob01.nii.gz : The image's soft segmentation of the CSF area
