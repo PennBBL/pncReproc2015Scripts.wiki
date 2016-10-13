@@ -137,12 +137,12 @@ The output from the BBL's implementation of the joint label fusion pipeline can 
 
 Contents of subject's specific time point processing can be found below:
 
-```shell
-* **_jlfLabels.nii.gz** : The labeled image from the output of the JLF pipeline
-* **_jlfIntensity.nii.gz** : The intensity image from the output of the JLF pipeline 
-* **_jlfWmSeg.nii.gz** : The labeled WM lobular segmenation image from the output of the WM post processing script
-* **jlf10??_?_*_log.txt** : This is a text file which contains the input and output information for the registration called for each specific label set template from within the OASIS label sets
-* **jlf10??_?_*_qsubLog.txt** : This is the error output from the associated ants registration call
-* **jlfJLF.sh** : This is the joint label fusion command called for the specific subject
-* **jlfantsJointFusionLog.txt** : This is the output for the subject's joint label fusion command call
+```
+*_jlfLabels.nii.gz            The labeled image from the output of the JLF pipeline
+*_jlfIntensity.nii.gz         The intensity image from the output of the JLF pipeline 
+*_jlfWmSeg.nii.gz             The labeled WM lobular segmenation image from the output of the WM post processing script
+*jlf10??_?_*_log.txt          This is a text file which contains the input and output information for the registration called for each specific label set template from within the OASIS label sets
+*jlf10??_?_*_qsubLog.txt     This is the error output from the associated ants registration call
+*jlfJLF.sh** : This is the joint label fusion command called for the specific subject
+*jlfantsJointFusionLog.txt*  This is the output for the subject's joint label fusion command call
 ```  
