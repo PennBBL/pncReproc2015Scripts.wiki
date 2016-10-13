@@ -60,7 +60,7 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 In order to ensure the replicability of resting processing outputs, a subsample of 16 subjects was selected at random from among the members of the resting cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 16 subjects. Voxelwise and ROI-wise ReHo and ALFF values were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
 
-To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the 
+To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the `3dRdROIstats` routine were identical.
 
 ```
 orig=/data/joy/BBL/studies/pnc/processedData/restbold/restbold_201607151621
