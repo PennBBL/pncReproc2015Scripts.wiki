@@ -23,13 +23,16 @@ An explanation of these scripts can be found below.
 
 The ants cortical thickness pipeline involves various steps. All of these are performed within the ants [cortical thickness pipeline](https://github.com/stnava/ANTs/blob/master/Scripts/antsCorticalThickness.sh). A brief of the steps can be found below:
 
-  1. [Brain extraction](https://github.com/stnava/ANTs/blob/master/Scripts/antsBrainExtraction.sh)  
-    Brain extraction is used in order to get a more accurate segmentation of the input anatomical image, the first step in performing this action is to bias field correct the images using ants' [N4 Bias field correction](https://www.ncbi.nlm.nih.gov/pubmed/20378467). Following bias field correction, images are brain extracted by registering a brain extraction template into the subject's structural space. This gives a rough extraction, the extraction is refined by performing tissue classification using ants' atropos tool, and dilating the masks from a 3-class tissue segmentation. 
+  1. [Bias Field Correction](https://www.ncbi.nlm.nih.gov/pubmed/20378467)  
+     Bias field correction is used to adjust for any field inhomogeneities that exist during the acquisition of the subject's structural image. This is performed using ants' N4 bias field correction tool.  
+ 
+  2. [Brain extraction](https://github.com/stnava/ANTs/blob/master/Scripts/antsBrainExtraction.sh)  
+    Brain extraction is used in order to get a more accurate segmentation of the input anatomical image. Following bias field correction, images are brain extracted by registering a brain extraction template into the subject's structural space. This gives a rough extraction, the extraction is refined by performing tissue classification using ants' atropos tool, and dilating the masks from a 3-class tissue segmentation. 
   
-  2. Brain n-tissue segmentation  
+  3. Brain n-tissue segmentation  
   A 6-class (1.Cortical GM, 2. WM, 3. Subcortical GM, 4. CSF, 5. BrainStem, 6. Cerebellum) tissue segmentation is performed in order to identify the cortical areas of the brain. This is performed by registering the template used, which in our case was the [PNC template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation), and its respective priors. Segmentation is again performed using ants' atropos tool, using the template priors warped into subject space.  
 
-  3. Cortical thickness  
+  4. Cortical thickness  
   Cortical thickness is computed using ants' antsJointFusion  command. antsJointFusion  uses the  DiReCT (diffeomorphic registration based cortical thickness) method, which is again detailed in [this paper](https://www.ncbi.nlm.nih.gov/pubmed/19150502).   
 
 
@@ -46,7 +49,7 @@ Scripts below are ordered in the hierarchy in which they are called, one being t
   `antsCT_call.sh </path/to/your/cohort.csv> <# of people submitting script> <your index/# of people submitting script>`  
    
   </path/to/your/cohort.csv> is a csv containing 3 columns; these columns are bblid,scanid,dateid
-  <# of people submitting script> is an integer representing the total number of people the ants ct job submission will be split apart of.   
+  <# of people submitting script> is an integer representing the total number of people the ants ct job submission will be split apart of, jobs were split across multiple analysts in order to submit a larger volume of CT pipelines in a parallel method due to chead's job submission limits.   
   <your index> is a value ranging from 1 - # of people submitting script, it indicates which portion of the cohort file you will be submitting to the grid.  
 
 2. [antsCT_sge.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCT_sge.sh)  
@@ -86,29 +89,29 @@ Contents of subject's specific time point processing can be found below:
 
 
 ```shell
-* **BrainExtractionMask.nii.gz** : A binary voxelwise mask indicating whether each voxel of the structural acquisition represents brain tissue.
-* **BrainNormalizedToTemplate.nii.gz** : The structural image, warped into template space.
-* **BrainSegmentation0N4.nii.gz** : A bias-field corrected version of the structural image. Why it is labelled as "segmentation" is not evident at this time.
-* **BrainSegmentationConvergence.txt** : A text file documenting iterations of the segmentation process prior to its convergence. It is unclear what this might be used for.
-* **BrainSegmentation.nii.gz** : A deterministic segmentation of the brain into tissue classes.
-* **BrainSegmentationPosteriors1.nii.gz** : A probabilistic map of cerebrospinal fluid in the subject's structural space.
-* **BrainSegmentationPosteriors2.nii.gz** : A probabilistic map of cortical grey matter in the subject's structural space.
-* **BrainSegmentationPosteriors3.nii.gz** : A probabilistic map of cerebral white matter in the subject's structural space.
-* **BrainSegmentationPosteriors4.nii.gz** : A probabilistic map of subcortical grey matter in the subject's structural space.
-* **BrainSegmentationPosteriors5.nii.gz** : A probabilistic map of the brainstem in the subject's structural space.
-* **BrainSegmentationPosteriors6.nii.gz** : A probabilistic map of the cerebellum in the subject's structural space.
-* **BrainSegmentationTiledMosaic.png** : Slices of the probabilistic segmentation overlaid on the subject's structural image.
-* **CorticalThickness.nii.gz** : The computed voxelwise cortical thickness, in the subject's structural space.
-* **CorticalThicknessNormalizedToTemplate.nii.gz** : The computed voxelwise cortical thickness, in template space.
-* **CorticalThicknessTiledMosaic.png** : Slices of the cortical thickness map overlaid on the subject's structural image.
-* **ExtractedBrain0N4.nii.gz** : The bias field-corrected image containing only brain voxels.
-* **RegistrationTemplateBrainMask.nii.gz** : A binary-valued voxelwise image indicating whether each voxel of the template corresponds to brain tissue.
-* **sge** : If this directory exists in the ANTsCT output, then it contains logs of the ANTs Cortical Thickness routine.
-* **SubjectToTemplate0GenericAffine.mat** : Affine transform from the subject's structural space into template space
-* **SubjectToTemplate1Warp.nii.gz** : Diffeomorphic warp transform from the subject's structural space into template space
-* **SubjectToTemplateLogJacobian.nii.gz** : It's important, but I don't know why.
-* **TemplateToSubject0Warp.nii.gz** : Diffeomorphic warp transform from template space into the subject's structural space
-* **TemplateToSubject1GenericAffine.mat** : Affine transform from template space into the subject's structural space
+* BrainExtractionMask.nii.gz : A binary voxelwise mask indicating whether each voxel of the structural acquisition represents brain tissue.
+* BrainNormalizedToTemplate.nii.gz : The structural image, warped into template space.
+* BrainSegmentation0N4.nii.gz : A bias-field corrected version of the structural image. Why it is labelled as "segmentation" is not evident at this time.
+* BrainSegmentationConvergence.txt : A text file documenting iterations of the segmentation process prior to its convergence. It is unclear what this might be used for.
+* BrainSegmentation.nii.gz : A deterministic segmentation of the brain into tissue classes.
+* BrainSegmentationPosteriors1.nii.gz : A probabilistic map of cerebrospinal fluid in the subject's structural space.
+* BrainSegmentationPosteriors2.nii.gz : A probabilistic map of cortical grey matter in the subject's structural space.
+* BrainSegmentationPosteriors3.nii.gz : A probabilistic map of cerebral white matter in the subject's structural space.
+* BrainSegmentationPosteriors4.nii.gz : A probabilistic map of subcortical grey matter in the subject's structural space.
+* BrainSegmentationPosteriors5.nii.gz : A probabilistic map of the brainstem in the subject's structural space.
+* BrainSegmentationPosteriors6.nii.gz : A probabilistic map of the cerebellum in the subject's structural space.
+* BrainSegmentationTiledMosaic.png : Slices of the probabilistic segmentation overlaid on the subject's structural image.
+* CorticalThickness.nii.gz : The computed voxelwise cortical thickness, in the subject's structural space.
+* CorticalThicknessNormalizedToTemplate.nii.gz : The computed voxelwise cortical thickness, in template space.
+* CorticalThicknessTiledMosaic.png : Slices of the cortical thickness map overlaid on the subject's structural image.
+* ExtractedBrain0N4.nii.gz : The bias field-corrected image containing only brain voxels.
+* RegistrationTemplateBrainMask.nii.gz : A binary-valued voxelwise image indicating whether each voxel of the template corresponds to brain tissue.
+* sge : If this directory exists in the ANTsCT output, then it contains logs of the ANTs Cortical Thickness routine.
+* SubjectToTemplate0GenericAffine.mat : Affine transform from the subject's structural space into template space
+* SubjectToTemplate1Warp.nii.gz : Diffeomorphic warp transform from the subject's structural space into template space
+* SubjectToTemplateLogJacobian.nii.gz : A voxelwise measure of volume expansion or contraction when registering to the template.  Map is in template space.
+* TemplateToSubject0Warp.nii.gz : Diffeomorphic warp transform from template space into the subject's structural space
+* TemplateToSubject1GenericAffine.mat : Affine transform from template space into the subject's structural space
 ```
 
 ### ANTs CT Post Proc Scripts
@@ -125,7 +128,7 @@ Post-processing of the ANTsCT output was required in order to perform several ta
   This scripts is called from within the submitWrapper.sh script and is used to wrap up the post processing script call. It should not be called from outside of the submitWrapper.sh script. 
 
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT values, and also GMD values. GMD value production will be expanded upon below in this wiki. The inputs to this script can be found below as well as an example call:
+  This script is used to produce the regional CT summary values (based on a provided segmentation), a down sampled and normalized CT image, and also GMD values. GMD value production will be expanded upon below in this wiki. The inputs to this script can be found below as well as an example call:
 
 `antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`  
 `  -o atropos3class.nii.gz`  
@@ -154,7 +157,7 @@ Brief: Gray matter density are the values resulting from a soft (probabilistic) 
 2. [runCombineWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/runCombineWrapper.sh)  
   This script is called from within the submitWrapper.sh and should not be called individually. It must be called from within a sge array.  
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT and GMD values. It uses the template free method for GMD production by initialising a 3 tissue class segmentation using k-means clustering, and the refines the segmentation in two iterative segmentation steps using the prior maps derived from the previous segmentations. Details for how to call the script and input explanation can be found below
+  This script is used to produce the CT and GMD values. It uses a template free method for GMD production by initialising a 3 tissue class segmentation using k-means clustering, and then refines the segmentation in two iterative segmentation steps using the prior maps derived from the previous segmentations. It provides regional summaries for the GMD data based on a provided segmentation. Details for how to call the script and input explanation can be found below
 
 `antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`
 `  -o atropos3class.nii.gz`
@@ -176,17 +179,17 @@ Images for the output of the ants CT post processing script can be found in the 
 Contents of subject-level processing output are enumerated below:
 
 ```shell
-* **atropos3class_norm.nii.gz** : A normalized brain extracted and bias field corrected subject image
-* **atropos3class_seg.nii.gz** : The hard 3 class segmentation from the output of ants' Atropos command
-* **atropos3class_prob01.nii.gz** : The image's soft segmentation of the CSF area
-* **atropos3class_prob02.nii.gz** : The image's soft segmentation of the GM area
-* **atropos3class_prob03.nii.gz** : The image's soft segmentation of the WM area
-* **atropos3class_prob02SubjToTemp.nii.gz** : The image's GMD image in template space
-* **subjectToTemplateJacobian.nii.gz** : The transformation between the subject's brain extracted and bias field corrected image and the PNC template
-* **atropos3class_prob02SubjToTempVolumeModulated.nii.gz** : The output from the multiplication of the GMD image in template space and the subject to template jacobian image.
-* **atropos3class_seg_GmMask.nii.gz** : The subject's isolated GM hard segmentation
-* **atropos3class_prob02_IsolatedGM.nii.gz** : The output of the subject's GM soft segmentation multiplied the subject's hard GM segmentation
-* **atropos3class_prob02SubjToTemp2mm.nii.gz** : The subject's GM soft segmentation in down sampled template space.
+atropos3class_norm.nii.gz : A normalized brain extracted and bias field corrected subject image
+atropos3class_seg.nii.gz : The hard 3 class segmentation from the output of ants' Atropos command
+atropos3class_prob01.nii.gz : The image's soft segmentation of the CSF area
+atropos3class_prob02.nii.gz : The image's soft segmentation of the GM area
+atropos3class_prob03.nii.gz : The image's soft segmentation of the WM area
+atropos3class_prob02SubjToTemp.nii.gz : The image's GMD image in template space
+subjectToTemplateJacobian.nii.gz : The transformation between the subject's brain extracted and bias field corrected image and the PNC template
+atropos3class_prob02SubjToTempVolumeModulated.nii.gz : The output from the multiplication of the GMD image in template space and the subject to template jacobian image.
+atropos3class_seg_GmMask.nii.gz : The subject's isolated GM hard segmentation
+atropos3class_prob02_IsolatedGM.nii.gz : The output of the subject's GM soft segmentation multiplied the subject's hard GM segmentation
+atropos3class_prob02SubjToTemp2mm.nii.gz : The subject's GM soft segmentation in down sampled template space.
 ```
 
 
