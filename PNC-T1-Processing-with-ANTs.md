@@ -188,3 +188,13 @@ Contents of subject-level processing output are enumerated below:
 * **atropos3class_prob02_IsolatedGM.nii.gz** : The output of the subject's GM soft segmentation multiplied the subject's hard GM segmentation
 * **atropos3class_prob02SubjToTemp2mm.nii.gz** : The subject's GM soft segmentation in down sampled template space.
 ```
+
+
+###How to describe these procedures in methods sections of papers using PNC data
+
+#ANTs Cortical Thickness
+
+
+
+#Gray Matter Density
+
