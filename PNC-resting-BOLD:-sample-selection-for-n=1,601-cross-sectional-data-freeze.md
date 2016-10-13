@@ -55,3 +55,29 @@ Subjects whose masks did not cover all inclusion points were then flagged for ex
 Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The _number of motion spikes_ indicates the number of single frames with relative motion in excess of 0.25mm according to the root-mean-square metric. For the purposes of resting sample inclusion, hard thresholds were established at 0.2mm for mean relative RMS displacement and 20 frames for number of spikes. Aggregation of motion variables and application of exclusion criteria were handled by [a helper script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/restbold/quality/restQA_assembleVars.R):
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/restQA_assembleVars.R`
+
+#### Regression testing
+
+In order to ensure the replicability of resting processing outputs, a subsample of 16 subjects was selected at random from among the members of the resting cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 16 subjects. Voxelwise and ROI-wise ReHo and ALFF values were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
+
+To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the 
+
+```
+orig=/data/joy/BBL/studies/pnc/processedData/restbold/restbold_201607151621
+repl=/data/joy/BBL/studies/pnc/processedData/restbold/restboldReplication
+for s in $subj
+do
+echo "${s} Voxelwise cross-correlation: Regional homogeneity, subject space"
+fslcc ${orig}/${s}/reho/*reho.nii.gz ${repl}/${s}/reho/*reho.nii.gz
+echo "${s} Voxelwise cross-correlation: Amplitude of low-frequency fluctuations, subject space"
+fslcc ${orig}/${s}/alff/*alff.nii.gz ${repl}/${s}/alff/*alff.nii.gz
+echo "${s} Voxelwise cross-correlation: Regional homogeneity, standard space"
+fslcc ${orig}/${s}/norm/*rehoStd.nii.gz ${repl}/${s}/norm/*rehoStd.nii.gz
+echo "${s} Voxelwise cross-correlation: Amplitude of low-frequency fluctuations, standard space"
+fslcc ${orig}/${s}/norm/*alffStd.nii.gz ${repl}/${s}/norm/*alffStd.nii.gz
+echo "${s} ROI-wise quantification: Regional homogeneity"
+diff ${orig}/${s}/reho/roi/JLF/*_JLF_val_reho.1D ${repl}/${s}/reho/roi/JLF/*_JLF_val_reho.1D
+echo "${s} ROI-wise quantification: Amplitude of low-frequency fluctuations"
+diff ${orig}/${s}/alff/roi/JLF/*_JLF_val_alff.1D ${repl}/${s}/alff/roi/JLF/*_JLF_val_alff.1D
+done
+```
