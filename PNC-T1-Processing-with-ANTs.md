@@ -190,11 +190,11 @@ Contents of subject-level processing output are enumerated below:
 ```
 
 
-###How to describe these procedures in methods sections of papers using PNC data
+#How to describe these procedures in methods sections of papers using PNC data
 
-#ANTs Cortical Thickness
+###ANTs Cortical Thickness
 
 
 
-#Gray Matter Density
+###Gray Matter Density
 
