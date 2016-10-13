@@ -114,8 +114,14 @@ TemplateToSubject0Warp.nii.gz : Diffeomorphic warp transform from template space
 TemplateToSubject1GenericAffine.mat : Affine transform from template space into the subject's structural space
 ```
 
-### ANTs CT Post Proc Scripts
-Post-processing of the ANTsCT output was required in order to perform several tasks in relation to cortical thickness values. This tasks include, production of ROI cortical thickness values, and normalization of the cortical thickness values into template space using the transformation computed during the cortical thickness pipeline. These actions were performed by a hierarchy of scripts which are detailed below, 1 indicates the highest level script submitted. All of these can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) in the repo, and also by following the link on chead found below:
+### ANTs CT Post Proc Scripts: producing voxelwise GMD, regional GMD, and regional CT values
+Post-processing of the ANTsCT output was required in order to perform several tasks that are not done as part of the standard ANTsCT pipeline.   This tasks span both operations for cortical thickness and gray matter density (GMD).  
+
+A. Cortical thickness. The post-processing script produces summary regional CT values and also creation of lower-resolution (2mm isotropic) template-space CT maps.  
+
+B. Gray matter density.   Gray matter density are the values resulting from a soft (probabilistic) segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. Here, to calculate GMD, we used [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993), which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below. 
+
+These actions were performed by a hierarchy of scripts which are detailed below, 1 indicates the highest level script submitted. All of these can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/antsCT) in the repo, and also by following the link on chead found below:
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`
 
@@ -128,7 +134,7 @@ Post-processing of the ANTsCT output was required in order to perform several ta
   This scripts is called from within the submitWrapper.sh script and is used to wrap up the post processing script call. It should not be called from outside of the submitWrapper.sh script. 
 
 3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the regional CT summary values (based on a provided segmentation), a down sampled and normalized CT image, and also GMD values. GMD value production will be expanded upon below in this wiki. The inputs to this script can be found below as well as an example call:
+  This script is used to produce the regional CT summary values, a downsampled normalized CT image, as well as both voxelwise and regional GMD values.   It uses a template free method for GMD production by initialising a 3 tissue class segmentation using k-means clustering, and then refines the segmentation in two iterative segmentation steps using the prior maps derived from the previous segmentations. Regional summary values for GMD and CT are calculated according to the parcellation or atlas provided.  Details for how to call the script and input explanation can be found below
 
 `antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`  
 `  -o atropos3class.nii.gz`  
@@ -143,34 +149,6 @@ Flags Explanation:
 -P: This is the name of the directory that the CT values will be stored in    
 -t: The brain extracted template used for the ants CT pipeline  
 
-
-## GMD
-
-Brief: Gray matter density are the values resulting from a soft (probabilistic) segmentation of an image. A soft segmentation is the result of segmenting an image into n tissue classes. The summation for a voxels soft tissue class across the n segmentations will equal 1. So in summary gray matter density is the confidence of the segmentation technique that the voxel belongs to the specific tissue class of interest. The segmentation program used to form GMD values within the BBL was [Atropos](https://www.ncbi.nlm.nih.gov/pubmed/21373993) which is part of ants. This was performed on the brain extracted images from the output of the ants CT pipeline, using a set post processing scripts which can be found on the repo [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/), these scripts can also be found on chead by following the link found below. Briefs of these scripts can also be found below. It is also important to note that a hierarchy exists in calling these scripts, 1. indicates the top level script being called. 
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/antsCT/`  
-
-
-#### GMD Production Scripts
-
-1. [submitWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/submitWrapper.sh)  
-  This script should be used to create an array job for the ants CT post processing script. The required input is a cohort csv file which has three columns: bblid, scanid, and date id.  
-2. [runCombineWrapper.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/runCombineWrapper.sh)  
-  This script is called from within the submitWrapper.sh and should not be called individually. It must be called from within a sge array.  
-3. [antsCTPostProcAndGMD.sh](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh)  
-  This script is used to produce the CT and GMD values. It uses a template free method for GMD production by initialising a 3 tissue class segmentation using k-means clustering, and then refines the segmentation in two iterative segmentation steps using the prior maps derived from the previous segmentations. It provides regional summaries for the GMD data based on a provided segmentation. Details for how to call the script and input explanation can be found below
-
-`antsCTPostProcAndGMD.sh -d /data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/`
-`  -o atropos3class.nii.gz`
-`  -p /data/joy/BBL/studies/pnc/processedData/structural/jlf/<bblid>/<datexscanid>/<bblid>_<datexscanid>_jlfLabels.nii.gz`
-`  -P JLF`
-`  -t /data/joy/BBL/studies/pnc/template/pnc_template_brain.nii.gz`
-  
-Flags Explanation:  
--d: This is the path to the subject's antsCT output directory
--o: This is the output image name root  
--p: This is a path to the subject's parcellation for which to compute the CT values over  
--P: This is the name of the directory that the CT values will be stored in  
--t: The brain extracted template used for the ants CT pipeline
 
 ### Outputs
 
