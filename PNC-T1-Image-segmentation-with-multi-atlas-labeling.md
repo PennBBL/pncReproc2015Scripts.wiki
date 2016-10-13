@@ -8,6 +8,8 @@ In brief: Segmenting an image with multiple atlas images requires registering a 
 
 `/data/joy/BBL/labelSets/OASIS30/`
 
+An index of these labels is present and that folder and called `jlf_lookup.csv`.
+
 A set of scripts were utilized in order to acquire the subject specific image segmentations, these include scripts from within ANTs' release, and BBL internal scripts. The ants version information can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/version.txt), the ants specific binary images can be found by following the path found below on chead:
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin`
@@ -65,7 +67,8 @@ Ants releases a bash wrapper for all of the prerequisite steps in order to perfo
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin/antsJointLabelFusion_afgr.sh`  
 
-The script above wraps up the steps below. An example of how to call the pipeline and explanation of the provided scripts can be found further below.:  
+The script above wraps up the steps below. An example of how to call the pipeline and explanation of the provided scripts can be found further below:  
+
 1. Register all images to the image that you would like to label. This step is performed using ants' [antsRegistrationSyN.sh](https://github.com/stnava/ANTs/blob/master/Scripts/antsRegistrationSyN.sh) pipeline. This is performed for each atlas and label set within the subset of the OASIS labels specified within the [antsJLF_OASIS30CustomSubset_afgr.pl](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/procScripts/antsJLF_OASIS30CustomSubset_afgr.pl) call.   
 2. Perform the joint label fusion by running all of the registered images and label sets through the antsJointLabelFusion command. The default parameters were used when running this script through the ants JLF pipeline. This command can be found by following the path below on chead:
 
@@ -146,6 +149,13 @@ Contents of subject's specific time point processing can be found below:
 *jlfJLF.sh** : This is the joint label fusion command called for the specific subject
 *jlfantsJointFusionLog.txt*   This is the output for the subject's joint label fusion command call
 ```  
+
+#Displaying JLF results
+
+This is still a work in progress, and will be updated moving forwards. Displaying statistical effects in the OASIS label set can be displayed on a scalar basis using the PNC tempalte, which was run through JLF.  
+
+ /data/joy/BBL/studies/pnc/template/jlf/Younger24/pncTemplateJLF_Labels.nii.gz
+
 
 #How to report this multi-atlas labelling proceudre in the method section of a paper
 
