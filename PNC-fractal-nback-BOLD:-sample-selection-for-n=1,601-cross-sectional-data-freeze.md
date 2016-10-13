@@ -80,3 +80,23 @@ Subjects whose _2-back > 0-back_ activation fell outside of 2 standard deviation
 Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The [_maximum relative displacement_](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/maxRelDisp.R) indicates the maximum single-volume motion of the subject according to the root-mean-square metric. For the purposes of n-back sample inclusion, hard thresholds were established at 0.5mm for mean relative RMS displacement and 6mm for maximum relative RMS displacement. Aggregation of motion variables and application of exclusion criteria were handled by [a helper script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/nbackQA_assembleVars.R):
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA_assembleVars.R`
+
+#### Regression testing
+
+In order to ensure the replicability of n-back processing outputs, a subsample of 18 subjects was selected at random from among the members of the n-back cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 18 subjects. Voxelwise and ROI-wise values for the 2-back>0-back contrast were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
+
+To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the 
+
+```
+orig=/data/joy/BBL/studies/pnc/processedData/nback/nback_201607/
+repl=/data/joy/BBL/studies/pnc/processedData/nback/nback_201607_replication/
+for s in $subj
+do
+echo "${s} Voxelwise cross-correlation: 2-back > 0-back, subject space"
+fslcc ${orig}/${s}/task/sigchange/*2back-0back.nii.gz ${repl}/${s}/task/sigchange/*2back-0back.nii.gz
+echo "${s} Voxelwise cross-correlation: 2-back > 0-back, standard space"
+fslcc ${orig}/${s}/norm/*2back-0backStd.nii.gz ${repl}/${s}/norm/*2back-0backStd.nii.gz
+echo "${s} ROI-wise quantification: 2-back > 0-back"
+diff ${orig}/${s}/roiquant/JLF/*2back-0back.1D ${repl}/${s}/roiquant/JLF/*2back-0back.1D
+done
+```
