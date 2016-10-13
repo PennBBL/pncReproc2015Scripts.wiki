@@ -88,7 +88,7 @@ Output for the BBL's implementation of the ants CT pipeline can be found here:
 Contents of subject's specific time point processing can be found below:
 
 
-```shell
+```
 * BrainExtractionMask.nii.gz : A binary voxelwise mask indicating whether each voxel of the structural acquisition represents brain tissue.
 * BrainNormalizedToTemplate.nii.gz : The structural image, warped into template space.
 * BrainSegmentation0N4.nii.gz : A bias-field corrected version of the structural image. Why it is labelled as "segmentation" is not evident at this time.
