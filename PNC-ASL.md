@@ -80,16 +80,14 @@ Generally neuroimaging perfusion values tend to be between [50-60](https://goo.g
 
 #Text for methods sections of paper using PNC ASL data
 
-Clearly, the above is too detailed for a methods section of a paper.   See below for standard ways of writing these procedures. Depending on the approach, it will be useful to describe preprocessing/quantifiacation + normalization and/or parcel based averaging.  See relevant sections below.  Note also that text for T1-based analyses can be found on the corresponding wiki.
+Clearly, the above is too detailed for a methods section of a paper.   See below for standard ways of writing these procedures. Depending on the approach, it will be useful to describe preprocessing/quantification + normalization and/or parcel-based averaging.  See relevant sections below.  Note also that text for T1-based analyses can be found on the corresponding wiki.
 
 ###ASL Preprocessing and CBF Quantification
 
-ASL data  was pre-processed using standard tools included with FSL (Jenkinson et al., 2012).  Following distortion correction using the B0 map with FUGUE, the first four image pairs were removed, the timeseries was realigned MCFLIRT (Jenkinson et al., 2002)), the skull was removed with BET  (Smith, 2002), and the image was smoothed at 6mm FWHM using SUSAN  (Smith and Brady, 1997).  CBF was quantified from control-label pairs using ASL Toolbox  (Wang et al., 2008)).  As prior  (Satterthwaite et al., 2014), the T1 relaxation parameter was modeled on an age- and sex-specific basis  (Wu et al., 2010). This model accounts for the fact that T1 relaxation time differs according to age and sex, and has been shown to enhance the accuracy and reliability of results in developmental samples (Jain et al., 2012).
-
+ASL data were pre-processed using standard tools included with FSL (Jenkinson et al., 2012). Following distortion correction using the B0 map with FUGUE, the first four image pairs were removed, the timeseries was realigned in MCFLIRT (Jenkinson et al., 2002)), the skull was removed with BET (Smith, 2002), and the image was smoothed at 6mm FWHM using SUSAN (Smith and Brady, 1997). CBF was quantified from control-label pairs using ASL Toolbox  (Wang et al., 2008)). As prior (Satterthwaite et al., 2014), the T1 relaxation parameter was modeled on an age- and sex-specific basis (Wu et al., 2010). This model accounts for the fact that T1 relaxation time differs according to age and sex, and has been shown to enhance the accuracy and reliability of results in developmental samples (Jain et al., 2012).
 
 ###Normalization to template space for group level analyses
 The CBF image was co-registered to the T1 image using boundary-based registration (Greve and Fischl, 2009), and normalized to the custom PNC adolescent template using the the top-performing diffeomorphic SyN registration included in ANTs (Avants et al., 2011; Klein et al., 2009). Images were down-sampled to 2-mm resolution prior to group-level analysis. All transformations were concatenated so that only one interpolation was performed. 
-
 
 ###For studies that only use regional summary data from parcels
 The CBF image was co-registered to the T1 image using boundary-based registration (Greve and Fischl, 2009), and regional CBF values were averaged within each parcel.  
