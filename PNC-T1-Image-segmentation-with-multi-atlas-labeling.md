@@ -12,7 +12,7 @@ A set of scripts were utilized in order to acquire the subject specific image se
 
 `/data/joy/BBL/applications/ANTsJLF_201603/bin`
 
-PLEASE NOTE: This is a different version of ANTs than was used for the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs#cortical-thickness) on the PNC [@arosen can you remind us why?].
+PLEASE NOTE: This is a different version of ANTs than was used for the [ANTsCT pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs#cortical-thickness) on the PNC A seperate version of ants was used due to some registration performance adjustments made to the [SyN registration pipeline](https://github.com/stnava/ANTs/blob/master/Scripts/antsRegistrationSyN.sh) by [Dr. Phil Cook](https://scholar.google.com/citations?user=Nhl7_a0AAAAJ).
 
 The input provided to run JLF on chead for the PNC were the brain extracted images from the output of the ants CT pipeline which is detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs#cortical-thickness).
 
