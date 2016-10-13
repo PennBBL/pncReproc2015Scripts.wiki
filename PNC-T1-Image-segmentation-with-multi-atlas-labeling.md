@@ -142,7 +142,23 @@ Contents of subject's specific time point processing can be found below:
 *_jlfIntensity.nii.gz         The intensity image from the output of the JLF pipeline 
 *_jlfWmSeg.nii.gz             The labeled WM lobular segmenation image from the output of the WM post processing script
 *jlf10??_?_*_log.txt          This is a text file which contains the input and output information for the registration called for each specific label set template from within the OASIS label sets
-*jlf10??_?_*_qsubLog.txt     This is the error output from the associated ants registration call
+*jlf10??_?_*_qsubLog.txt      This is the error output from the associated ants registration call
 *jlfJLF.sh** : This is the joint label fusion command called for the specific subject
-*jlfantsJointFusionLog.txt*  This is the output for the subject's joint label fusion command call
+*jlfantsJointFusionLog.txt*   This is the output for the subject's joint label fusion command call
 ```  
+
+#How to report this multi-atlas labelling proceudre in the method section of a paper
+
+###T1 image processing and multi-atlas labeling
+T1 images were processed using tools included in ANTs (Tustison et al., 2014).  Brain extraction was guided using a study-specific set of tissue priors; bias-field correction used N4 (Tustison et al., 2010).  In order to parcellate the brain into anatomically-defined regions, we used an advanced multi-atlas labelling approach.  Specifically, 24 young adult T1 images from the OASIS data set that were manually labeled by Neuromorphometrics, Inc. (http://Neuromorphometrics.com/) were registered to each subject’s T1 image using the top-performing top-performing SyN diffeomorphic registration  (Klein et al., 2010; Avants et al., 2011).  These label sets were synthesized into a final parcellation using joint label fusion (Wang et al., 2012).
+
+####References
+
+Avants, B.B., Tustison, N.J., Song, G., Cook, P.A., Klein, A., and Gee, J.C. (2011). A reproducible evaluation of ANTs similarity metric performance in brain image registration. Neuroimage 54, 2033-2044.
+
+Klein, A., Ghosh, S.S., Avants, B., Yeo, B.T.T., Fischl, B., Ardekani, B., Gee, J.C., Mann, J.J., and Parsey, R.V. (2010). Evaluation of volume-based and surface-based brain image registration methods. Neuroimage 51, 214-220.
+
+Tustison, N.J., Avants, B.B., Cook, P.A., Zheng, Y., Egan, A., Yushkevich, P.A., and Gee, J.C. (2010). N4ITK: improved N3 bias correction. IEEE Trans Med Imaging 29, 1310-1320.
+Tustison, N.J., Cook, P.A., Klein, A., Song, G., Das, S.R., Duda, J.T., Kandel, B.M., van Strien, N., Stone, J.R., Gee, J.C., and Avants, B.B. (2014). Large-scale evaluation of ANTs and FreeSurfer cortical thickness measurements. Neuroimage 99, 166-179.
+
+Wang, H., Suh, J.W., Das, S.R., Pluta, J., Craige, C., and Yushkevich, P.A. (2012). Multi-Atlas Segmentation with Joint Label Fusion. IEEE Trans Pattern Anal Mach Intell 
