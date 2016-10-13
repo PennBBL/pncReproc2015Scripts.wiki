@@ -1,4 +1,4 @@
-re-processing PNC data on CFN in consistent/reproducible fashion which can be applied across all developmental datasets
+This extensive set of wiki pages describes how the PNC data were re-processed  in consistent/reproducible fashion.
 
 project directory for this is here:
 
