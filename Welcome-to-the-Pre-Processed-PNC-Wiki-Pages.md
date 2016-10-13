@@ -11,4 +11,3 @@ This github repo is cloned and operates from here:
 
 
 
-Welcome to the pncReproc2015Scripts wiki!
