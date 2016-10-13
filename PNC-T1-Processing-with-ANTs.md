@@ -173,9 +173,25 @@ atropos3class_prob02SubjToTemp2mm.nii.gz : The subject's GM soft segmentation in
 
 #How to describe these procedures in methods sections of papers using PNC data
 
-###ANTs Cortical Thickness
+###ANTsCT
 
+Structural image processing used tools included in ANTs (Tustison et al., 2014), .  In order to avoid registration bias and maximize sensitivity to detect regional effects that can be impacted by registration error, a custom adolescent template and tissue priors were created using data from 140 PNC participants, balanced for age and sex.  Structural images were then processed and registered to this template using the ANTs cortical thickness pipeline (Tustison et al., 2014).  This procedure includes brain extraction, N4 bias field correction (Tustison et al., 2010), Atropos tissue segmentation (Avants et al., 2011b), the top-performing SyN diffeomorphic registration method (Klein et al., 2010; Avants et al., 2011a), and direct estimation of cortical thickness estimation in volumetric space  (Das et al., 2009).  Large-scale evaluation studies have shown that this highly accurate procedure for estimating cortical thickness is more sensitive to individual differences over the lifespan than comparable techniques  (Tustison et al., 2014). 
 
+###Grey matter density
+Gray matter density was calculated using Atropos (Avants et al., 2011b), using an iterative 3-class K-means segmentation. This procedure produces both a discrete 3-class hard segmentation as well as a probabilistic gray matter density map (soft segmentation) for each subject.
 
-###Gray Matter Density
+#References
+
+Avants, B.B., Tustison, N.J., Song, G., Cook, P.A., Klein, A., and Gee, J.C. (2011a). A reproducible evaluation of ANTs similarity metric performance in brain image registration. Neuroimage 54, 2033-2044.
+
+Avants, B.B., Tustison, N.J., Wu, J., Cook, P.A., and Gee, J.C. (2011b). An open source multivariate framework for n-tissue segmentation with evaluation on public data. Neuroinformatics 9, 381-400.
+
+Das, S.R., Avants, B.B., Grossman, M., and Gee, J.C. (2009). Registration based cortical thickness measurement. Neuroimage 45, 867-879.
+
+Klein, A., Ghosh, S.S., Avants, B., Yeo, B.T.T., Fischl, B., Ardekani, B., Gee, J.C., Mann, J.J., and Parsey, R.V. (2010). Evaluation of volume-based and surface-based brain image registration methods. Neuroimage 51, 214-220.
+
+Tustison, N.J., Avants, B.B., Cook, P.A., Zheng, Y., Egan, A., Yushkevich, P.A., and Gee, J.C. (2010). N4ITK: improved N3 bias correction. IEEE Trans Med Imaging 29, 1310-1320.
+
+Tustison, N.J., Cook, P.A., Klein, A., Song, G., Das, S.R., Duda, J.T., Kandel, B.M., van Strien, N., Stone, J.R., Gee, J.C., and Avants, B.B. (2014). Large-scale evaluation of ANTs and FreeSurfer cortical thickness measurements. Neuroimage 99, 166-179.
+
 
