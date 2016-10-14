@@ -146,8 +146,8 @@ Contents of subject's specific time point processing can be found below:
 *_jlfWmSeg.nii.gz             The labeled WM lobular segmenation image from the output of the WM post processing script
 *jlf10??_?_*_log.txt          This is a text file which contains the input and output information for the registration called for each specific label set template from within the OASIS label sets
 *jlf10??_?_*_qsubLog.txt      This is the error output from the associated ants registration call
-*jlfJLF.sh** : This is the joint label fusion command called for the specific subject
-*jlfantsJointFusionLog.txt*   This is the output for the subject's joint label fusion command call
+*jlfJLF.sh : This is the joint label fusion command called for the specific subject
+*jlfantsJointFusionLog.txt   This is the output for the subject's joint label fusion command call
 ```  
 
 ###Displaying JLF results
@@ -157,10 +157,10 @@ This is still a work in progress, and will be updated moving forwards. Displayin
  /data/joy/BBL/studies/pnc/template/jlf/Younger24/pncTemplateJLF_Labels.nii.gz
 
 
-##How to report this multi-atlas labelling proceudre in the method section of a paper
+##How to report this multi-atlas labelling procedure in the method section of a paper
 
 ###T1 image processing and multi-atlas labeling
-T1 images were processed using tools included in ANTs (Tustison et al., 2014).  Brain extraction was guided using a study-specific set of tissue priors; bias-field correction used N4 (Tustison et al., 2010).  In order to parcellate the brain into anatomically-defined regions, we used an advanced multi-atlas labelling approach.  Specifically, 24 young adult T1 images from the OASIS data set that were manually labeled by Neuromorphometrics, Inc. (http://Neuromorphometrics.com/) were registered to each subject’s T1 image using the top-performing top-performing SyN diffeomorphic registration  (Klein et al., 2010; Avants et al., 2011).  These label sets were synthesized into a final parcellation using joint label fusion (Wang et al., 2012).
+T1 images were processed using tools included in ANTs (Tustison et al., 2014).  Brain extraction was guided using a study-specific set of tissue priors; bias-field correction used N4 (Tustison et al., 2010).  In order to parcellate the brain into anatomically-defined regions, we used an advanced multi-atlas labelling approach.  Specifically, 24 young adult T1 images from the OASIS data set that were manually labeled by Neuromorphometrics, Inc. (http://Neuromorphometrics.com/) were registered to each subject’s T1 image using the top-performing SyN diffeomorphic registration  (Klein et al., 2010; Avants et al., 2011).  These label sets were synthesized into a final parcellation using joint label fusion (Wang et al., 2012).
 
 ####References
 
