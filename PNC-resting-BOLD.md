@@ -1,5 +1,5 @@
-##Materials and methods
-###Task-free/resting BOLD data from the Philadelphia Neurodevelopmental Cohort
+
+#Task-free/resting BOLD data from the Philadelphia Neurodevelopmental Cohort
 
 ##Overview
 
