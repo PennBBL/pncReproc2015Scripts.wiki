@@ -19,15 +19,15 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
-1102   [No flags]
-204    A
+1110   [No flags]
+196    A
 21     B
 45     C
 7      D
 193    CD
 29     BCD
 ```
-In summary, the total sample size was __n = 1102__ with voxelwise exclusion applied and __n = 1123__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total sample size was __n = 1110__ with voxelwise exclusion applied and __n = 1131__ without applying voxelwise exclusion (criterion __B__).
 
 Quality variables were aggregated by the [resting quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/restbold/quality/restQA2):
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/restQA2`
