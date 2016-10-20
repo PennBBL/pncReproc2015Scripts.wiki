@@ -548,10 +548,10 @@ Example:
     #write table out
     write.csv(cor_cnr_euler_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv")  
 
-4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing
+4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing
 
     #read in auto qa csv  
-    auto_qa<- read.csv("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv")  
+    auto_qa<- read.csv("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv")  
 
     #subset auto qa to exclude those that failed freesurfer  
     auto_qa<- auto_qa[which(! auto_qa$scanid %in% exclude_list),]  
