@@ -377,7 +377,7 @@ Example:
     thickness.data<-merge(thickness.data, rh.thickness.data, all=TRUE,by=c("scanid","bblid"))
     rm('rh.thickness.data')  
 
-5)  Flag thickness data based on ROI outliers > 2SD  
+5)  Flag thickness data based on ROI outliers > 2SD of GO1 data (excluding manual rating of 0) 
 
     lh.names<-grep('lh', names(thickness.data), value=TRUE)  
     rh.names<-sub('lh', 'rh', lh.names)  
@@ -434,7 +434,7 @@ Example:
     thickness.data$noutliers.thickness.rois<-rowSums(tmp2[2:ncol(tmp2)])  
     
 
-6)  Flag thickness data based on laterality  
+6)  Flag thickness data based on laterality > SD of GO1 data (excluding manual rating of 0)
 
     ####number of outliers in laterality for each subject  
     tmp_laterality<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
@@ -455,24 +455,61 @@ Example:
     thickness.data$noutliers.lat.thickness.rois<-rowSums(tmp_laterality[2:ncol(tmp_laterality)])  
   
 
-7)  Merge the thickness outliers into the full data file  
+7)  Flag mean data (mean thickness, total surface area, Cortical volume, Subcortical gray matter, Cortical White matter) based on > 2 SD of GO1 data (excluding manual rating of 0)
 
-    thickness.data<-thickness.data[,c('bblid', 'scanid', 'noutliers.thickness.rois', 'noutliers.lat.thickness.rois')]  
-    full$noutliers.thickness.rois<- thickness.data$noutliers.thickness.rois[match(full$scanid,thickness.data$scanid)]  
-    full$noutliers.lat.thickness.rois<- thickness.data$noutliers.lat.thickness.rois[match(full$scanid,thickness.data$scanid)]  
+    #subset data to only those in list and then also exclude any one that failed manual qa from that list  
+    subset.data.mean<-full[full$scanid %in% calc_subset_list$datexscanid,]  
+    subset.data.mean$scanid_short<- calc_subset_list$scanid[match(subset.data.mean$scanid,calc_subset_list$datexscanid)]  
+    subset.data.mean$average_manual_qa<-     manual_t1_qa$averageManualRating[match(subset.data.mean$scanid_short,manual_t1_qa$scanid)]  
 
-8)  Flag mean data (mean thickness, total surface area, Cortical volume, Subcortical gray matter, Cortical White matter) based on > 2 SD  
+    subset.data.mean<- subset.data.mean[! subset.data.mean$average_manual_qa=="0",]  
 
-    flags<-names(full)[which(!names(full) %in% c('bblid', 'scanid'))]  
-    mean.flags<-c('meanthickness', 'totalarea', "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol")  
-    full[,paste(mean.flags, 'outlier', sep="_")]<-as.numeric(abs(scale(full[,mean.flags]))>sdthresh)  
+    mean_names<- c('meanthickness', 'totalarea', "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol", "cnr","snr")  
 
-9)  Flag data based on cnr and snr > 2SD  
+    tmp_mean<-data.frame(matrix(NA, nrow=(nrow(full)),ncol=length(mean_names)+1))  
+    tmp_mean[1]<- full$scanid  
+    colnames(tmp_mean)[1]<-"scanid"  
+    colnames(tmp_mean)[2:ncol(tmp_mean)]<- mean_names  
 
-    full$cnr_outlier<-as.numeric(scale(full$cnr)<(-sdthresh))  
-    full$snr_outlier<-as.numeric(scale(full$snr)<(-sdthresh))  
+    #then calculate the 2SD cut off for each mean and calculate if each subject in the full dataset is a SD outlier based on the threshold you set (sdthresh) calculated only one GO1 and non-0 manual QA subjects  
+
+    for (i in mean_names){  
+  
+      sd_thresh<-(sdthresh*(sd(subset.data.mean[,i])))  
+  
+      sd_above_value<- mean(subset.data.mean[,i])+sd_thresh  
+      sd_below_value<- mean(subset.data.mean[,i])-sd_thresh  
+  
+      tmp_mean[i]<- "0"  
+      tmp_mean[i][full[i]>sd_above_value]<- "1"  
+      tmp_mean[i][full[i]<sd_below_value]<- "1"  
+  
+    }  
+    colnames(tmp_mean)[2:ncol(tmp_mean)]<- c(paste(mean_names, 'outlier', sep="_"))  
+
+8)  Merge the thickness outliers into the full data file  
+
+      thickness.data<-thickness.data[,c('bblid', 'scanid', 'noutliers.thickness.rois', 'noutliers.lat.thickness.rois')]  
+      full$noutliers.thickness.rois<- thickness.data$noutliers.thickness.rois[match(full$scanid,thickness.data$scanid)]  
+      full$noutliers.lat.thickness.rois<- thickness.data$noutliers.lat.thickness.rois[match(full$scanid,thickness.data$scanid)]  
+      full$meanthickness_outlier<- tmp_mean$meanthickness_outlier[match(full$scanid,tmp_mean$scanid)]  
+      full$totalarea_outlier<- tmp_mean$totalarea_outlier[match(full$scanid,tmp_mean$scanid)]  
+      full$SubCortGrayVol_outlier<- tmp_mean$SubCortGrayVol_outlier[match(full$scanid,tmp_mean$scanid)]  
+      full$CortexVol_outlier<- tmp_mean$CortexVol_outlier[match(full$scanid,tmp_mean$scanid)]  
+      full$CorticalWhiteMatterVol_outlier<- tmp_mean$CorticalWhiteMatterVol_outlier[match(full$scanid,tmp_mean$scanid)]  
+      full$cnr_outlier<- tmp_mean$cnr_outlier[match(full$scanid,tmp_mean$scanid)]  
+      full$snr_outlier<- tmp_mean$snr_outlier[match(full$scanid,tmp_mean$scanid)]  
+
+9)  Get flags  
+
+    `flags<-names(full)[which(!names(full) %in% c('bblid', 'scanid'))]`  
 
 10)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv
+
+      noutliers.flags<-grep('noutlier', names(full), value=T)  
+      full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)  
+      write.csv(full, file.path(stats.dir, paste('all.flags.go1.based.n' , nrow(full),'.csv', sep='')), quote=FALSE, row.names=FALSE)  
+      cat('wrote file to', file.path(stats.dir, paste('all.flags.go1.based.n' , nrow(full),'.csv', sep='')), '\n')  
 
 **Notes:**  
   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
