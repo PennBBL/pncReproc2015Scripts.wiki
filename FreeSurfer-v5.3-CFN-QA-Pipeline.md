@@ -436,7 +436,24 @@ Example:
 
 6)  Flag thickness data based on laterality  
 
-`thickness.data$noutliers.lat.thickness.rois<-rowSums(abs(scale(	(thickness.data[,lh.names] - thickness.data[,rh.names])/(thickness.data[,lh.names] + thickness.data[,rh.names])	))> sdthresh)`  
+    ####number of outliers in laterality for each subject  
+    tmp_laterality<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
+    tmp_laterality[1]<- thickness.data$scanid  
+    colnames(tmp_laterality)[1]<-"scanid"  
+    colnames(tmp_laterality)[2:ncol(tmp_laterality)]<- lh.names  
+
+    for (i in lh.names){  
+    r_name<- paste("rh",substring(i,4,10000),sep="_")   
+    sd_above_value<-(mean((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name]))+(sdthresh*(sd((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name])))))  
+    sd_below_value<-(mean((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name]))-(sdthresh*(sd((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name])))))  
+
+    tmp_laterality[i]<- "0"  
+    tmp_laterality[i][(thickness.data[,i] - thickness.data[,r_name])/(thickness.data[,i] + thickness.data[,r_name])>sd_above_value]<- "1"  
+    tmp_laterality[i][(thickness.data[,i] - thickness.data[,r_name])/(thickness.data[,i] + thickness.data[,r_name])<sd_below_value]<- "1"  
+    }  
+
+    thickness.data$noutliers.lat.thickness.rois<-rowSums(tmp_laterality[2:ncol(tmp_laterality)])  
+  
 
 7)  Merge the thickness outliers into the full data file  
 
@@ -455,7 +472,7 @@ Example:
     full$cnr_outlier<-as.numeric(scale(full$cnr)<(-sdthresh))  
     full$snr_outlier<-as.numeric(scale(full$snr)<(-sdthresh))  
 
-10)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv
+10)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv
 
 **Notes:**  
   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
@@ -468,7 +485,7 @@ Example:
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
      * full path to directory where csv's should be output (output_dir)  
    * Demographic data from the GO1 data release (/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv)  
-   * Automatic QA data from FreeSurfer QA pipeline (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv)
+   * Automatic QA data from FreeSurfer QA pipeline (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv)
 
 **Steps:**  
 
