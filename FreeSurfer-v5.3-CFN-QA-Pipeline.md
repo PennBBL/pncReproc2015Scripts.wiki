@@ -4,7 +4,7 @@
 
 After running the FreeSurfer longitudinal pipeline, it was discovered that much of the Go1 5.0 data was overwritten with version 5.3; thus leaving 25% of the sample with a different version. Does not impact Vandekar 2015 (analyses completed before this was done), but did impact ongoing work. GO1 FreeSurfer data had to be reprocessed so all subjects were processed with the same version.
 
-*Note*: in October 2016 it was decided that the automatic QA for GO should be based on GO1 metrics (mean and SD) for the outlier flags. Previously, the entire sample was used to calculate standard deviation cut offs for each region, and then applied to that same entire sample. Now, the sample is subset to only GO1 1601 subjects (from /data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv), then those subjects who were rated manually (from the manual assessment of structural image quality [see: Adon Rosen's project] data: /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv) as a 0 (bad data) were excluded. The SD cut offs for each region, laterality, and cnr/snr were then calculated based on this clean GO1 subset, and applied to the whole data set. The old script to run outlier flags was /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R and the final output is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv. You will see the wiki updated to reflect new paths and steps below
+**Note:** in October 2016 it was decided that the automatic QA for GO should be based on GO1 metrics (mean and SD) for the outlier flags. Previously, the entire sample was used to calculate standard deviation cut offs for each region, and then applied to that same entire sample. Now, the sample is subset to only GO1 1601 subjects (from /data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv), then those subjects who were rated manually (from the manual assessment of structural image quality [see: Adon Rosen's project] data: /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv) as a 0 (bad data) were excluded. The SD cut offs for each region, laterality, and cnr/snr were then calculated based on this clean GO1 subset, and applied to the whole data set. The old script to run outlier flags was /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R and the final output is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv. You will see the wiki updated to reflect new paths and steps below
 
 # Scripts Overview:
 
@@ -12,7 +12,7 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
   * also calls: 
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
-    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R  
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers_go1_apply.R  
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa.R
 
 Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
@@ -20,7 +20,7 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
  * Create mean QA data charts (thickness and surface area charts)
  * Create parcellation csv's - aparc stats
  * Create CNR and Euler Numbers csv's 
- * Flag subjects based on whether they are an outlier (>2 SD) on at least one of the following measures:
+ * Flag subjects based on whether they are an outlier (>2 SD based on GO1) on at least one of the following measures:
   * Mean thickness
   * Total surface area
   * Cortical volume
@@ -36,9 +36,11 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
-The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv
+The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
+
+Previously before Oct 2016 GO1 implementation:
 * meanthickness_outlier- 123  
 * totalarea_outlier- 107  
 * SubCortGrayVol_outlier- 102  
@@ -49,6 +51,18 @@ The final include/exclude decision is based on a sum of the binary flags for the
 * noutliers.thickness.rois_outlier- 137  
 * noutliers.lat.thickness.rois_outlier- 96  
 * failed_freesurfer- 4  
+
+Current, after Oct 2016 GO1 implementation:
+* meanthickness_outlier- 124   
+* totalarea_outlier- 109   
+* SubCortGrayVol_outlier- 107  
+* CortexVol_outlier- 117  
+* CorticalWhiteMatterVol_outlier- 105  
+* cnr_outlier- 0  
+* snr_outlier- 122   
+* noutliers.thickness.rois_outlier- 132  
+* noutliers.lat.thickness.rois_outlier- 96   
+* failed_freesurfer- 4 
 
 If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on QA.  
 
@@ -80,7 +94,7 @@ All output from the QA pipeline:
  * Right hemisphere Euler number csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv
  * Correlation matrix of cnr and euler numbers  
   * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv  
  * Correlation matrix of cnr/euler numbers and auto qa
@@ -114,6 +128,12 @@ Example:
     `export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/`    
     `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/`    
     `export PATH=$FREESURFER_HOME/bin/:$PATH` 
+
+ * GO1 specific file paths so can calculate SD cut-offs based on GO1 and manual GO1 QA
+    `sdthresh=2`  
+    `go1_list=/data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv`    
+    `t1_qa=/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv`  
+
 
 ###Create subcortical volume segmentation csv - aseg stats  
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
