@@ -129,7 +129,7 @@ Example:
     `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/`    
     `export PATH=$FREESURFER_HOME/bin/:$PATH` 
 
- * GO1 specific file paths so can calculate SD cut-offs based on GO1 and manual GO1 QA
+ * GO1 specific file paths so can calculate SD cut-offs based on GO1 and manual GO1 QA, and the SD threshold you wish to flag outliers based on
     `sdthresh=2`  
     `go1_list=/data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv`    
     `t1_qa=/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv`  
@@ -319,7 +319,7 @@ Example:
   * The methods for this script were obtained from Chalavi, et al, BMC medical Imaging, 2012. doi:10.1186/1471-2342-12-27. [http://www.biomedcentral.com/1471-2342/12/27](http://www.biomedcentral.com/1471-2342/12/27)  
 
 ###Flag subjects based on whether they are an outlier (>2sd) in any of the following fields
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R  
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers_go1_apply.R  
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
@@ -329,7 +329,7 @@ Example:
 
 1) Create directory variables  
 
-    stats.dir<-file.path(subjects.dir, 'stats')  
+    stats.dir<-file.path(subjects.dir)  
     aparc.dir<-file.path(stats.dir, 'aparc.stats')  
     aseg.dir<-file.path(stats.dir, 'aseg.stats')  
     area.dir<-file.path(stats.dir, 'aparc.stats/area')  
@@ -381,7 +381,58 @@ Example:
 
     lh.names<-grep('lh', names(thickness.data), value=TRUE)  
     rh.names<-sub('lh', 'rh', lh.names)  
-    thickness.data$noutliers.thickness.rois<-rowSums(abs(scale(thickness.data[,c(lh.names, rh.names)]))> sdthresh)  
+    
+    #subset data to only those in list and then also exclude any one that failed manual qa from that list  
+    subset.data<-thickness.data[thickness.data$scanid %in% calc_subset_list$datexscanid,]  
+    subset.data$scanid_short<- calc_subset_list$scanid[match(subset.data$scanid,calc_subset_list$datexscanid)]  
+    subset.data$average_manual_qa<- manual_t1_qa$averageManualRating[match(subset.data$scanid_short,manual_t1_qa$scanid)]  
+    
+    subset.data<- subset.data[! subset.data$average_manual_qa=="0",]  
+    
+    tmp_lh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
+    tmp_lh[1]<- thickness.data$scanid  
+    colnames(tmp_lh)[1]<-"scanid"  
+    colnames(tmp_lh)[2:ncol(tmp_lh)]<- lh.names  
+    
+    tmp_rh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(rh.names)+1))  
+    tmp_rh[1]<- thickness.data$scanid  
+    colnames(tmp_rh)[1]<-"scanid"  
+    colnames(tmp_rh)[2:ncol(tmp_rh)]<- rh.names  
+    
+    #then calculate the 2SD cut off for each lh.name and rh.name and calculate if each subject in the full dataset is a SD outlier based on the threshold you set (sdthresh) calculated only one GO1 and non-0 manual QA subjects  
+    
+    for (i in lh.names){  
+    
+    sd_thresh<-(sdthresh*(sd(subset.data[,i])))  
+    
+    sd_above_value<- mean(subset.data[,i])+sd_thresh  
+    sd_below_value<- mean(subset.data[,i])-sd_thresh  
+    
+    tmp_lh[i]<- "0"  
+    tmp_lh[i][thickness.data[i]>sd_above_value]<- "1"  
+    tmp_lh[i][thickness.data[i]<sd_below_value]<- "1"  
+    
+    }  
+    for (i in rh.names){  
+    
+    sd_thresh<-(sdthresh*(sd(subset.data[,i])))  
+    
+    sd_above_value<- mean(subset.data[,i])+sd_thresh  
+    sd_below_value<- mean(subset.data[,i])-sd_thresh  
+    
+    tmp_rh[i]<- "0"  
+    tmp_rh[i][thickness.data[i]>sd_above_value]<- "1"  
+    tmp_rh[i][thickness.data[i]<sd_below_value]<- "1"  
+    }  
+    
+    tmp<- cbind(tmp_lh,tmp_rh[2:ncol(tmp_rh)])  
+    tmp2<-data.frame(sapply(tmp[2:ncol(tmp)], function(x) as.numeric(as.character(x))))  
+    tmp2<- cbind(tmp[1],tmp2)  
+    
+    ###get number of thickness ROIs (sum of 1's just calculated for each subject)  
+    # count number of outlying regions for each subject  
+    thickness.data$noutliers.thickness.rois<-rowSums(tmp2[2:ncol(tmp2)])  
+    
 
 6)  Flag thickness data based on laterality  
 
