@@ -1,0 +1,67 @@
+This page gives an overview of the DTI pipeline. The pipeline includes three separate scripts. 
+
+1)	GO1_DTI_pipeline.sh
+2)	GO1_DTI_process.sh
+
+The scripts are created to work on CFN Cluster on GO data.  
+
+GO1_DTI_pipeline
+
+Getting set up: 
+
+-	This script takes in a .csv file with all subjects that need to be processed. The format of the input should be bblid_scanidxdate. 
+
+Creating output directories:
+
+-	Output directories are created for 32 and 64 direction processing. The 32 direction processing uses the 35 series DTI images. The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
+o	Note: the b=0 images are interspersed throughout each of the scans. There are 7 total, three of which are located in the 35 series and 4 are located in the 36 series. 
+
+Creating images to be processed
+
+-	For both the merged 64 directions and 32 directions data, this script will create the subsequent nifti images and bvecs and bvals text outputs. However this is done in separate ways
+-	For merged 64 series
+o	This uses the sequence2nifti.sh and calls a flag DTI_CONCAT that will allow for two DTI series to be merged together (this includes the bvecs and bvals)
+o	/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36
+-	For 32 series
+o	/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms 
+-	All files are then converted to .nii.gz 
+o	/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms
+
+Running QA
+
+-	QA is then run on the 32 and 64 direction data. The inputs are the new .nii.gz for the merged or 32 direction only data and the associated bvals and bvecs.
+o	/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file
+-	If QA has been successfully completed, the bblid is then added to an output joblist that will be the input for the process script. 
+o	qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist
+
+
+GO1_DTI_process
+
+Step 1) Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
+
+flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat
+
+Step 2) Invert transform
+
+convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat
+
+Step 3) Transform FMRIB58 FA to single subject space
+
+flir -in $FMRIB58_mask.nii.gz -ref qa/*b0_mean.nii.gz -inter nearestneighbour -applyxfm -init $id_std_n_dwi_space.mat -out $id_dtistd_2_mask.nii.gz 
+
+Step 4) Run FSL EDDY for motion correction and eddy current correction 
+
+eddy --imain=$merged_64_direction_dit --mas=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy
+
+Step 5) Extract Motion Parameters from EDDY Corrected data
+
+Step 6) Rotate bvecs
+
+/home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters
+
+Step 7) Apply distortion correction 
+- requires b0map data: *mag1_brain.nii, *rpsmapnii, *mask.nii
+- uses first dicom of the 35 direction data to apply the distortion correction 
+
+Step 8)Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
+- requires distortion corrected image, dtistd_2_mask, rotated bvecs, ovals, and eddy motion parameters 
