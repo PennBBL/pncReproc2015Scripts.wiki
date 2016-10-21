@@ -1,4 +1,4 @@
-This page gives an overview of the DTI pipeline. The pipeline includes three separate scripts. 
+This page gives an overview of the DTI pipeline. The pipeline includes two scripts: 
 
 1)	GO1_DTI_pipeline.sh
 2)	GO1_DTI_process.sh
