@@ -3,9 +3,11 @@ This page gives an overview of the DTI pipeline. The pipeline includes three sep
 1)	GO1_DTI_pipeline.sh
 2)	GO1_DTI_process.sh
 
-The scripts are created to work on CFN Cluster on GO data.  
+The scripts are created to work on CFN Cluster on GO data. Data is processed in both 32 and 64 directions. Folder structure and steps are mirrored for both directions. 
 
 GO1_DTI_pipeline
+
+Inputs for the DTI_pipeline script are raw images; output will be converted and concatenated .nii and QA 
 
 Getting set up: 
 
@@ -37,6 +39,8 @@ o	qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncRe
 
 GO1_DTI_process
 
+Final output of the DTI_process script is dtifit
+
 Step 1) Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
 
 flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat
@@ -65,3 +69,9 @@ Step 7) Apply distortion correction
 
 Step 8)Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
 - requires distortion corrected image, dtistd_2_mask, rotated bvecs, ovals, and eddy motion parameters 
+- output is dtifit 
+
+Step 9) Pull QA data
+-will print: clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
+
+Final data lives: /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit
