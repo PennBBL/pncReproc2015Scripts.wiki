@@ -114,3 +114,9 @@ The final results of these QA steps were:
 Include: 1521  
 Exclude: 80  
 Reprocess: 19  
+
+##Mask creation for analysis of ANTsCT images 
+
+For several projects, a mask of ANTsCT images is useful.  Unlike other modalities, which rely solely on coverage, per @cookpa, @antoniak created the mask based on the distribution of CT values.  Using a sample of n=1360 images (which pass T1 QA from the 1601 sample and health exclusion), we removed voxels where over half of the participants had a CT value of <0.1.  This procedure avoids floor effects where some voxels have many CT values of nearly zero.   The mask output is here:
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_antsCt_mask.nii.gz`
