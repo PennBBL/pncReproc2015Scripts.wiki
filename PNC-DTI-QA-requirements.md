@@ -1,12 +1,10 @@
-
 n1601_dti_checklist.csv
 
-This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample. 
+This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample.
 
 Explanation of variables: 
 
 For binary columns: 1=yes, 0=no
-
 t1Exclude: binary column from Adon’s T1 QA exclude column
 Tr35: TR value for the 35 direction DTI sequence
 Tr36: TR value for the 36 direction DTI sequence
