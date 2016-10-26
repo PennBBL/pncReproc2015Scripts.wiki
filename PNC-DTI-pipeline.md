@@ -7,7 +7,7 @@ The diffusion analysis includes two scripts:
 
 The scripts are designed to work on CFN Cluster on PNC data. Data is processed for both 32 and 64 direction sets. Folder structure and steps are mirrored for both direction sets. 
 
-GO1_DTI_pipeline.sh
+**GO1_DTI_pipeline.sh**
 
 Inputs for the DTI_pipeline script are raw images
 Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
