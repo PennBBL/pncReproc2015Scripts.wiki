@@ -13,7 +13,7 @@ BBL faculty contact: Satterthwaite
 
 1) **Demographics**
 
-2)** Inclusion, exclusion, and QA information.**
+2) **Inclusion, exclusion, and QA information.**
 
 3) **Voxelwise and regional summary measures for the following modalities**: 
 
