@@ -9,12 +9,12 @@ The scripts are designed to work on CFN Cluster on PNC data. Data is processed f
 
 **GO1_DTI_pipeline.sh**
 
-*Inputs for the DTI_pipeline script are raw images.
-*Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
+* Inputs for the DTI_pipeline script are raw images.
+* Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
 
 **Getting set up:**
 
--	Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed.
+* Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed.
 
 **Creating output directories:**
 
