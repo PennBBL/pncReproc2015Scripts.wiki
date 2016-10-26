@@ -30,7 +30,7 @@ _Note: the b=0 images are interspersed throughout each of the scans. There are s
 
 **64 directions**
 
-* sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files:  
+* sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:  
   
   `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36`
 
