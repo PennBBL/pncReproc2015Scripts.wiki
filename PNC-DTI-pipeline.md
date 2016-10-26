@@ -41,9 +41,11 @@ _Note: the b=0 images are interspersed throughout each of the scans. There are s
   
   `/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms`
 
-**Running QA**
+**Quality Assurance (QA)**
 
--	QA is then run on the 32 and 64 direction data. The inputs are the new .nii.gz for the merged or 32 direction only data and the associated bvals and bvecs.
+Details on theh QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
+ 
+QA is then run on the 32 and 64 direction data. The inputs are the new .nii.gz for the merged or 32 direction only data and the associated bvals and bvecs.
 o	/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file
 -	If QA has been successfully completed, the bblid is then added to an output joblist that will be the input for the process script. 
 o	qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist
