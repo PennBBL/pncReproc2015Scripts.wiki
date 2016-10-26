@@ -50,6 +50,7 @@ Input to the QA script is the NIFTI (.nii.gz) file generated above and the assoc
   `/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file`
 
 Upon completion of QA, the subject ID is added to joblist that will be the input for the process script. 
+  
   `qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist`
 
 
