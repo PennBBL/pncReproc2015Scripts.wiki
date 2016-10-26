@@ -11,9 +11,11 @@ BBL faculty contact: Satterthwaite
 
 ##Data elements covered by currently approved projects
 
-1) Demographics
+1) **Demographics**
 
-2) Voxelwise and regional summary measures for the following modalities: 
+2)** Inclusion, exclusion, and QA information.**
+
+3) **Voxelwise and regional summary measures for the following modalities**: 
 
 a) Brain structure: T1 weigthed images including thickness, density, volume
 
