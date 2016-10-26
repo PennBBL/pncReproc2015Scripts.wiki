@@ -1,4 +1,6 @@
-This page gives an overview of the DTI pipeline. The pipeline includes two scripts: 
+**This page gives an overview of the DTI pipeline. **
+
+The diffusion analysis includes two scripts: 
 
 1)	GO1_DTI_pipeline.sh
 2)	GO1_DTI_process.sh
@@ -10,28 +12,28 @@ GO1_DTI_pipeline.sh
 Inputs for the DTI_pipeline script are raw images
 Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
 
-Getting set up: 
+**Getting set up: **
 
 -	Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed.
 
-Creating output directories:
+**Creating output directories:**
 
 -	Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
 o	Note: the b=0 images are interspersed throughout each of the scans. There are seven total, three of which are included in the 35 series and four are included in the 36 series. 
 
-Creating images to be processed:
+**Creating images to be processed**:
 
 -	This script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
--	64 directions
+-	**64 directions**
 o	sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files  
 o	/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36
--	32 directions
+-	**32 directions**
 o	Standard mricron (Chris Rorden) conversion is used with the following calls:
         /share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms 
 -	All files are then converted to .nii.gz using the following command: **??What is meant by all??**
 o	/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms
 
-Running QA
+**Running QA**
 
 -	QA is then run on the 32 and 64 direction data. The inputs are the new .nii.gz for the merged or 32 direction only data and the associated bvals and bvecs.
 o	/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file
