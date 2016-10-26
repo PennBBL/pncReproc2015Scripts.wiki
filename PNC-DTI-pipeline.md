@@ -3,30 +3,32 @@ This page gives an overview of the DTI pipeline. The pipeline includes two scrip
 1)	GO1_DTI_pipeline.sh
 2)	GO1_DTI_process.sh
 
-The scripts are created to work on CFN Cluster on GO data. Data is processed in both 32 and 64 directions. Folder structure and steps are mirrored for both directions. 
+The scripts are designed to work on CFN Cluster on PNC data. Data is processed for both 32 and 64 direction sets. Folder structure and steps are mirrored for both direction sets. 
 
-GO1_DTI_pipeline
+GO1_DTI_pipeline.sh
 
-Inputs for the DTI_pipeline script are raw images; output will be converted and concatenated .nii and QA 
+Inputs for the DTI_pipeline script are raw images
+Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
 
 Getting set up: 
 
--	This script takes in a .csv file with all subjects that need to be processed. The format of the input should be bblid_scanidxdate. 
+-	Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed.
 
 Creating output directories:
 
--	Output directories are created for 32 and 64 direction processing. The 32 direction processing uses the 35 series DTI images. The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
-o	Note: the b=0 images are interspersed throughout each of the scans. There are 7 total, three of which are located in the 35 series and 4 are located in the 36 series. 
+-	Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
+o	Note: the b=0 images are interspersed throughout each of the scans. There are seven total, three of which are included in the 35 series and four are included in the 36 series. 
 
-Creating images to be processed
+Creating images to be processed:
 
--	For both the merged 64 directions and 32 directions data, this script will create the subsequent nifti images and bvecs and bvals text outputs. However this is done in separate ways
--	For merged 64 series
-o	This uses the sequence2nifti.sh and calls a flag DTI_CONCAT that will allow for two DTI series to be merged together (this includes the bvecs and bvals)
+-	This script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
+-	64 directions
+o	sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files  
 o	/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36
--	For 32 series
-o	/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms 
--	All files are then converted to .nii.gz 
+-	32 directions
+o	Standard mricron (Chris Rorden) conversion is used with the following calls:
+        /share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms 
+-	All files are then converted to .nii.gz ??What is meant by all??
 o	/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms
 
 Running QA
