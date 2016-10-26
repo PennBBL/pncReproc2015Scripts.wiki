@@ -27,7 +27,7 @@ d) Diffusion images: scalar FA and MD values
 
 e) N-back activation
 
-## Regional summary measures:
+## Regional summary measures
 
 For all modalities, regional data is for two parcellations:
 
@@ -55,7 +55,7 @@ Voxelwise maps are in PNC-specific template space at 2mm isotropic resolution. E
 
 * Check out detailed information on applying QA criteria [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data).
 
-##Template: 
+##Template
 Creation of the study-specific PNC template is detailed in it’s own wiki [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation).  The template and tissue priors can be found in the “template” folder.  JLF segmentation of the template is also in that folder).
 
 ##Data location   
