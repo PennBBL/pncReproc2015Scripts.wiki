@@ -86,15 +86,25 @@ In general, most studies will need to apply each of the three criterion. In clos
 ## Contributions
 
 Danielle Bassett consulted regarding network analyses
+
 Rastko Ciric led pipeline development, and processed resting state data, ANTSCT data, and n-back data
+
 Phil Cook consulted regarding ANTsCT pipeline, template construction, and JLF implementation of multi-atlas labelling
+
 Christos Davatzikos consulted regarding RAVENS maps
+
 Angel Garica de La Garza processed & QA'd RAVENS maps and emotion identification task
+
 Raquel & Ruben Gur led the PNC
+
 David Roalf developed DTI pipeline, supervised DTI processing, and conducted DTI QA
+
 Adon Rosen processed & QA'd regional structural measures, multi-atlas labels, B0 maps, all CBF/ASL data, and gray matter density maps
+
 Kosha Ruparel assisted with data organization and operations management
+
 Petra Rupert processed DTI data 
+
 Ted Satterthwaite supervised all data processing, QA, and documentation efforts
 
 
