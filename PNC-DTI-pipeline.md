@@ -5,7 +5,9 @@ The diffusion analysis includes two scripts:
 1)	GO1_DTI_pipeline.sh
 2)	GO1_DTI_process.sh
 
-The scripts are designed to work on CFN Cluster on PNC data. Data is processed for both 32 and 64 direction sets. Folder structure and steps are mirrored for both direction sets. 
+* The scripts are designed to work on CFN Cluster on PNC data. 
+* Data is processed for both 32 and 64 direction sets. 
+* Folder structure and steps are mirrored for both direction sets. 
 
 **GO1_DTI_pipeline.sh**
 
