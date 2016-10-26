@@ -2,7 +2,7 @@
 
 The goal of this page is to document what PNC data is shared as part of BBL-PennSIVE collaborations, and provide locations for data to be transferred to CCEB servers.  This page will be updated as new projects evolve and are approved.  Note that all projects using PNC data must first be approved by the PNC PI (Raquel E. Gur), usually through the data access and publications committee (which meets monthly).
 
-##Approved projects covered in this data transfer:
+##Approved projects covered in this data transfer
 1.	Vanderkar/Shou/Detere Brain/Body
 2.	Fontin heteroskedasticity
 3.	Linn coupling
