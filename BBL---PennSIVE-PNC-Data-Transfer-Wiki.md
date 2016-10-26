@@ -59,13 +59,13 @@ Key things to transfer:
 
 1. Demographics:
 
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/demographics/demographics.csv
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/demographics/demographics.csv`
 
 2. Subject level inclusion criteria (inc LTN code):
 
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/health/healthexclude_ltn.csv
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/health/healthexclude_ltn.csv`
 
 3. Voxelwise and regional imaging measures, including relevant masks:
 
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging`
 
