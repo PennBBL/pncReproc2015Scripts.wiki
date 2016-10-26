@@ -2,9 +2,13 @@
 
 The goal of this page is to provide a guide to how to construct a sample for an imaging project which uses the n=1,601 PNC dataset.  This wiki will be expanded over time, and no doubt will not cover all use cases.   However, it should be emphasized that historically in the PNC this has caused a good amount of confusion, created extra work, and indeed can harm reproducibility of results.  
 
-Two general suggestions include:  
-1) if you have questions, ask the collaborating BBL faculty on the project
-2) create dedicated code (ideally in R) that is well commented for sample selection, so that the way you arrive at your sample is clear and reproducible, and others can use it later for a project of similar design.  
+General suggestions include:  
+
+1) If you have questions, ask the collaborating BBL faculty on the project
+
+2) Create dedicated code (ideally in R) that is well commented for sample selection, so that the way you arrive at your sample is clear and reproducible, and others can use it later for a project of similar design. 
+
+3) Make sure relevant data quality covariates are considered in the group level model. 
 
 
 ##Types of exclusion criteria
@@ -55,7 +59,20 @@ And a data dictionary for that QA file is here:
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary.txt`
 
 
+### 3) Modality-specific exclusions.
+
+The above subject level and structural exclusion criteria will remove participants with medical problems and an useable structural image, but does not consider data quality for each subsequent modality.  
+
+For each modality, there is are a dedicated "processing" and "QA" wiki in this github repo (see [here for a list](https://github.com/PennBBL/pncReproc2015Scripts/wiki)), which describes the specific criterion used to make a data quality exclusion for that modality.  
+
+In general, QA information for each modality is represented in the `n1601_[modality]QA.csv`, which should have an associated `[modality]QADataDictionary.txt`.
+
+Most studies can can exclude participants based on the “[modality]Exclude" in that csv.  However, this depends somewhat on the resolution of the data being used for specific project.  Three common use cases are outlined below.
+
+a) _Regional data_.  For analyses of regional summary data (calculated via JLF parcellation, Glasser parcellation, etc), the standard “[modality]Exclude" can be used.   Parcels which lack coverage over <50% of the region are given an "NA".
+
+b) _Voxelwise data._  For analyses of voxelwise data, an different code called  “[modality]ExcludeVoxelwise” should be used. This ensures coverage within the mask specified for each modality. The mask for each modality is located in the sequence folder.  
+
+c) _Network data_  For analyses of networks, one can use the “[modality]Exclude" criterion, but **be aware** that you will need to evaluate coverage within your network of choice.  In the current XCP processing for BOLD timeseries, the mean timeseries value within the node is calculated without regard for whether the values are zero.
 
 
-
-o	For any voxelwise analyses of imaging data, one should additionally use “[modality]ExcludeVoxelwise” code. This ensures coverage within the mask specified for each modality.
