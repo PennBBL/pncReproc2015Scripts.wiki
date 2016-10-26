@@ -85,11 +85,15 @@ In general, most studies will need to apply each of the three criterion. In clos
 
 ## Contributions
 
-Danielle Bassett consulted regarding network analyses
+Danielle Bassett consulted regarding network analyses and the 
+
+Graham Baum processed diffusion tractography data
+
+Monica Calkins led the clinical assessment of the PNC
 
 Rastko Ciric led pipeline development, and processed resting state data, ANTSCT data, and n-back data
 
-Phil Cook consulted regarding ANTsCT pipeline, template construction, and JLF implementation of multi-atlas labelling
+Phil Cook consulted regarding ANTsCT pipeline, template construction, the JLF implementation of multi-atlas labelling, and probabalistic tractography
 
 Christos Davatzikos consulted regarding RAVENS maps
 
@@ -97,13 +101,19 @@ Angel Garica de La Garza processed & QA'd RAVENS maps and emotion identification
 
 Raquel & Ruben Gur led the PNC
 
+Tyler Moore developed all factor analyses for clincal and cognitive data
+
+Megan Quarmley led FreeSurfer QA and processing
+
+Chad Jackson provided systems management
+
 David Roalf developed DTI pipeline, supervised DTI processing, and conducted DTI QA
 
 Adon Rosen processed & QA'd regional structural measures, multi-atlas labels, B0 maps, all CBF/ASL data, and gray matter density maps
 
 Kosha Ruparel assisted with data organization and operations management
 
-Petra Rupert processed DTI data 
+Petra Rupert processed & QA'd DTI data and probabilistic tractography data
 
 Ted Satterthwaite supervised all data processing, QA, and documentation efforts
 
