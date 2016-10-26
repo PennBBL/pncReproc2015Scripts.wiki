@@ -24,7 +24,8 @@ o	Note: the b=0 images are interspersed throughout each of the scans. There are 
 **Creating images to be processed**:
 
 -	This script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
--	**64 directions**
+
+	                   **64 directions**
 
 o	sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files  
 o	/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36
