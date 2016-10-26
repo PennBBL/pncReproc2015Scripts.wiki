@@ -33,22 +33,24 @@ ii) Incidentally-encountered abnormalities of brain structure
 
 Thus, note that "health exclude" allows for a broader set of subjects, and does not exclude those who are most psychiatrically ill and receiving treatment. 
 
-These criteria are represented at present (10/26/2016) `health/healthexclude_ltn.csv` file with column headers "healthExclude" and "ltnExclude".
+These criteria are represented at present (10/26/2016):
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/health/healthexclude_ltn.csv` 
+
+With column headers "healthExclude" and "ltnExclude".
 
 
 2) **Structural imaging exclude ("t1Exclude").**  For nearly all studies, participants with unusable T1 images should not be included in the analysis, as the T1 image is used for registration, etc.   (The only exception to this is diffusion studies where the DTITK registration is used that does not go through the T1 image.)  The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).
 
-In the data repository directory, this data is here:
+In the data repository directory, this data is here-- would use the global "t1Exclude" column:
 
-`neuroimaging/t1struct/n1601_t1QaData.csv` 
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData.csv` 
 
 And a data dictionary for that QA file is here:
 
-`neuroimaging/t1struct/t1QADataDictionary.txt`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary.txt`
 
 
-•	T1 exclusion.  For each project, one should also apply an exclusion for subjects who have a T1 scan with quality that is too low to use for registration, segmentation.  
-o	This is in the “n1601_t1QaData.csv” sheet under “t1Exclude”
-•	For each specific imaging modality in a project, one must apply the modality-specific QA exclusion code. 
-o	NOTE: regardless of modality, one should eThe exception to this is the T1 scan, which has a global “t1Exclude” variable which applies to both regional and voxelwise analyses
+
+
 o	For any voxelwise analyses of imaging data, one should additionally use “[modality]ExcludeVoxelwise” code. This ensures coverage within the mask specified for each modality.
