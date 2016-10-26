@@ -18,23 +18,24 @@ Output will be converted and concatenated NIFTI file (.nii). QA metric text file
 
 **Creating output directories:**
 
--	Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
-o	Note: the b=0 images are interspersed throughout each of the scans. There are seven total, three of which are included in the 35 series and four are included in the 36 series. 
+* Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
+
+_Note: the b=0 images are interspersed throughout each of the scans. There are seven total, three of which are included in the 35 series and four are included in the 36 series._
 
 **Creating images to be processed**:
 
--	This script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
+* This script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
 
 **64 directions**
 
--sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files:  
+* sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files:  
                 `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36`
 
 **32 directions**
--     Standard mricron (Chris Rorden) conversion is used with the following calls:
-        `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms` 
+* Standard mricron (Chris Rorden) conversion is used with the following calls:
+`/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms` 
 
--     All files are then converted to .nii.gz using the following command: **??What is meant by all??**
+* All files are then converted to .nii.gz using the following command: **??What is meant by all?? All 32 or All 32 and 64**
 `/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms`
 
 **Running QA**
