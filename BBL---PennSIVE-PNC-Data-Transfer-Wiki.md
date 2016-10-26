@@ -37,7 +37,7 @@ b) Glasser et al. (nature 2016) functional parcels. Labeled in the file system a
 
 At present would recommend the JLF labels as we don’t have much experience with the Glasser parcels; Glasser parcels may be pending for certain pipelines at present.
 
-Note that regional data should use the `[modality]VoxelwiseExclude` in the QA file.
+Note that regional data should use the `[modality]Exclude` code in the QA file.
 
 
 ## Voxelwise data
