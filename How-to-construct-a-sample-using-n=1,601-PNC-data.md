@@ -115,7 +115,7 @@ Kosha Ruparel assisted with data organization and operations management
 
 Petra Rupert processed & QA'd DTI data and probabilistic tractography data
 
-Ted Satterthwaite supervised all data processing, QA, and documentation efforts
+Ted Satterthwaite supervised all image processing, QA, and documentation efforts
 
 
 
