@@ -14,10 +14,15 @@ BBL faculty contact: Satterthwaite
 1) Demographics
 
 2) Voxelwise and regional summary measures for the following modalities: 
+
 a) Brain structure: T1 weigthed images including thickness, density, volume
-b) Brain perfusion: ASLimages of CBF
+
+b) Brain perfusion: ASL CBF images 
+
 c) Resting state measures including  amplitude of low frequency fluctuation (ALFF), resting regional homogeneity (ReHO)
+
 d) Diffusion images: scalar FA and MD values 
+
 e) N-back activation
 
 ## Regional summary measures:
