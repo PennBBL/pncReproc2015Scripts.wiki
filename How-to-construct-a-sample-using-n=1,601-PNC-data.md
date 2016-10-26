@@ -16,18 +16,27 @@ For all PNC imaging projects, there usually 2-3 general exclusion criteria that 
 a) _Low threshold normal, or “LTN”_.  This is used for _normative studies of brain development_, and stands for “low threshold for being considered normal.”  This criteria excludes participants for the following criteria that approximate many developmental studies which do not include detailed psychiatric assessments.  It should be emphasized that psychatric assessment criteria are **NOT** considered in the LTN sample, as that would reduce the sample size by 60-70% due to the very high lifetime prevelance of conditions and the high sensitivity (but lower specificity) of clinical screening instruments used.  Thus, one should avoid calling the LTN participants "normal", "healthy", or "typically developing"-- many have a lifetime history of an anxiety disorder, mood disorder, or sub-threshold psychotic symptoms. For a truly squeaky clean ("typically developing") sample, one would need the "TD" label form clinical data.
 
 Subjects only receive an LTN exclude if they have any of the following:
+
 i) Current psychoactive medication use
+
 ii) Medical problems that could impact brain function-- includes screening interview information, medical record review, and review of medications.
+
 iii)A history of psychiatric hospitalization
+
 iv) incidentally-encountered abnormalities of brain structure that distorts brain anatomy and could impact registration, segmentation, etc-- determined by review of T1 image by a neuroradiologist, with follow-up review by TDS.  Note that small findings (pineal cyst, septum pellucidum) are not considered "distortionary" and do not lead to exclusion. 
 
 b)  _Health exclude_.  This is used for clinical studies, and includes a wider set of subjects than LTN.  Thus, subjects are only excluded for:
+
 i) Medical problems that could impact brain function. 
+
 ii) Incidentally-encountered abnormalities of brain structure
 
 Thus, note that "health exclude" allows for a broader set of subjects, and does not exclude those who are most psychiatrically ill and receiving treatment. 
 
-This data is represented in the file at present `healthexclude_ltn.csv`
+These criteria are represented at present (10/26/2016) `healthexclude_ltn.csv` file as "healthExclude" and "ltnExclude".
+
+
+
 
 •	T1 exclusion.  For each project, one should also apply an exclusion for subjects who have a T1 scan with quality that is too low to use for registration, segmentation.  
 o	This is in the “n1601_t1QaData.csv” sheet under “t1Exclude”
