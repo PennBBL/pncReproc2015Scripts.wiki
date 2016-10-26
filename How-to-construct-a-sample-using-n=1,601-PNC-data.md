@@ -1,15 +1,6 @@
 ##Overview
 
-The goal of this page is to provide a guide to how to construct a sample for an imaging project which uses the n=1,601 PNC dataset.  This wiki will be expanded over time, and no doubt will not cover all use cases.   However, it should be emphasized that historically in the PNC this has caused a good amount of confusion, created extra work, and indeed can harm reproducibility of results.  
-
-General suggestions include:  
-
-1) If you have questions, ask the collaborating BBL faculty on the project
-
-2) Create dedicated code (ideally in R) that is well commented for sample selection, so that the way you arrive at your sample is clear and reproducible, and others can use it later for a project of similar design. 
-
-3) Make sure relevant data quality covariates are considered in the group level model. 
-
+The goal of this page is to provide a guide to how to construct a sample for an imaging project which uses the n=1,601 PNC dataset.  This wiki will be expanded over time, and no doubt will not cover all use cases.   However, it should be emphasized that historically in the PNC this has caused a good amount of confusion, created extra work, and indeed can harm reproducibility of results.  I have tried to outline this concisely here, but please follow up with questions (to Ted).
 
 ##Types of exclusion criteria
 
@@ -59,7 +50,7 @@ And a data dictionary for that QA file is here:
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary.txt`
 
 
-### 3) Modality-specific exclusions.
+### 3) Modality-specific exclusions
 
 The above subject level and structural exclusion criteria will remove participants with medical problems and an useable structural image, but does not consider data quality for each subsequent modality.  
 
@@ -69,10 +60,42 @@ In general, QA information for each modality is represented in the `n1601_[modal
 
 Most studies can can exclude participants based on the “[modality]Exclude" in that csv.  However, this depends somewhat on the resolution of the data being used for specific project.  Three common use cases are outlined below.
 
-a) _Regional data_.  For analyses of regional summary data (calculated via JLF parcellation, Glasser parcellation, etc), the standard “[modality]Exclude" can be used.   Parcels which lack coverage over <50% of the region are given an "NA".
+a)  _Regional data_.  For analyses of regional summary data (calculated via JLF parcellation, Glasser parcellation, etc), the standard “[modality]Exclude" can be used.   Parcels which lack coverage over <50% of the region are given an "NA".
 
 b) _Voxelwise data._  For analyses of voxelwise data, an different code called  “[modality]ExcludeVoxelwise” should be used. This ensures coverage within the mask specified for each modality. The mask for each modality is located in the sequence folder.  
 
-c) _Network data_  For analyses of networks, one can use the “[modality]Exclude" criterion, but **be aware** that you will need to evaluate coverage within your network of choice.  In the current XCP processing for BOLD timeseries, the mean timeseries value within the node is calculated without regard for whether the values are zero.
+c) _Network data_  For analyses of networks, one can use the “[modality]Exclude" criterion, but **be aware** that you will need to evaluate coverage within your network of choice.  In the current XCP processing for BOLD timeseries, the mean timeseries value within the node is calculated without regard for whether the values are zero. 
+
+**Note**: that networks which use the FS parcellation (i.e., laussane) should ideally apply an additional criterion for FS post-processing QA that evalutated the quality each reconstruction.  This process is detailed extensively [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline). However at present all flagged recons are being manually evaluated-- look for this to be finalized by thanksgiving 2016.
+
+
+## Data quality covariates
+
+While the above criterion will remove low-quality images, data quality can still impact group-level statistics and inference. Especially as data quality covaries with almost all subject-level effects of interest (age, psychopathology, cognition) it is suggested that a data quality covariate be used for all analyses.  The data quality covariate for each modality is in general rms motion over the course of the scan, and can be found in the `n1601_[modality]QA.csv`.  the only exception for this is analyses of t1 images, where the `averageRating` column should be used (see n1601 T1 QA wiki [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results) for more details).
+
+
+## Summary
+
+In general, most studies will need to apply each of the three criterion. In closing-- several general suggestions:
+
+1) If you have questions, ask the collaborating BBL faculty on the project
+
+2) Create dedicated code (ideally in R) that is well commented for sample selection, so that the way you arrive at your sample is clear and reproducible, and others can use it later for a project of similar design. 
+
+
+## Contributions
+
+Danielle Bassett consulted regarding network analyses
+Rastko Ciric led pipeline development, and processed resting state data, ANTSCT data, and n-back data
+Phil Cook consulted regarding ANTsCT pipeline, template construction, and JLF implementation of multi-atlas labelling
+Christos Davatzikos consulted regarding RAVENS maps
+Angel Garica de La Garza processed & QA'd RAVENS maps and emotion identification task
+Raquel & Ruben Gur led the PNC
+David Roalf developed DTI pipeline, supervised DTI processing, and conducted DTI QA
+Adon Rosen processed & QA'd regional structural measures, multi-atlas labels, B0 maps, all CBF/ASL data, and gray matter density maps
+Kosha Ruparel assisted with data organization and operations management
+Petra Rupert processed DTI data 
+Ted Satterthwaite supervised all data processing, QA, and documentation efforts
+
 
 
