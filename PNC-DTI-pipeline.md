@@ -35,7 +35,7 @@ _Note: the b=0 images are interspersed throughout each of the scans. There are s
   `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36`
 
 **32 directions**
-* Standard mricron (Chris Rorden) conversion is used with the following calls:
+* Standard mricron ([Chris Rorden](http://www.cabiatl.com/mricro/mricron/dcm2nii.html)) conversion is used with the following calls:
 
   `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms` 
 
