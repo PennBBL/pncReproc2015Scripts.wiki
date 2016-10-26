@@ -37,10 +37,12 @@ b) Glasser et al. (nature 2016) functional parcels. Labeled in the file system a
 
 At present would recommend the JLF labels as we don’t have much experience with the Glasser parcels; Glasser parcels may be pending for certain pipelines at present.
 
+Note that regional data should use the `[modality]VoxelwiseExclude` in the QA file.
+
+
 ## Voxelwise data
 
-Voxelwise maps are in PNC-specific template space at 2mm isotropic resolution
-Each modality has a unique voxelwise mask which denotes the complete coverage for the entire sample which meets the voxelwise exclusion criteria.
+Voxelwise maps are in PNC-specific template space at 2mm isotropic resolution. Each modality has a unique voxelwise mask.  Each modality also has a specific quality code `[modality]VoxelwiseExclude` in the QA file which provide an index of which participants have adequate coverage in that mask.
 
 ##Processing and QA of each modality
 * Processing for each pipeline is documented in a GitHub wiki, with all code in the associated repo.  
