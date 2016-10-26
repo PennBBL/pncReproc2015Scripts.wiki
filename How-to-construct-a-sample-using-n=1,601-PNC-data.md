@@ -11,7 +11,9 @@ Two general suggestions include:
 
 For all PNC imaging projects, there usually 2-3 general exclusion criteria that one needs to consider, each of which are based upon several data points.  
 
-1) **Subject level exclusion.**  For each project, one should usually apply a subject level exclusion criteria, which removes participants with known medical conditions, etc.  Note, for some projects-- such as those focused on data quality, or medical co-morbidity, you may choose not to use one of these criteria.  However, the vast majority of projects will use one of  two common subject-level exclusion criteria described below:
+### 1) Subject level exclusion 
+
+For each project, one should usually apply a subject level exclusion criteria, which removes participants with known medical conditions, etc.  Note, for some projects-- such as those focused on data quality, or medical co-morbidity, you may choose not to use one of these criteria.  However, the vast majority of projects will use one of  two common subject-level exclusion criteria described below:
 
 a) _Low threshold normal, or “LTN”_.  This is used for _normative studies of brain development_, and stands for “low threshold for being considered normal.”  This criteria excludes participants for the following criteria that approximate many developmental studies which do not include detailed psychiatric assessments.  It should be emphasized that psychiatric assessment criteria are **NOT** considered in the LTN sample, as that would reduce the sample size by 60-70% due to the very high lifetime prevalence of conditions and the high sensitivity (but lower specificity) of clinical screening instruments used.  Thus, one should avoid calling the LTN participants "normal", "healthy", or "typically developing"-- many have a lifetime history of an anxiety disorder, mood disorder, or sub-threshold psychotic symptoms. For a truly squeaky clean ("typically developing") sample, one would need the "TD" label from the clinical data, and is not recommended for most studies except as a sensitivity analysis.
 
@@ -40,7 +42,9 @@ These criteria are represented at present (10/26/2016):
 With column headers "healthExclude" and "ltnExclude".
 
 
-2) **Structural imaging exclude ("t1Exclude").**  For nearly all studies, participants with unusable T1 images should not be included in the analysis, as the T1 image is used for registration, etc.   (The only exception to this is diffusion studies where the DTITK registration is used that does not go through the T1 image.)  The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).
+### 2) Structural imaging exclude ("t1Exclude") 
+
+ For nearly all studies, participants with unusable T1 images should not be included in the analysis, as the T1 image is used for registration, etc.   (The only exception to this is diffusion studies where the DTITK registration is used that does not go through the T1 image.)  The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).
 
 In the data repository directory, this data is here-- would use the global "t1Exclude" column:
 
@@ -49,6 +53,7 @@ In the data repository directory, this data is here-- would use the global "t1Ex
 And a data dictionary for that QA file is here:
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary.txt`
+
 
 
 
