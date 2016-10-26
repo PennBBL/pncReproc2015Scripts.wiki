@@ -1,4 +1,4 @@
-**This page gives an overview of the DTI pipeline. **
+**This page gives an overview of the DTI pipeline.**
 
 The diffusion analysis includes two scripts: 
 
@@ -12,7 +12,7 @@ GO1_DTI_pipeline.sh
 Inputs for the DTI_pipeline script are raw images
 Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
 
-**Getting set up: **
+**Getting set up:**
 
 -	Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed.
 
