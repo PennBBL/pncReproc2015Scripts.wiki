@@ -27,14 +27,15 @@ o	Note: the b=0 images are interspersed throughout each of the scans. There are 
 
 **64 directions**
 
-sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files  
+sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including teh bvecs and bvals text files:  
                 `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36`
 
 **32 directions**
-o	Standard mricron (Chris Rorden) conversion is used with the following calls:
-        /share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms 
--	All files are then converted to .nii.gz using the following command: **??What is meant by all??**
-o	/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms
+Standard mricron (Chris Rorden) conversion is used with the following calls:
+        `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms` 
+
+All files are then converted to .nii.gz using the following command: **??What is meant by all??**
+`/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms`
 
 **Running QA**
 
