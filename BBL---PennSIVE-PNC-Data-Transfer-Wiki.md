@@ -49,7 +49,9 @@ Each modality has a unique voxelwise mask which denotes the complete coverage fo
 ##Template: 
 Creation of the study-specific PNC template is detailed in it’s own wiki [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation).  The template and tissue priors can be found in the “template” folder.  JLF segmentation of the template is also in that folder).
 
-##Data location   All data is located on chead on CFN here. 
+##Data location   
+
+All data is located on CFN here. 
 
 /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/
 
