@@ -14,6 +14,7 @@ The goal of this page is to document what PNC data is shared as part of BBL-Comp
 * QA summary codes for each modality is summarized in a dedicated QA file: “n1601_[modality]QA.csv”
 
 
+
 ##Brief orientation to relevant data
 
 Below are detailed where to find the files that are necessary for most every project.
@@ -39,7 +40,9 @@ Nearly all projects have include this data.
 [update w/ new factor scores pending]
 
 
-###T1 image quality data: see sample selection wiki for more information [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data).
+###T1 image quality data
+
+See sample selection wiki for more information [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data).
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData.csv`
 
