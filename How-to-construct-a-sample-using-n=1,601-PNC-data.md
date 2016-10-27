@@ -4,7 +4,7 @@ The goal of this page is to provide a guide to how to construct a sample for an 
 
 ##Types of exclusion criteria
 
-For all PNC imaging projects, there usually 2-3 general exclusion criteria that one needs to consider, each of which are based upon several data points.  
+For all PNC imaging projects, there usually 2-4 general exclusion criteria that one needs to consider, each of which are based upon several data points.  
 
 ### 1) Subject level exclusion 
 
@@ -68,6 +68,16 @@ c) _Network data_  For analyses of networks, one can use the “[modality]Exclud
 
 **Note**: that networks which use the FS parcellation (i.e., laussane) should ideally apply an additional criterion for FS post-processing QA that evalutated the quality each reconstruction.  This process is detailed extensively [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline). However at present all flagged recons are being manually evaluated-- look for this to be finalized by thanksgiving 2016.
 
+
+### 4) Behavioral data exclusion
+
+For analyses of the two task-based fMRI studies included in the PNC (fractal n-back task, emotion identification task), there is a final exclusion criteria based on behavioral performance.  The basic rationale is that if participants do not meet a basic, low level of task performance, their data is not valid.  
+
+For the n-back task, this criterion is >6 non responses for the easy 0-back condition.  Because behavioral data is processed separately from the imaging data, this criterion is a separate spreadsheet:
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/nback/n1601_nbackBehavior_from_20160207_dataRelease.csv`
+
+The behavioral exclusion column is `nbackZerobackNrExclude`.
 
 ## Data quality covariates
 
