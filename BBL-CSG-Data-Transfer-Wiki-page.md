@@ -13,7 +13,8 @@ The goal of this page is to document what PNC data is shared as part of BBL-Comp
 
 * QA summary codes for each modality is summarized in a dedicated QA file: “n1601_[modality]QA.csv”
 
-##General files relevant to all projects
+
+##Brief orientation to relevant data
 
 Below are detailed where to find the files that are necessary for most every project.
 
@@ -30,6 +31,7 @@ Creation of the study-specific PNC template is detailed in it’s own wiki [here
 The template can be found here:
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/pncTemplate`
+
 
 ###Cognitive data
 Nearly all projects have include this data.  
@@ -61,12 +63,16 @@ Documentation for these are still forthcoming.  Also, expect substantial re-proc
 
 In the QA file, would use the `64_exclude` column as the data quality exclusion.
  
+
 ##Currently approved projects (as of 10/26/2016):
 
 Currently listed projects are listed individually below, including paths to data which can be pulled. Note that this page does NOT presently list joint projects that are led by those who sit at the BBL (Graham, Shi, Cedric, etc), where data will stay in the `/data/joy/BBL/` directory tree on CFN.
 
+
 ###1.  Algebraic-topological signatures of neurodevelopment, and their relationship to controllability, synchronizability, and cognition.
+
 Project lead: Chad Gusti
+
 Faculty lead: Dani Bassett
 
 **Data types for this project:** demographics, cognitive data, resting networks, diffusion networks
