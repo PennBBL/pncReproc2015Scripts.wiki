@@ -13,31 +13,31 @@ The goal of this page is to document what PNC data is shared as part of BBL-Comp
 
 * QA summary codes for each modality is summarized in a dedicated QA file: “n1601_[modality]QA.csv”
 
-##Template
-Creation of the study-specific PNC template is detailed in it’s own wiki [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation).  The template and tissue priors can be found in the “template” folder.  JLF segmentation of the template is also in that folder).
+##General files relevant to all projects
 
-##Data location   
-
-All data is located on CFN here. 
-
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/
-
-Specific paths to project relevant files are described below.
-
-##Currently approved projects (as of 10/26/2016):
-
-Currently listed projects are listed individually below, including paths to data which can be pulled. Note that this page does NOT presently list joint projects that are led by those who sit at the BBL (Graham, Shi, Cedric, etc), where data will stay in the `/data/joy/BBL/` directory tree on CFN.
-
-#1.  Algebraic-topological signatures of neurodevelopment, and their relationship to controllability, synchronizability, and cognition.
-Project lead: Chad Gusti
-
-**Data types for this project:**
-
-1. Demographics:
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/demographics/demographics.csv`
+Below are detailed where to find the files that are necessary for most every project.
 
 
-2. T1 image quality data: see sample selection wiki for more information [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data).
+#Demographics
+
+Can be found here, along with the associated data dictionary:
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/demographics/`
+
+
+#Template
+Creation of the study-specific PNC template is detailed in it’s own wiki [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation).  With the custom template, there are tissue priors, and multiple common parcellation schemes which have been moved into that space (including JLF/OASIS, Power, Gordon, Glasser).  
+
+The template can be found here:
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/pncTemplate`
+
+#Cognitive data
+Nearly all projects have include this data.  
+
+[update w/ new factor scores pending]
+
+
+#T1 image quality data: see sample selection wiki for more information [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data).
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData.csv`
 
@@ -46,27 +46,31 @@ Project lead: Chad Gusti
 **NOTE**: at present can use the general T1 QA exclusion.  Post-processing QA of v5.3 parcellations is ongoing and will be updated shortly.  Will keep you in the loop.
 
 
-3. Resting state data:
+#Resting state functional connectivity networks
 
-a. Resting state QA information
+Resting state data is available in multiple networks, including JLF/OASIS, Gordon, Power, Glasser, and Lausanne234.  For each node system, both timeseries and pearson correlation based networks are present.  See the resting state wikis for extensive details on processing and QA procedures.  Furthermore, note that ALFF and ReHo are available for Glasser and JLF parcellations as well.  All data can be found here:
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest/n1601_RestQAData.csv`
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest/restQADataDictionary.csv`
-
-b.  Resting state timecourses & networks in laussanne 234 parcellation:
-
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest/restNetwork_lausanne234`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest`
 
 
-4.  Diffusion data:
+#Diffusion tractography networks
 
-a. Diffusion QA information: 
+Documentation for these are still forthcoming.  Also, expect substantial re-processing of this data moving forward as we develop more integrated pipelines.  However, at present there are multiple edge measures available for the lausanne234 scale, including probabilistic streamlines, deterministic streamlines, and deterministic FA-weighted networks.  Graham Baum produced these, and will be adding to the documentation.  Note that additional scales and edge measures are also available and will be updated.   Diffusion networks and a QA file is here:
 
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/dti/n1601_dti_QA_09_27_2016.csv
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/dti/`
 
-[data dictionary pending, see associated interim wiki [here](/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/dti/n1601_dti_QA_09_27_2016.csv)]. Would use the 
+In the QA file, would use the `64_exclude` column as the data quality exclusion.
+ 
+##Currently approved projects (as of 10/26/2016):
 
+Currently listed projects are listed individually below, including paths to data which can be pulled. Note that this page does NOT presently list joint projects that are led by those who sit at the BBL (Graham, Shi, Cedric, etc), where data will stay in the `/data/joy/BBL/` directory tree on CFN.
 
+#1.  Algebraic-topological signatures of neurodevelopment, and their relationship to controllability, synchronizability, and cognition.
+Project lead: Chad Gusti
+Faculty lead: Dani Bassett
+
+**Data types for this project:** demographics, cognitive data, resting networks, diffusion networks
+**Suggested subject-level exclusion criteria:** "low threshold normal"
 
 
 
