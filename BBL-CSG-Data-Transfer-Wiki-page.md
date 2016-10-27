@@ -9,6 +9,8 @@ The goal of this page is to document what PNC data is shared as part of BBL-Comp
 
 * Check out the full list of wikis [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki). 
 
+* For each modality, there is both a _processing_ wiki and a _QA_ wiki.  Boilerplate methods text are provided as well.
+
 * Check out detailed information on applying QA criteria [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data).  Everyone using PNC data should look this over, and follow up with questions, as things often go sideways at this step.
 
 * QA summary codes for each modality is summarized in a dedicated QA file: “n1601_[modality]QA.csv”
