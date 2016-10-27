@@ -50,7 +50,7 @@ See sample selection wiki for more information [here](https://github.com/PennBBL
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary.txt`
 
-**NOTE**: at present can use the general T1 QA exclusion.  Post-processing QA of v5.3 parcellations is ongoing and will be updated shortly.  Will keep you in the loop.
+**NOTE**:  Post-processing QA of FS v5.3 parcellations is ongoing and will be updated shortly.  Will keep you in the loop. At present would use the general t1Exclude criteria.
 
 
 ###Resting state functional connectivity networks
