@@ -59,6 +59,7 @@ Resting state data is available in multiple networks, including JLF/OASIS, Gordo
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest`
 
+For further details, please consult the resting connectivity [processing wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD) and the resting connectivity [QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD:-sample-selection-for-n=1,601-cross-sectional-data-freeze).
 
 ###Diffusion tractography networks
 
@@ -66,7 +67,9 @@ Documentation for these are still forthcoming.  Also, expect substantial re-proc
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/dti/`
 
-In the QA file, would use the `64_exclude` column as the data quality exclusion.
+In the QA file, would use the `64_exclude` column as the data quality exclusion.  
+
+While no specific tractography wiki is yet present, there is a diffusion processing wiki in progress [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD:-sample-selection-for-n=1,601-cross-sectional-data-freeze), and some details on the QA file [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI-QA-requirements).
  
 
 ##Currently approved projects (as of 10/26/2016):
