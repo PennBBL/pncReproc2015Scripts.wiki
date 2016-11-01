@@ -61,6 +61,23 @@ Resting state data is available in multiple networks, including JLF/OASIS, Gordo
 
 For further details, please consult the resting connectivity [processing wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD) and the resting connectivity [QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD:-sample-selection-for-n=1,601-cross-sectional-data-freeze).
 
+
+###N-back: in-scanner behavioral data, activation data, and networks
+
+The data from the fractal n-back task is available in multiple forms, including a) activation values from a GLM both as voxelwise maps and parcel-wise summaries; b) timeseries data from the glasser parcels both with and without task regression; and c) in-scanner behavioral data.   
+
+All n-back data can be found here: 
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/nback`
+
+For further details, please consult the [processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-fractal-nback-BOLD) and [QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-fractal-nback-BOLD:-sample-selection-for-n=1,601-cross-sectional-data-freeze) wikis:
+
+Note that for the n-back would apply the last level of inclusion/exclusion criteria based on in-scanner behavioral QA, as detailed in the sample assembly wiki [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data) (i.e., `nbackZerobackNrExclude`).
+
+Also, note that for most studies looking for behavioral associations with WM performance in this data, we reccommend using the signal detection measure dPrime across all levels of the task.   This is coded as `nbackBehAllDprime` in this file:
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/nback/n1601_nbackBehavior_from_20160207_dataRelease.csv`
+
 ###Diffusion tractography networks
 
 Documentation for these are still forthcoming.  Also, expect substantial re-processing of this data moving forward as we develop more integrated pipelines.  However, at present there are multiple edge measures available for the lausanne234 scale, including probabilistic streamlines, deterministic streamlines, and deterministic FA-weighted networks.  Graham Baum produced these, and will be adding to the documentation.  Note that additional scales and edge measures are also available and will be updated.   Diffusion networks and a QA file is here:
