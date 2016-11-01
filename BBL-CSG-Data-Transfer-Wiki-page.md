@@ -87,4 +87,14 @@ Faculty lead: Dani Bassett
 **Suggested subject-level exclusion criteria:** "low threshold normal"
 
 
+###2.  Novel methods of network annotation reveal sub-networks which support executive function
+
+Project lead: Andrew Murphy
+
+Faculty leads: Ted Satterthwaite & Dani Bassett
+
+**Data types for this project:** demographics, cognitive data, n-back networks, n-back activation data, n-back in-scanner behavioral performance
+**Suggested subject-level exclusion criteria:** "low threshold normal"
+
+
 
