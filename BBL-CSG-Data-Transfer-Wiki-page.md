@@ -37,9 +37,16 @@ The template can be found here:
 
 
 ###Cognitive data
+
 Nearly all projects have include this data.  
 
-[update w/ new factor scores pending]
+All cognitive data is here:
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/cnb`
+
+Note that this file (`n1601_cnb_domainScores_factorscores.csv`) includes both domain scores for specific cognitive tests as well as factor scores derived by Tyler Moore. Factor scores are described in [this paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4345134/)
+
+
 
 
 ###T1 image quality data
