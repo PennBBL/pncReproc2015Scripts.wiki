@@ -12,9 +12,9 @@ In order to generate our RAVENS maps we used the following:
 
 ### Scripts 
 
-The script to generate the RAVENS maps accepts a list of bblids and scanids and submits individual DRAMMS jobs to the qeue. Each individual DRAMMS calls looks like this:
+The script to generate the RAVENS maps accepts a list of bblids and scanids and submits individual DRAMMS jobs to the queue. Each individual DRAMMS calls looks like this:
 
-/data/joy/BBL/applications/dramms/bin/dramms -S $mprage -T $pncTemplate -D $defName -R $ravens -l 1,2,3 -L $segname
+    /data/joy/BBL/applications/dramms/bin/dramms -S $mprage -T $pncTemplate -D $defName -R $ravens -l 1,2,3 -L $segname
 
 For the following call each variable is defined as:
 
@@ -26,7 +26,32 @@ For the following call each variable is defined as:
 
 The script to generate the RAVENS maps can be found here: `https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/DRAMMS_CHEAD_QEUE.sh`
 
-
-
 ### Output 
-QA Process
+
+The pipeline outputs generates the following:
+
+Tissue specific RAVENS Maps:
++ `${bblid}_${scanid}_RAVENS_1.nii.gz` (CSF specific RAVENS Map)
++  `${bblid}_${scanid}_RAVENS_2.nii.gz` (GM specific RAVENS Map)
++  `${bblid}_${scanid}_RAVENS_3.nii.gz` (WM specific RAVENS Map)
+
+Deformation Field from template to subject space: `${bblid}_${scanid}_deformation_field.nii.gz` 
+
+Template in subject space: `${bblid}_${scanid}_templateInSubjectSpace.nii.gz`
+
+Mean GM values on cortical GM prior thresholded at 0.1: `${bblid}_${scanid}_MeanGM_CT_RAVENS2.txt`
+
+###Post Processing 
+
+We resampled the Ravens GM map to 2mm isotropic space using the following script. `https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/resample_RavensMaps_2mm.sh`
+
+The output of the pipeline has the suffix ` ${bblid}_${scanid}_RAVENS_2GM_2mm.nii.gz`
+
+###QA Process
+
+We flagged 44 subjects based on two categories:
+
+1. They failed the pipeline due to missing inputs (35 subjects)
+2. They were excluded due to being outliers in mean GM over GM CT as 2.5 SD away from the mean (9 subjects)
+
+This is the script used to do this: `https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n1601_GenerateQA_Ravens_meanCT.R`
