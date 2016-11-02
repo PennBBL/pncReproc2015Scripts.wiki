@@ -74,3 +74,5 @@ We flagged 44 subjects based on two categories:
 2. They were excluded due to being outliers in mean GM over GM CT as 2.5 SD away from the mean (9 subjects)
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
+
+This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/ravens/N1601_Ravens_QA.csv`
