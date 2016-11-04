@@ -26,7 +26,7 @@ Subject level call is here:
     logpath=/data/joy/BBL/projects/pncReproc2015/ravens/logs 
     inpath=/data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/
     outpath=/data/joy/BBL/studies/pnc/processedData/structural/ravens/
-    /data/joy/BBL/projects/pncReproc2015/ravens/ravens/DRAMMS_CHEAD_QEUE.sh $sublist $logpath $inpath $outpath
+    /data/joy/BBL/projects/pncReproc2015/ravens/DRAMMS_CHEAD_QEUE.sh $sublist $logpath $inpath $outpath
 
 
 Each individual DRAMMS calls looks like this:
