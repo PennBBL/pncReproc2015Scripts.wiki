@@ -15,6 +15,7 @@ In order to generate our RAVENS maps we used the following:
 The script to generate the RAVENS maps has the following inputs and submits individual DRAMMS jobs to the queue. 
 
 Inputs:
+
 1. List of bblids and scanids
 2. Path to the output log directory
 3. Root input path
