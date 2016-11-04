@@ -22,11 +22,11 @@ Inputs:
 
 Subject level call is here:
 
-    sublist=/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts_mv_20161007/ravens/N1601_Ravens_bblidScanid_201610.csv
-    logpath=/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts_mv_20161007/ravens/logs 
+    sublist=/data/joy/BBL/projects/pncReproc2015/ravens/N1601_Ravens_bblidScanid_201610.csv
+    logpath=/data/joy/BBL/projects/pncReproc2015/ravens/logs 
     inpath=/data/joy/BBL/studies/pnc/processedData/structural/antsCorticalThickness/
     outpath=/data/joy/BBL/studies/pnc/processedData/structural/ravens/
-    data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts_mv_20161007/ravens/DRAMMS_CHEAD_QEUE.sh $sublist $logpath $inpath $outpath
+    /data/joy/BBL/projects/pncReproc2015/ravens/ravens/DRAMMS_CHEAD_QEUE.sh $sublist $logpath $inpath $outpath
 
 
 Each individual DRAMMS calls looks like this:
