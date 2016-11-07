@@ -67,12 +67,14 @@ We resampled the Ravens GM map to 2mm isotropic space using the following [scrip
 
 The output of the pipeline has the suffix ` ${bblid}_${scanid}_RAVENS_2GM_2mm.nii.gz`
 
+Furthermore, we calculated the spatial correlation between the template in subject space and the extracted brain image for QA purposes. The link to the script is [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/Output_Ravens_MeanGM_CT.sh)
+
 ###QA Process
 
-We flagged 44 subjects based on two categories:
+We flagged 58 subjects based on two categories:
 
-1. They failed the pipeline due to missing inputs (35 subjects)
-2. They were excluded due to being outliers in mean GM over GM CT as 2.5 SD away from the mean (9 subjects)
+1. They were excluded due to being outliers in spatial correlation between template inn subject space and extracted brain image as defined by 2.5 SD below the mean (50 subjects)
+2. They were excluded due to being outliers in mean GM over GM CT as 2.5 SD away from the mean (10 subjects)
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
 
