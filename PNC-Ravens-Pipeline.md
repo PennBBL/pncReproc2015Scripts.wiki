@@ -80,8 +80,6 @@ This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master
 
 This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/ravens/N1601_Ravens_QA.csv`
 
-TS notes
-Would make QA it's own page
-Spatial corr:Would look at outliers on spatial correlation, and then a couple of non-outlier lower tail-- make sure those are ok, and if so, stop
-For ravens values: would see how many of these are alerady removed by "T1_exclude" flag-- prob most.  If not removed alreday, would look at ravens map and see if it is crazy; if not crazy, then ok.
---> hopefully this means you only have to look at 5-20 images.
+As an additional post-processing step. We inspected the 10 images flagged using the mean GM measure and the 3 images with a spatial correlation lower than 0.95. While there were some extracted brains that were bad, there were all flagged under the T1QA pipeline. 
+
+The post-processing code is located in this [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
