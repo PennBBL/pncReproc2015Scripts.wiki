@@ -9,7 +9,7 @@ The diffusion analysis includes two scripts:
 * Data is processed for both 32 and 64 direction sets. 
 * Folder structure and steps are mirrored for both direction sets. 
 
-**GO1_DTI_pipeline.sh**
+# **GO1_DTI_pipeline.sh**
 
 * Inputs for the DTI_pipeline script are raw images.
 * Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
@@ -57,41 +57,53 @@ _Note: the b=0 images are interspersed throughout each of the scans. There are s
 
 **The processes of this script are now complete.**
 
-**GO1_DTI_process.sh**
+# **GO1_DTI_process.sh**
 
-Final output of the DTI_process script is dtifit
+Final output of the DTI_process script is dtifit. 
 
-Step 1) Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
+**Step 1**
+Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
 
 flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat
 
-Step 2) Invert transform
+**Step 2**
+Invert transform
 
 convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat
 
-Step 3) Transform FMRIB58 FA to single subject space
+**Step 3**
+Transform FMRIB58 FA to single subject space
 
 flir -in $FMRIB58_mask.nii.gz -ref qa/*b0_mean.nii.gz -inter nearestneighbour -applyxfm -init $id_std_n_dwi_space.mat -out $id_dtistd_2_mask.nii.gz 
 
-Step 4) Run FSL EDDY for motion correction and eddy current correction 
+**Step 4**
+Run FSL EDDY for motion correction and eddy current correction 
 
 eddy --imain=$merged_64_direction_dit --mas=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy
 
-Step 5) Extract Motion Parameters from EDDY Corrected data
+**Step 5**
+Extract Motion Parameters from EDDY Corrected data
 
-Step 6) Rotate bvecs
+**Step 6**
+Rotate bvecs
 
 /home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters
 
-Step 7) Apply distortion correction 
+**Step 7**
+Apply distortion correction 
+
 - requires b0map data: *mag1_brain.nii, *rpsmapnii, *mask.nii
 - uses first dicom of the 35 direction data to apply the distortion correction 
 
-Step 8)Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
+**Step 8**
+Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
+
 - requires distortion corrected image, dtistd_2_mask, rotated bvecs, ovals, and eddy motion parameters 
 - output is dtifit 
 
-Step 9) Pull QA data
+**Step 9**
+Pull QA data
+
 -will print: clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
 
 Final data lives: /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit
