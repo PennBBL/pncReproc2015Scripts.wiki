@@ -10,6 +10,8 @@ It can be found:
 And the associated README is also found: 
     `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv` 
 
+There are 36 variables, each of which is listed below with a brief description in the order that it appears in the .csv
+
 ## Explanation of variables
 
 **For binary columns: 1=yes, 0=no**
