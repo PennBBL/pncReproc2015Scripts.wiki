@@ -64,42 +64,63 @@ Final output of the DTI_process script is dtifit.
 **Step 1**
 Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
 
-flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat
+    `flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat`
 
 **Step 2**
 Invert transform
 
-convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat
+    `convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat`
 
 **Step 3**
 Transform FMRIB58 FA to single subject space
 
-flir -in $FMRIB58_mask.nii.gz -ref qa/*b0_mean.nii.gz -inter nearestneighbour -applyxfm -init $id_std_n_dwi_space.mat -out $id_dtistd_2_mask.nii.gz 
+    `flirt -in $FMRIB58_mask.nii.gz -ref qa/*b0_mean.nii.gz -inter nearestneighbour -applyxfm -init $id_std_n_dwi_space.mat -out $id_dtistd_2_mask.nii.gz` 
 
 **Step 4**
 Run FSL EDDY for motion correction and eddy current correction 
 
-eddy --imain=$merged_64_direction_dit --mas=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy
+    `eddy --imain=$merged_64_direction_dit --mas=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy`
 
 **Step 5**
 Extract Motion Parameters from EDDY Corrected data
 
+    `cat $id"_eddy.eddy_parameters" | sed "s/  / /g" | cut  -d " " -f 1-6 > $id.6param.eddy_parameters`
+
 **Step 6**
 Rotate bvecs
 
-/home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters
+-uses Mark Elliott's ME_rotate_bvecs.sh 
+-requires EDDY to be run and uses the EDDY output to rotate bvecs
+
+    `/home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters`
 
 **Step 7**
 Apply distortion correction 
 
 - requires b0map data: *mag1_brain.nii, *rpsmapnii, *mask.nii
 - uses first dicom of the 35 direction data to apply the distortion correction 
+- uses Mark Elliott's dico_correct_v2.sh (/home/melliott/scripts/dico_corret_v2.sh)
+-flags used: 
+    -n: apply FUGUE correction
+    -k: keep intermediate files (default is OFF)
+    -f: FLIRT coregister the b0 map to the EPI using provided B0Map magnitude image
+
+`/home/melliott/scripts/dico_correct_v2.sh -n -k -f /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mag1_brain.nii* -e /data/joy/BBL/studies/pnc/rawData/$bblid/$sessionid/DTI_2x32_35/dicoms/*00.dcm $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico." /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*rpsmap.nii* /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mask.nii* $path/$bblid/$sessionid/DTI_64/eddy/$id"_eddy".nii.gz`
+
 
 **Step 8**
 Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
 
 - requires distortion corrected image, dtistd_2_mask, rotated bvecs, ovals, and eddy motion parameters 
 - output is dtifit 
+-flags used
+    -k: data input file
+    -o: Output base name
+    -m: Bet binary mask file
+    -r: b vectors file
+    -b: b values file
+
+    `logrun dtifit -k $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico_dico.nii" -o $path/$bblid/$sessionid/DTI_64/dtifit/"$id"_dti_eddy_rbvecs -m $path/$bblid/$sessionid/DTI_64/raw_merged_dti/$id"_dtistd_2.mask.nii.gz" -r $path/$bblid/$sessionid/DTI_64/corrected_b_files/$id"_dti_merged_rotated".bvec -b $path/$bblid/$sessionid/DTI_64/corrected_b_files/*.bval --cni=$path/$bblid/$sessionid/DTI_64/eddy/$id".6param.eddy_parameters"`
 
 **Step 9**
 Pull QA data
