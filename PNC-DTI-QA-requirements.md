@@ -22,9 +22,9 @@ There are 36 variables, each of which is listed below with a brief description i
 1. Tr36: TR value for the 36 direction DTI sequence
 1. raw_35: binary column if a subject has raw 35 direction data on CFN
 1. raw_36: binary column if a subject has raw 36 direction data on CFN
-1. DTI_ManualQA_Score_32: Manual QA score for DTI in 32 directions, 0=bad, 1=acceptable, 3=good
+1. DTI_ManualQA_Score_32: Manual QA score for DTI in 32 directions, 0=bad, 1=acceptable, 2=good
 1. final_32: binary column for if a subject has been processed in 32 directions
-1. DTI_ManualQA_Score_64: Manual QA score for DTI in 64 directions, 0=bad, 1=acceptable, 3=good
+1. DTI_ManualQA_Score_64: Manual QA score for DTI in 64 directions, 0=bad, 1=acceptable, 2=good
 1. final_64: binary column for if a subject has been processed in 64 directions
 1. b0: binary column is a subject has a usable b0 image
 1. dico: binary column if a subject has been dico corrected using the b0 image
