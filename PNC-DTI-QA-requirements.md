@@ -44,7 +44,9 @@ And the associated README is also found:
 1. tsnr_64
 1. maxiumum_intensity_outlier_64
 1. mean_intensity_outlier_64
+1. rel_mean_rms_motion_64
 1. tsnr_flag_64: binary indicating tsnr<6.47
 1. meanREL_flag_64: binary indicating meanREL>0.82
 1. outmean_flag_64: binary indicating outmean>866.9
 1. outmax_flag_64: binary indicating outmax>7041
+1. Notes
