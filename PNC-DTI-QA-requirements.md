@@ -1,12 +1,14 @@
-n1601_dti_checklist.csv
+## **DTI QA File and Column names**
 
-This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample.
+**File location and description**
+This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample. It can be found:
+    `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv`
+And the associated README is also found: 
+    `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv` 
 
 Explanation of variables: 
 
 For binary columns: 1=yes, 0=no
-
-t1Exclude: binary column from Adon’s T1 QA exclude column
 
 Tr35: TR value for the 35 direction DTI sequence
 
