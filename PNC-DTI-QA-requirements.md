@@ -1,15 +1,21 @@
 ## **DTI QA File and Column names**
 
 **File location and description**
-This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample. It can be found:
+
+This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample. 
+
+It can be found:
     `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv`
+
 And the associated README is also found: 
     `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv` 
 
-Explanation of variables: 
+## Explanation of variables
 
-For binary columns: 1=yes, 0=no
+**For binary columns: 1=yes, 0=no**
 
+1. Column 1: BBLID
+1. Column 2: Scanid
 Tr35: TR value for the 35 direction DTI sequence
 
 Tr36: TR value for the 36 direction DTI sequence
