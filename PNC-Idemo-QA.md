@@ -16,7 +16,8 @@ The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFree
 
 In summary, the total sample size was __n = 1304__ 
 Quality variables were aggregated by the [n-back quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/nbackQA2):
-`/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA2`
+`/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_idemo_AssembleQA.R`
+
 More extensive documentation for each specific inclusion criterion follows.
 
 #### Voxelwise coverage
