@@ -2,7 +2,7 @@
 ###Emotion Identification BOLD imaging data from the Philadelphia Neurodevelopmental Cohort
 
 ##Overview
-BOLD imaging data were acquired during the emotion identification task for subjects aged between 8 and 21 ([Wolf et al., 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4581844/); this task was based on the Penn Emotion Identification task described [here.](http://www.sciencedirect.com/science/article/pii/S0165027009006153). For the original application to imaging data including task design, please cite [this paper.](http://www.sciencedirect.com/science/article/pii/S0006899307026534).  Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
+BOLD imaging data were acquired during the emotion identification task for subjects aged between 8 and 21 ([Wolf et al., 2016])(https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4581844/); this task was based on the Penn Emotion Identification task described [here](http://www.sciencedirect.com/science/article/pii/S0165027009006153). For the original application to imaging data including task design, please cite [this paper](http://www.sciencedirect.com/science/article/pii/S0006899307026534).  Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
 
 The processing output directory for this pipeline is
 
