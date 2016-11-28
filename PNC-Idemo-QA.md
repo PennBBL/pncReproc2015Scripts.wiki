@@ -15,7 +15,7 @@ This is the path to the output QA: `/data/joy/BBL/studies/pnc/n1601_dataFreeze20
 The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
 
 In summary, the total sample size was __n = 1304__ 
-Quality variables were aggregated by the [n-back quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/n1601_idemo_AssembleQA.R):
+Quality variables were aggregated by the [a quality assessment integration script, modified from the n-back and located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/n1601_idemo_AssembleQA.R):
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_idemo_AssembleQA.R`
 
 More extensive documentation for each specific inclusion criterion follows.
