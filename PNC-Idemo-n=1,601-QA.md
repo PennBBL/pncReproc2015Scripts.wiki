@@ -20,6 +20,12 @@ Quality variables were aggregated by the [a quality assessment integration scrip
 
 More extensive documentation for each specific inclusion criterion follows.
 
+[@angelgar WOULD DETAIL INCLUSION NUMBERS HERE]
+
+[ALSO WOULD STATE HOW MANY EXTRA ARE REMOVED FOR VOXELWISE EXLCUSION]
+
+[nback is a good exaample
+
 #### Voxelwise coverage
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
