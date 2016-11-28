@@ -35,7 +35,7 @@ Contrasts obtained were as follows:
 * CoPE2 : AllEmo
 * CoPE3 : Happy
 * CoPE4 : Sad
-* CoPE5 : Angel
+* CoPE5 : Angry
 * CoPE6 : Fear
 * CoPE7 : Neutral
 * CoPE8 : Happy > Neutral
