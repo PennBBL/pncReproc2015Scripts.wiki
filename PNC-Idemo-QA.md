@@ -36,13 +36,17 @@ Subjects whose masks did not cover all inclusion points were then flagged for ex
 
 #### Mean activation
 
-Mean activation was assessed on the basis of activation differences between the _task_ conditions, computed within a data-driven group-level mask. Prior work has demonstrated that increased WM load during the n-back task reliably correlates with activation in executive systems, including the fronto-parietal and cingulo-opercular control networks ([Ragland et al., 2002](http://www.ncbi.nlm.nih.gov/pubmed/12146684)).
+Mean activation was assessed on the basis of activation differences, computed within a data-driven group-level mask of the task vs. baseline contrast.
 
 The single-subject contrasts corresponding to the _task_ were concatenated, and a [one-sample t-test](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/OneSampletTest_idemoMeanActivation.R) was performed to identify regions of consistent WM-related activation:
 
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/OneSampletTest_idemoMeanActivation.R`
 
-Next, the output t-statistic map was thresholded at a value of 10 and then binarised to produce a map of the cognitive control regions probed by the n-back task. Finally, the mean _task_ value within the cognitive-control mask was [computed](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/calculateMeanActivationinMask_idemo_n1601.R) for each subject.
+Next, the output t-statistic map was thresholded at a value of 10 and then binarised to produce a map of the mean task activation. This mask is located here
+
+`/data/joy/BBL/projects/pncReproc2015/idemo/QA/idemoTaskTstatThr10Mask.nii.gz`
+
+Finally, the mean _task_ value within this mask was [computed](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/calculateMeanActivationinMask_idemo_n1601.R) for each subject.
 
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_idemo_generateQAfiles.sh`
 
