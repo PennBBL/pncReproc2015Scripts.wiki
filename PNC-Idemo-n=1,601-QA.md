@@ -20,12 +20,26 @@ Quality variables were aggregated by the [a quality assessment integration scrip
 
 More extensive documentation for each specific inclusion criterion follows.
 
-[@angelgar WOULD DETAIL INCLUSION NUMBERS HERE]
+The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
 
-[ALSO WOULD STATE HOW MANY EXTRA ARE REMOVED FOR VOXELWISE EXLCUSION]
-
-[nback is a good exaample
-
+```
+n      FLAGS
+-----------------
+1304   [No flags]
+98    A
+69     B
+70      C
+75     D
+75     E
+8      BD
+10      BE
+50     DE
+3      BCD
+8      BDE
+17     CDE
+3      BCDE
+```
+In summary, the total sample size was __n = 1319__ with voxelwise exclusion applied and __n = 1359__ without applying voxelwise exclusion (criterion __B__).
 #### Voxelwise coverage
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
