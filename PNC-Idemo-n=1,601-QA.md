@@ -30,7 +30,7 @@ More extensive documentation for each specific inclusion criterion follows.
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_CoverageMask.nii.gz`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_coverageMask.nii.gz`
 
 For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/calculateCoverageUsingInclusionPoints.R):
 
