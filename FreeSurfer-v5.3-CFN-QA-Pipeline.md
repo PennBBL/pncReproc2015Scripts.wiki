@@ -115,10 +115,7 @@ All output from the QA pipeline:
 **Requires:**  
  * subject list in the form of a text file (slist) (list of bblid/datexscanid)  
 Example:  
-    100031/20100918x3818  
-    100050/20130810x8309  
-    100056/20101023x4008  
-    100088/20120514x6853  
+    bblid/datexscanid    
 
  * Full path to directory for output csv's to be output to  
     `export output_dir=/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3`  
