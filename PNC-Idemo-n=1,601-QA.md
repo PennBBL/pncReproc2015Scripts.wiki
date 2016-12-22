@@ -2,7 +2,7 @@
 
 We flagged 297 subjects based on five categories:
 
-* __A.__ n-back data not acquired (We acquired 1503)
+* __A.__ idemo data not acquired (We acquired 1503)
 * __B.__ Voxelwise coverage (>0 inclusion points not covered)
 * __C.__ Mean activation (+/- 2SD in an _a posteriori_ map of the executive network, combined with qualitative visual inspection)
 * __D.__ Maximum relative RMS displacement (> 6 mm framewise)
