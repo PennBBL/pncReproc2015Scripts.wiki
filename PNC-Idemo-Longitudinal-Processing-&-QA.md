@@ -19,7 +19,10 @@ Voxelwise signal change metrics were complemented using region of interest-based
 
 For each parcellation, the mean estimates of signal change were computed in each parcel. ROI-wise quantification of image derivatives was computed using the XCP Engine's `roiquant` module. All quantification was completed in the subject's functional space; the `roiquant` module deployed ANTs transformation scripts to move structural-space parcellations (such as JLF-derived labels) and template-space parcellations (such as the multimodal Glasser parcellation) into functional space. As part of the quantification procedure, a check was performed to ensure that at least 50 percent of each (functional-space) region of interest contained brain tissue; regions of interest that failed to meet this criterion were assigned NA values for all signal change measures. This coercion to NA was applied for a total 2 subjects.
 
-At last all the roi values were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingIdemo/scripts/generateIdemoROIValues.R)
+At last all the roi values and QA values are located here:
+`/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessingLongitudinalVals/dataRelease`
+
+were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/IDEMO_2416/idemo/goReprocessingLongitudinalVals/processing/n2416_idemo815_generateROIvals.R)
 
 ###QA Process
 
