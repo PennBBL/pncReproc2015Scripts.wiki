@@ -22,7 +22,7 @@ For each parcellation, the mean estimates of signal change were computed in each
 At last all the roi values and QA values are located here:
 `/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessingLongitudinalVals/dataRelease`
 
-were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/IDEMO_2416/idemo/goReprocessingLongitudinalVals/processing/n2416_idemo815_generateROIvals.R)
+were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/processing/n2416_idemo815_generateROIvals.R)
 
 ###QA Process
 
