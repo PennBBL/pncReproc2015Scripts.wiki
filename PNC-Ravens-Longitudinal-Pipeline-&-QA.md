@@ -25,4 +25,5 @@ As an additional post-processing step. We inspected the 5 images flagged using t
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
 
-This is the path to the output QA: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/ravens/n815_Ravens_QA.csv`
+This is the path to the output QA: 
+`/data/joy/BBL/projects/pncReproc2015/ravens/n2416_analysis/n815_ravensQA.csv`
