@@ -45,15 +45,19 @@ The data dictionary for this is here:
 
 ### 2) Structural imaging exclude ("t1Exclude") 
 
- For nearly all studies, participants with unusable T1 images should not be included in the analysis, as the T1 image is used for registration, etc.   (The only exception to this is diffusion studies where the DTITK registration is used that does not go through the T1 image.)  The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).
+ For nearly all studies, participants with unusable T1 images should not be included in the analysis, as the T1 image is used for registration, etc.   (The only exception to this is diffusion studies where the DTITK registration is used that does not go through the T1 image.)  
 
-In the data repository directory, this data is here-- would use the global "t1Exclude" column:
+The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).  Freesurfer-specifc QA is also quite extensive, and described [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline.  
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData.csv` 
+Note that we now (as of Jan 2017) have TWO different global T1 QA codes.  Both reflect manual QA of the raw T1 image. For everything EXCEPT freesurfer, use  `t1Exclude`. for Freesurfer, use `fsFinalExclude`.
+
+All data is currently here:
+
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv
 
 And a data dictionary for that QA file is here:
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary.txt`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/t1QADataDictionary_v2.txt`
 
 
 ### 3) Modality-specific exclusions
@@ -101,7 +105,9 @@ In general, most studies will need to apply each of the three criterion. In clos
 
 ## Contributions
 
-Danielle Bassett consulted regarding network analyses and the 
+_If you use this data for a poster or paper, please check with your BBL liaison re: author lists before distributing_
+
+Danielle Bassett consulted regarding network analyses 
 
 Graham Baum processed diffusion tractography data
 
@@ -127,9 +133,9 @@ David Roalf developed DTI pipeline, supervised DTI processing, and conducted DTI
 
 Adon Rosen processed & QA'd regional structural measures, multi-atlas labels, B0 maps, all CBF/ASL data, and gray matter density maps
 
-Kosha Ruparel assisted with data organization and operations management
+Kosha Ruparel lead data organization and management
 
-Petra Rupert processed & QA'd DTI data and probabilistic tractography data
+Petra Rupert processed & QA'd scalar DTI data and probabilistic tractography data
 
 Ted Satterthwaite supervised all image processing, QA, and documentation efforts
 
