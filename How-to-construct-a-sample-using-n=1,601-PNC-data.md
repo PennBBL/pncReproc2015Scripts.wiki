@@ -1,3 +1,5 @@
+## **PLEASE NOTE: WE ARE UPDATING THIS DATA AND PATHS ARE CHANGING. TALK TO TED AND DO NOT USE BLINDLY TILL THIS MESSAGE IS TAKEN DOWN**
+
 ##Overview
 
 The goal of this page is to provide a guide to how to construct a sample for an imaging project which uses the n=1,601 PNC dataset.  This wiki will be expanded over time, and no doubt will not cover all use cases.   However, it should be emphasized that historically in the PNC this has caused a good amount of confusion, created extra work, and indeed can harm reproducibility of results.  I have tried to outline this concisely here, but please follow up with questions (to Ted).
