@@ -1,5 +1,3 @@
-## **PLEASE NOTE: WE ARE UPDATING THIS DATA AND PATHS ARE CHANGING. TALK TO TED AND DO NOT USE BLINDLY TILL THIS MESSAGE IS TAKEN DOWN**
-
 ##Overview
 
 The goal of this page is to provide a guide to how to construct a sample for an imaging project which uses the n=1,601 PNC dataset.  This wiki will be expanded over time, and no doubt will not cover all use cases.   However, it should be emphasized that historically in the PNC this has caused a good amount of confusion, created extra work, and indeed can harm reproducibility of results.  I have tried to outline this concisely here, but please follow up with questions (to Ted).
@@ -10,9 +8,9 @@ For all PNC imaging projects, there usually 2-4 general exclusion criteria that 
 
 ### 1) Subject level exclusion 
 
-For each project, one should usually apply a subject level exclusion criteria, which removes participants with known medical conditions, etc.  Note, for some projects-- such as those focused on data quality, or medical co-morbidity, you may choose not to use one of these criteria.  However, the vast majority of projects will use one of  two common subject-level exclusion criteria described below:
+For each project, one should usually apply a subject level exclusion criteria, which removes participants with known medical conditions, etc.  Note, for some projects-- such as those focused on data quality, or medical co-morbidity, you may choose not to use one of these criteria.  However, the vast majority of projects will use one of  three common subject-level exclusion criteria described below:
 
-a) _Low threshold normal, or “LTN”_.  This is used for _normative studies of brain development_, and stands for “low threshold for being considered normal.”  This criteria excludes participants for the following criteria that approximate many developmental studies which do not include detailed psychiatric assessments.  It should be emphasized that psychiatric assessment criteria are **NOT** considered in the LTN sample, as that would reduce the sample size by 60-70% due to the very high lifetime prevalence of conditions and the high sensitivity (but lower specificity) of clinical screening instruments used.  Thus, one should avoid calling the LTN participants "normal", "healthy", or "typically developing"-- many have a lifetime history of an anxiety disorder, mood disorder, or sub-threshold psychotic symptoms. For a truly squeaky clean ("typically developing") sample, one would need the "TD" label from the clinical data, and is not recommended for most studies except as a sensitivity analysis.
+a) _Low threshold normal, or “LTN”_.  This is used for _normative studies of brain development_, and stands for “low threshold for being considered normal.”  This criteria excludes participants for the following criteria that approximate many developmental studies which do not include detailed psychiatric assessments.  It should be emphasized that psychiatric assessment criteria are **NOT** considered in the LTN sample, as that would reduce the sample size by 60-70% due to the very high lifetime prevalence of conditions and the high sensitivity (but lower specificity) of clinical screening instruments used.  Thus, one should avoid calling the LTN participants "normal", "healthy", or "typically developing"-- many have a lifetime history of an anxiety disorder, mood disorder, or sub-threshold psychotic symptoms. For a truly squeaky clean ("typically developing") sample, one would need the "squeakyCleanExclude" label, below
 
 Subjects only receive an LTN exclude if they have any of the following:
 
@@ -32,11 +30,17 @@ ii) Incidentally-encountered abnormalities of brain structure
 
 Thus, note that "health exclude" allows for a broader set of subjects, and does not exclude those who are most psychiatrically ill and receiving treatment. 
 
-These criteria are represented at present (10/26/2016):
+c) _squeakyCleanExclude_ .   This category excludes all subjects with any screening diagnosis as found by the GOASSESS clinical screening instrument.  Note that this is NOT a commonly used criteria except for sensitivity analysis, and in general we would prefer to not have studies use this without a strong rationale; would discuss with your BBL liaison.
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/health/healthexclude_ltn.csv` 
+These criteria have been updated as of Jan 2017 and are now here:
 
-With column headers "healthExclude" and "ltnExclude".
+/data/joy/BBL/studies/pnc/n1601_dataFreezeDec2016/health/n1601_health_20161214.csv
+
+With column headers "healthExclude", "ltnExclude", and "squeakycleanExclude"
+
+The data dictionary for this is here:
+
+/data/joy/BBL/studies/pnc/n1601_dataFreezeDec2016/health//health_dictionary.txt
 
 
 ### 2) Structural imaging exclude ("t1Exclude") 
