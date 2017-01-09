@@ -49,9 +49,9 @@ The data dictionary for this is here:
 
  For nearly all studies, participants with unusable T1 images should not be included in the analysis, as the T1 image is used for registration, etc.   (The only exception to this is diffusion studies where the DTITK registration is used that does not go through the T1 image.)  
 
-The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).  Freesurfer-specifc QA is also quite extensive, and described [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline.  
+The T1 QA process for the n=1601 is extensively documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N1601-QA-Results).  Freesurfer-specifc QA is also quite extensive, and described [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline).   
 
-Note that we now (as of Jan 2017) have TWO different global T1 QA codes.  Both reflect manual QA of the raw T1 image. For everything EXCEPT freesurfer, use  `t1Exclude`. for Freesurfer, use `fsFinalExclude`.
+Note that we now (as of Jan 2017) have TWO different global T1 QA codes.  Both reflect manual QA of the raw T1 image. For everything EXCEPT freesurfer, use  `t1Exclude`.  For Freesurfer, use `fsFinalExclude`.
 
 All data is currently here:
 
@@ -78,7 +78,7 @@ b) _Voxelwise data._  For analyses of voxelwise data, an different code called  
 
 c) _Network data_  For analyses of networks, one can use the “[modality]Exclude" criterion, but **be aware** that you will need to evaluate coverage within your network of choice.  In the current XCP processing for BOLD timeseries, the mean timeseries value within the node is calculated without regard for whether the values are zero. 
 
-**Note**: that networks which use the FS parcellation (i.e., laussane) should ideally apply an additional criterion for FS post-processing QA that evalutated the quality each reconstruction.  This process is detailed extensively [here.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline). However at present all flagged recons are being manually evaluated-- look for this to be finalized by thanksgiving 2016.
+**Note**: that networks which use the FS parcellation (i.e., Laussane) should apply the fsFinalExclude value from the t1Qa to ensure that only valid FS reconstructions were used. Otherwise would used the t1Exclude flag as above if not using Freesurfer.
 
 
 ### 4) Behavioral data exclusion
