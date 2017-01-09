@@ -52,7 +52,10 @@ Previously before Oct 2016 GO1 implementation:
 * noutliers.lat.thickness.rois_outlier- 96  
 * failed_freesurfer- 4  
 
-Current, after Oct 2016 GO1 implementation:
+Current, after Oct 2016 GO1 implementation:  
+
+[@megq please update-- these numbers only reflect auto-flag, not excluded after manual review].
+
 * meanthickness_outlier- 124   
 * totalarea_outlier- 109   
 * SubCortGrayVol_outlier- 107  
