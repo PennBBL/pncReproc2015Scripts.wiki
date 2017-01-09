@@ -109,7 +109,7 @@ In general, most studies will need to apply each of the three criterion. In clos
 
 _If you use this data for a poster or paper, please check with your BBL liaison re: author lists before distributing_
 
-Danielle Bassett consulted regarding network analyses 
+Dani Bassett consulted on network approach
 
 Graham Baum processed diffusion tractography data
 
@@ -117,9 +117,7 @@ Monica Calkins led the clinical assessment of the PNC
 
 Rastko Ciric led pipeline development, and processed resting state data, ANTSCT data, and n-back data
 
-Phil Cook consulted regarding ANTsCT pipeline, template construction, the JLF implementation of multi-atlas labelling, and probabalistic tractography
-
-Christos Davatzikos consulted regarding RAVENS maps
+Phil Cook consulted regarding ANTsCT pipeline, template construction,  & the JLF implementation of multi-atlas labelling
 
 Angel Garica de La Garza processed & QA'd RAVENS maps and emotion identification task
 
