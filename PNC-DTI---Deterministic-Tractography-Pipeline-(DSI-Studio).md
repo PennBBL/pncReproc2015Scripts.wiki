@@ -25,19 +25,31 @@ For every subject, the pipeline currently generates 24 structural brain networks
 - Mean FA across streamlines connecting a node pair
 - Mean ADC across streamlines connecting a node pair
 
-
 After downloading a local version of this repository, you will want to add this line to your .bash_profile, which should include the full path to your local directory containing downloaded scripts:
 
 `# pncReproc Scripts (DTI)`
 
 `PATH=${PATH}:~/pncReproc2015Scripts/diffusion/deterministic_20161201`
 
+
+# SUBMITTING JOBS TO CHEAD
+
+The wrapper script **Submit_pncReproc_deterministic_DTI.sh** runs through a provided subject list to define subject-specific variables. To process n1601 DTI data, I defined a sample where all subjects passed FreeSurfer QA (`fsFinalExclude==0` in `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv`), had a full 64-direction DTI sequence acquired (`final_64==1` in `/data/joy/BBL/projects/pncReproc2015/DTI_QA/DTI_QA_10_22.csv`), and had distortion-corrected DWI data (`dico==1` in `/data/joy/BBL/projects/pncReproc2015/DTI_QA/DTI_QA_10_22.csv`). 
+
+The resulting subject list included 1333 subjects, and was formatted in "bblid_scanid_date" format:
+
+`/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/baumDti_FsFinalExclude_final64_dico_sublist_n1333.txt`
+
+
+The wrapper **Submit_pncReproc_deterministic_DTI.sh** defines input/output directories, and writes out a subject-specific processing script which is submitted as a qsub job. The name of this script should contain some general details about the deterministic tractography parameters:
+
+`/data/joy/BBL/studies/pnc/processedData/diffusion/deterministic_20161201/${bblid}/"${dateid}"x"${scanid}"/logfiles/PNC_DTI_deterministic_tractography_"${bblid}"_"${dateid}"x"${scanid}"_wholeBrain_1mill_10_400mm.sh`
+
+This shell script contains the subject-specific command for **pncReproc_run_deterministic_tractography**, which is described in detail below.
+
 # **INPUT**
 
-- Subject list (bblid_scanid_date format)
-`/data/joy/BBL/projects/pncBaumDti/subject_lists/n1398_go1_full_64_dti_subjList.txt`
-
-- Roalf DTI data (distortion-corrected DWI)
+- Roalf DTI data (64-direction DTI image corrected for eddy currents, motion, and field distortions)
 `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/${bblid}/"${dateid}"x"${scanid}"/DTI_64/dico_corrected/"${bblid}"_"${dateid}"x"${scanid}"_dico_dico.nii.gz`
 
 - DTI acquisition parameters (bvecs, bvals, acqparams, index_64)
