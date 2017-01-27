@@ -74,3 +74,45 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_idemo_generateQAfiles.sh`
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_Calculate_MaxRMS.R`
+
+
+# Longitudinal QA Process
+
+The longitudinal data was QA'ed using the pipeline described here. [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-n=1,601-QA)
+
+We flagged 97 subjects based on five categories:
+
+* __A.__ idemo data not acquired (We acquired 805)
+* __B.__ Voxelwise coverage (>0 inclusion points not covered)
+* __C.__ Mean activation (+/- 2SD in an _a posteriori_ map of the executive network, combined with qualitative visual inspection)
+* __D.__ Maximum relative RMS displacement (> 6 mm framewise)
+* __E.__ Mean relative RMS displacement (> 0.5 mm framewise)
+
+This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/QA/n815_idemo_AssembleQA.R) used to do this. 
+
+This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessingLongitudinalVals/dataRelease/n815_idemo_FinalQA.csv`
+
+The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
+
+More extensive documentation for each specific inclusion criterion can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-n=1,601-QA)
+
+The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
+
+```
+n      FLAGS
+-----------------
+718   [No flags]
+10    A
+40     B
+38      C
+13     D
+10     E
+2      BD
+2      BE
+6     DE
+1      BCD
+2      BDE
+4     CDE
+1      BCDE
+```
+In summary, the total sample size was __n = 718__ with voxelwise exclusion applied and __n = 754__ without applying voxelwise exclusion (criterion __B__).
