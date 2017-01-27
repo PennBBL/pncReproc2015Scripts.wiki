@@ -7,7 +7,7 @@ This file has information on DTI processing that has been completed on CFN in 32
 It can be found:
     `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv`
 
-## Explanation of variables
+
 {| class="wikitable"
 ! variable
 ! variable definition
