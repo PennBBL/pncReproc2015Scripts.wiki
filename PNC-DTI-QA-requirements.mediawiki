@@ -1,11 +1,5 @@
-## **DTI QA File and Column names**
-
-**File location and description**
-
-This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample. 
-
-It can be found:
-    `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv`
+==QA File Location and Description of Variables==
+'''CFN Cluster Location:/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv'''
 
 
 {| class="wikitable"
