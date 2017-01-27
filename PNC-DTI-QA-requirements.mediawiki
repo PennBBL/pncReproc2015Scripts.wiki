@@ -1,0 +1,122 @@
+## **DTI QA File and Column names**
+
+**File location and description**
+
+This file has information on DTI processing that has been completed on CFN in 32 and 64 directions for the 1601 GO1 sample. 
+
+It can be found:
+    `/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv`
+
+## Explanation of variables
+{| class="wikitable"
+! variable
+! variable definition
+|-
+| dti64Exclude
+| DTI 64 dir QA exclude (Excludes if  DTI acquistion was unmatched for TR/Interslice spacing/nvolumes, dti64ManualQAScore>0, dti64Tsnr>6.47). This uses the manual approach in Roalf 2016 and the derived TSNR metric determined in Roalf 2016.
+|-
+| dti32Exclude
+| DTI 32 dir QA exclude (Excludes if  DTI acquistion was unmatched for TR/Interslice spacing/nvolumes, dti32ManualQAScore>0, dti64Tsnr>7.14).
+|-
+| dtiAcquired
+| Binary variable indicating if DTI data was acquired
+|-
+| dtiSeries35Acquired
+| Binary variable indicating if DTI first series of 32 direction data was acquired
+|-
+| dtiSeries35MatchedXnat
+| Binary variable indicating if DTI 35 series was matched in XNAT based on protocol
+|-
+| dtiSeries35TrXnat
+| TR (in msec) for 35 series
+|-
+| dtiSeries35nVolumesXnat
+| Number of Volumes acquired for 35 series
+|-
+| dtiSeries35InterSliceSpacingXnat
+| Inter slice spacing for DTI 35 serires
+|-
+| dtiSeries35ProtocolValidationStatus
+| Binary variabe indicating if protocol definition was adhered to for 35 series (dtiSeries35nVolumesXnat=35 , dtiSeries35TrXnat=8100, dtiSeries35InterSliceSpacingXnat=2)
+|-
+| dtiSeries36Acquired
+| Binary variable indicating if DTI second series of 32 direction data was acquired for participant
+|-
+| dtiSeries36MatchedXnat
+| Binary variable indicating if DTI 36 series was matched in XNAT based on protocol
+|-
+| dtiSeries36nVolumesXnat
+| Number of Volumes acquired for 36 series
+|-
+| dtiSeries36TrXnat
+| TR (in msec) for 36 series
+|-
+| dtiSeries36InterSliceSpacingXnat
+| Inter slice spacing for DTI 36 serires
+|-
+| dtiSeries36ProtocolValidationStatus
+| Binary variabe indicating if protocol definition was adhered to for 36 series (dtiSeries36nVolumesXnat=36 , dtiSeries36TrXnat=8100, dtiSeries36InterSliceSpacingXnat=2)
+|-
+| dti32ProtocolValidationStatus
+| Binary variabe indicating if protocol definition was adhered to for 32 direction (dtiSeries35ProtocolValidationStatus or dtiSeries36ProtocolValidationStatus=1)
+|-
+| dti64ProtocolValidationStatus
+| Binary variabe indicating if protocol definition was adhered to for 64 direction(dtiSeries35ProtocolValidationStatus and dtiSeries36ProtocolValidationStatus=1)
+|-
+| dtiSeries64MB2AcquiredXnat
+| Binary variable indiciating if Multiband DTI 64 dir  was acquired
+|-
+| dtiSeries64MB2TrXnat
+| TR (in msec) for Multiband DTI 64 dir
+|-
+| dtiSeries64MB2nVolumesXnat
+| Number of Volumes  for Multiband DTI 64 dir
+|-
+| dti32QAManualScore
+| 
+|-
+| dti64QAManualScore
+| Expert visual Assessment of Data Quality and Artifacts in DTI as per Roalf2016 (0 is Poor 1 Is Good and 2 is Excellent)
+|-
+| dti64Bedpost
+| DT Bedpost Pipeline run for 64dir
+|-
+| dti64Xcp
+| DTI XCP Pipeline run for 64dir
+|-
+| dti64Clipcount
+| Clipcount for 64 dir
+|-
+| dti64Tsnr
+| Mean Temporal SNR for 64 dir
+|-
+| dti64MaxIntensityOutlier
+| Maximum Intensity Outlier for 64dir
+|-
+| dti64MeanIntensityOutlier
+| Mean Intensity Outlier for 64dir
+|-
+| dti64MeanRelRMS
+| Mean Relative Motion for 7 b=0 volumes in 64 dir
+|-
+| dti32Clipcount
+| Clipcount for 32 dir
+|-
+| dti32Tsnr
+| Mean Temporal SNR for 32 dir
+|-
+| dti32MaxIntensityOutlier
+| Maximum Intensity Outlier for 32dir
+|-
+| dti32MeanIntensityOutlier
+| Mean Intensity Outlier for 32dir
+|-
+| dti32MeanRelRMS
+| Mean Relative Motion  for 7 b=0 volumes in 32 dir
+|-
+| dti32TsnrExclude
+| Need to ask the threshold Megan
+|-
+| dti64TsnrInclude
+| Tsnr>6.47 as per Roalf 2016
+|}
