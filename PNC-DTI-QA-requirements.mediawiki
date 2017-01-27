@@ -1,5 +1,5 @@
 ==QA File Location and Description of Variables==
-'''CFN Cluster Location:/data/joy/BBL/projects/pncReproc/DTI_QA/DTI_QA_10_22.csv'''
+'''CFN Cluster Location:/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/dti/n1601_dti_QA_20170126.csv'''
 
 
 {| class="wikitable"
