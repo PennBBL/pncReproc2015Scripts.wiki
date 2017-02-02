@@ -4,7 +4,7 @@
 
 **General Overview of DTI image processing:** Briefly, DTI data were merged into a single series (64 direction processing) and QA procedures were run. The skull was removed by generating a brain mask for each subject by registering a binary mask of a standard image (FMRIB58_FA) to each subject’s brain using FLIRT (Smith, 2002). When necessary, manual adjustments were made to this mask. Next, eddy currents and movement were estimated and corrected using FSL’s eddy tool (Woolrich et al., 2001).  This tool simultaneously models the effects of diffusion eddy current and head movement on DTI images in order to reduce the amount of resampling. The intended use for eddy is with high-direction, high b-value data that encompass the whole sphere, but it can be used for more common DTI data.  Next, the diffusion gradient vectors were rotated to adjust for motion using the 6-parameter motion output generated from eddy (Smith, 2002). Then, the field map was estimated and distortion correction was applied to the DTI data using FSL’s FUGUE (Satterthwaite et al., 2014). Finally, the diffusion tensor was modeled and metrics (FA, MD, RD, AD) were estimated at each voxel using FSL’s DTIFIT. 
 
-**CfN DTI processing script:**  
+**CfN DTI preprocessing script:**  
 The current PNC DTI preprocessing pipeline is designed to process both 32 direction and 64 direction data. It is configured to work on the CfN computing cluster. Preprocessing including QA is completed using this script: 
 
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
