@@ -14,7 +14,8 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 8. Distortion Correction using B0 image.
 9. Tensor Estimation using FSL's DTIFIT
 
-CfN DTI processing script:  [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/diffusion/rupertRoalf/GO1_DTI_pipeline.sh)
+**CfN DTI processing script:**  
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/diffusion/rupertRoalf/GO1_DTI_pipeline.sh)
 
 
 ** AFGR: Need links to github repo and also path to where these cn be found on chead **
