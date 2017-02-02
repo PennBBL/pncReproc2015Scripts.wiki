@@ -1,4 +1,4 @@
-**This page gives an overview of the DTI pipeline.**
+### Preprocessing of diffusion weighted imaging data### 
 
 The diffusion analysis includes two scripts: 
 
