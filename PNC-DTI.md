@@ -1,11 +1,13 @@
 # Preprocessing of diffusion weighted imaging data in the PNC
 
-**General Overview:** Diffusion weighted imaging (DWI) scans were obtained using a twice-refocused spin-echo (TRSE) single-shot EPI sequence (TR=8100 msec, TE=82 mesc, FOV=240mm2/240mm2; Matrix= RL: 128/AP:128/Slices:70, in-plane resolution (x & y) 1.875mm2; slice thickness=2 mm, gap=0; FlipAngle=90o/180 o /180o, volumes=71, GRAPPA factor =3, bandwidth=2170 Hz/pixel, PE direction=AP). The sequence employs a four-lobed diffusion encoding gradient scheme combined with a 90-180-180 spin-echo sequence designed to minimize eddy-current artifacts (Reese et al., 2003). Two separate 32 direction acquisition sequences were acquired. The first (dti35) included 32 b = 1000 s/mm2 and 3 b=0 images, the second (dti36) included b = 1000 s/mm2 and 4 b=0 images. Thus, when the two sequences are combined this results in a 64 diffusion-weighted directions with b = 1000 s/mm2 and 7 interspersed scans where b = 0 s/mm2. Total Scan time was approximately 11 minutes. The imaging volume was prescribed in axial orientation covering the entire cerebrum with the topmost slice just superior to the apex of the brain. Diffusion Tensor Imaging (DTI) preprocessing included the use of the field map sequence (B0). Peer-reviewed reference for these procedures is included in [Roalf et al., (2016).](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
+**General Overview of DTI acquistion:** Diffusion weighted imaging (DWI) scans were obtained using a twice-refocused spin-echo (TRSE) single-shot EPI sequence (TR=8100 msec, TE=82 mesc, FOV=240mm2/240mm2; Matrix= RL: 128/AP:128/Slices:70, in-plane resolution (x & y) 1.875mm2; slice thickness=2 mm, gap=0; FlipAngle=90o/180 o /180o, volumes=71, GRAPPA factor =3, bandwidth=2170 Hz/pixel, PE direction=AP). The sequence employs a four-lobed diffusion encoding gradient scheme combined with a 90-180-180 spin-echo sequence designed to minimize eddy-current artifacts (Reese et al., 2003). Two separate 32 direction acquisition sequences were acquired. The first (dti35) included 32 b = 1000 s/mm2 and 3 b=0 images, the second (dti36) included b = 1000 s/mm2 and 4 b=0 images. Thus, when the two sequences are combined this results in a 64 diffusion-weighted directions with b = 1000 s/mm2 and 7 interspersed scans where b = 0 s/mm2. Total Scan time was approximately 11 minutes. The imaging volume was prescribed in axial orientation covering the entire cerebrum with the topmost slice just superior to the apex of the brain. Diffusion Tensor Imaging (DTI) preprocessing included the use of the field map sequence (B0). Peer-reviewed reference for these procedures is included in [Roalf et al., (2016).](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
 
 **CfN DTI processing script:**  
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 The current PNC DTI preprocessing pipeline is designed to process both 32 direction and 64 direction data. It is configured to work on the CfN computing cluster. 
+
+General Overview of DTI image processing: Briefly, DTI data were merged into a single series (64 direction processing) and QA procedures were run. The skull was removed by generating a brain mask for each subject by registering a binary mask of a standard image (FMRIB58_FA) to each subject’s brain using FLIRT (Smith, 2002). When necessary, manual adjustments were made to this mask. Next, eddy currents and movement were estimated and corrected using FSL’s eddy tool (Woolrich et al., 2001).  This tool simultaneously models the effects of diffusion eddy current and head movement on DTI images in order to reduce the amount of resampling. The intended use for eddy is with high-direction, high b-value data that encompass the whole sphere, but it can be used for more common DTI data.  Next, the diffusion gradient vectors were rotated to adjust for motion using the 6-parameter motion output generated from eddy (Smith, 2002). Then, the field map was estimated and distortion correction was applied to the DTI data using FSL’s FUGUE (Satterthwaite et al., 2014). Finally, the diffusion tensor was modeled and metrics (FA, MD, RD, AD) were estimated at each voxel using FSL’s DTIFIT. 
 
 **Steps included in preprocessing:**
 
@@ -19,15 +21,7 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 8. Distortion Correction using B0 image.
 9. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
-
-
-
-
-
-
-
-
-# **GO1_DTI_pipeline.sh**
+Details of each of these steps are documented below. 
 
 * Inputs for the DTI_pipeline script are raw images. ** Where can these be found **
 * Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
