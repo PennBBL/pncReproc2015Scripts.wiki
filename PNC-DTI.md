@@ -127,6 +127,8 @@ Rotate bvecs
 **Step 7**
 Apply distortion correction 
 
+The creation of the field maps (e.g. rps map) is documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps). The application of the rps map is performed by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh) which has a brief write up which can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#2-apply-b0-maps-to-functional-and-perfusion-acquisitions).
+
 - requires b0map data: *mag1_brain.nii, *rpsmapnii, *mask.nii
 - uses first dicom of the 35 direction data to apply the distortion correction 
 - uses Mark Elliott's dico_correct_v2.sh (/home/melliott/scripts/dico_corret_v2.sh)
