@@ -20,7 +20,7 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 5. Motion and eddy current correction using FSL's [eddy tool.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy)
 6. Extraction of detailed motion parameters.
 7. Rotation of diffusion encoding direction file (bvecs).
-8. Distortion Correction using B0 image.
+8. Distortion Correction using B0 image using FSL's [FUGUE.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE)
 9. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
 Details of each of these steps are documented below. 
