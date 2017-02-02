@@ -7,7 +7,7 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 1. Conversion of DICOMS to NIFTI file format
 2. Concatenation of the two 32 direction DWI series.
 3. Automated Quality Assurance (QA).
-4. Creation of brain mask using FSL's [FMRIB58 FA template].(http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FMRIB58_FA)
+4. Creation of brain mask using FSL's [FMRIB58 FA template.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FMRIB58_FA)
 5. Motion and eddy current correction using FSL's eddy tool.
 6. Extraction of detailed motion parameters.
 7. Rotation of diffusion encoding direction file (bvecs).
