@@ -8,11 +8,11 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 2. Concatenation of the two 32 direction DWI series.
 3. Automated Quality Assurance (QA).
 4. Creation of brain mask using FSL's [FMRIB58 FA template.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FMRIB58_FA)
-5. Motion and eddy current correction using FSL's eddy tool.
+5. Motion and eddy current correction using FSL's [eddy tool.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy)
 6. Extraction of detailed motion parameters.
 7. Rotation of diffusion encoding direction file (bvecs).
 8. Distortion Correction using B0 image.
-9. Tensor Estimation using FSL's DTIFIT
+9. Tensor Estimation using FSL's [DTIFIT.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
 **CfN DTI processing script:**  
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/diffusion/rupertRoalf/GO1_DTI_pipeline.sh)
