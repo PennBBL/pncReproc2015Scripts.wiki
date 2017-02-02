@@ -6,11 +6,13 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 
 1. Conversion of DICOMS to NIFTI file format
 2. Concatenation of the two 32 direction DWI series.
-3. Initial quality assurance
-4. 
-
-
-
+3. Automated Quality Assurance (QA).
+4. Creation of brain mask using FSL's FMRIB58 FA template.
+5. Motion and eddy current correction using FSL's eddy tool.
+6. Extraction of detailed motion parameters.
+7. Rotation of diffusion encoding direction file (bvecs).
+8. Distortion Correction using B0 image.
+9. Tensor Estimation using FSL's DTIFIT
 
 1. GO1_DTI_pipeline.sh.
 1. GO1_DTI_process.sh.
@@ -18,7 +20,6 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 ** AFGR: Need links to github repo and also path to where these cn be found on chead **
 
 * These scripts are designed to work on the CFN Cluster on PNC data. 
-* Data is processed for both 32 and 64 direction sets. 
 * Folder structure and steps are mirrored for both direction sets. 
 
 # **GO1_DTI_pipeline.sh**
