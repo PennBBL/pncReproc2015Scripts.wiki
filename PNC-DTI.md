@@ -14,11 +14,9 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 8. Distortion Correction using B0 image.
 9. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
-**CfN DTI processing script:**  
+                       **CfN DTI processing script:**  
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
-
-** AFGR: Need links to github repo and also path to where these cn be found on chead **
 
 * These scripts are designed to work on the CFN Cluster on PNC data. 
 * Folder structure and steps are mirrored for both direction sets. 
