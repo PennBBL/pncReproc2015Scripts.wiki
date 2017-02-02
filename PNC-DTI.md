@@ -12,7 +12,7 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 6. Extraction of detailed motion parameters.
 7. Rotation of diffusion encoding direction file (bvecs).
 8. Distortion Correction using B0 image.
-9. Tensor Estimation using FSL's [DTIFIT.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
+9. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
 **CfN DTI processing script:**  
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/diffusion/rupertRoalf/GO1_DTI_pipeline.sh)
