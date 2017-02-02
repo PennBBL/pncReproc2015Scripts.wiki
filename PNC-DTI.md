@@ -15,7 +15,7 @@ The current PNC DTI preprocessing pipeline performs is designed to process both 
 9. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
 **CfN DTI processing script:**  
-[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/master/diffusion/rupertRoalf/GO1_DTI_pipeline.sh)
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 
 ** AFGR: Need links to github repo and also path to where these cn be found on chead **
