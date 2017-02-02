@@ -1,8 +1,16 @@
-# Preprocessing of diffusion weighted imaging data
+# Preprocessing of diffusion weighted imaging data in the PNC
 
-**General Overview:** DTI scans were obtained using a twice-refocused spin-echo (TRSE) single-shot EPI sequence (TR=8100 msec, TE=82 mesc, FOV=240mm2/240mm2; Matrix= RL: 128/AP:128/Slices:70, in-plane resolution (x & y) 1.875mm2; slice thickness=2 mm, gap=0; FlipAngle=90o/180 o /180o, volumes=71, GRAPPA factor =3, bandwidth=2170 Hz/pixel, PE direction=AP). The sequence employs a four-lobed diffusion encoding gradient scheme combined with a 90-180-180 spin-echo sequence designed to minimize eddy-current artifacts (Reese et al., 2003). Two separate 32 direction acquisition sequences were acquired. The first (dti35) included 32 b = 1000 s/mm2 and 3 b=0 images, the second (dti36) included b = 1000 s/mm2 and 4 b=0 images. Thus, when the two sequences are combined this results in a 64 diffusion-weighted directions with b = 1000 s/mm2 and 7 interspersed scans where b = 0 s/mm2. Total Scan time was approximately 11 minutes. The imaging volume was prescribed in axial orientation covering the entire cerebrum with the topmost slice just superior to the apex of the brain. Diffusion Tensor Imaging (DTI) preprocessing included the use of the field map sequence (B0). Peer-reviewed reference for these procedures is included in Roalf et al., (2016)
+**General Overview:** Diffusion weighted imaging (DWI) scans were obtained using a twice-refocused spin-echo (TRSE) single-shot EPI sequence (TR=8100 msec, TE=82 mesc, FOV=240mm2/240mm2; Matrix= RL: 128/AP:128/Slices:70, in-plane resolution (x & y) 1.875mm2; slice thickness=2 mm, gap=0; FlipAngle=90o/180 o /180o, volumes=71, GRAPPA factor =3, bandwidth=2170 Hz/pixel, PE direction=AP). The sequence employs a four-lobed diffusion encoding gradient scheme combined with a 90-180-180 spin-echo sequence designed to minimize eddy-current artifacts (Reese et al., 2003). Two separate 32 direction acquisition sequences were acquired. The first (dti35) included 32 b = 1000 s/mm2 and 3 b=0 images, the second (dti36) included b = 1000 s/mm2 and 4 b=0 images. Thus, when the two sequences are combined this results in a 64 diffusion-weighted directions with b = 1000 s/mm2 and 7 interspersed scans where b = 0 s/mm2. Total Scan time was approximately 11 minutes. The imaging volume was prescribed in axial orientation covering the entire cerebrum with the topmost slice just superior to the apex of the brain. Diffusion Tensor Imaging (DTI) preprocessing included the use of the field map sequence (B0). Peer-reviewed reference for these procedures is included in .
 
-The diffusion analysis includes two scripts: 
+The current PNC DTI preprocessing pipeline performs is designed to process both 32 direction and 64 direction data. Steps in this process include:
+
+1. Conversion of DICOMS to NIFTI file format
+2. Concatenation of the two 32 direction DWI series.
+3. Initial quality assurance
+4. 
+
+
+
 
 1. GO1_DTI_pipeline.sh.
 1. GO1_DTI_process.sh.
@@ -27,8 +35,6 @@ The diffusion analysis includes two scripts:
 **Creating output directories:**
 
 * Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
-
-_Note: the b=0 images are interspersed throughout each of the scans. There are seven total, three of which are included in the 35 series and four are included in the 36 series._
 
 ** AFGR: Where can output directories be found, might want to change the header of this as you don't discuss directory creation
 
