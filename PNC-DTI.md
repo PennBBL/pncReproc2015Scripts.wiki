@@ -25,26 +25,27 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 
 Details of each of these steps are documented below. 
 
-* Inputs for the DTI_pipeline script are raw images. ** Where can these be found **
+* Inputs for the DTI_pipeline script are raw images
+    /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_35
+    /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_36
 * Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
 
 **Getting set up:**
 
-* Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed.
+* Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed. Due to the large number of subjects, this was split up into 9 subsets. 
 
-** AFGR: Can you point to where this is on chead, or give an example of what the csv looks like?
+    /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
 
 **Creating output directories:**
 
 * Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
 
-** AFGR: Where can output directories be found, might want to change the header of this as you don't discuss directory creation
+    /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
+    /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
 
 **Creating images to be processed**:
 
-* This script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
-
-** AFGR: What script?
+* This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
 
 **64 directions**
 
@@ -52,16 +53,30 @@ Details of each of these steps are documented below.
   
   `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36`
 
-** AFGR: is this script in the github repo? If so can you provide a link to it. Also What is the output, where can it be found, and where can the raw series be found. Might be best to provide a little bit more insight to the provided flags. See the (this)[https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Image-segmentation-with-multi-atlas-labeling#bbl-jlf-execution-scripts] wiki for reference
+* Inputs are raw dicoms as listed above for the DTI_pipeline script inputs 
+
+* Output is the merged 64 direction nifti and is located in the following folder: 
+
+   `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti/
 
 **32 directions**
 * Standard mricron ([Chris Rorden](http://www.cabiatl.com/mricro/mricron/dcm2nii.html)) conversion is used with the following calls:
 
   `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms` 
 
-** AFGR: This might be to much of a pitabut could you expand on the flags used for this?
+Flags explanation: 
 
-* All files are then converted to .nii.gz using the following command: **??What is meant by all?? All 32 or All 32 and 64**
+-g: gzip output 
+-p: protocol in filename
+-d: date in filename
+-e: Events (series/acq) in filename
+-i: ID in filename
+-v: convert every image in directory
+-f: source filename
+-r: reorient image to nearest orthogonal 
+-o: Output directory used
+
+* All 32 and 64 direction data are then converted from .nii to .nii.gz using the following command:
   
   `/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms`
 
@@ -70,10 +85,13 @@ Details of each of these steps are documented below.
 * Details on theh QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
  
 * Input to the QA script is the NIFTI (.nii.gz) file generated above and the associated bvals and bvecs.
-  
-  `/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file`
 
-** AFGR: Can you point to where the input images can be found on chead?
+Input .nii.gz and bvals and bvecs are located for 64 and 32 direction respectively: 
+  `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti`
+  `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32/raw_dti`
+
+Call command is: 
+  `/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file`
 
 * Upon completion of QA, the subject ID is added to joblist that will be the input for the process script. 
   
@@ -93,8 +111,7 @@ Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 D
     `flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat`
 
 **Step 2**
-Invert transform
-** AFGR: Not sure what you mean by invert? Did you mean inverse?
+Inverse transform
     `convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat`
 
 **Step 3**
@@ -105,9 +122,17 @@ Transform FMRIB58 FA to single subject space
 **Step 4**
 Run FSL EDDY for motion correction and eddy current correction 
 
-    `eddy --imain=$merged_64_direction_dit --mas=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy`
+    `eddy --imain=$merged_64_direction_dit --mask=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy`
 
-** AFGR: Can you expand on the flags provided for this?
+Flags explanation: 
+
+--imain: File containing all the images to estimate distortions for 
+--mask: Mask to indicate brain
+--acqp: File containing the acquisition parameters
+--index: File containing indices for all volumes in --imain into --acqp
+--bvecs: File containing the b-vectors for all volumes in --imain
+--bvals: File containing the b-values for all volumes in --imain
+--out: Basename for output
 
 **Step 5**
 Extract Motion Parameters from EDDY Corrected data
@@ -139,13 +164,12 @@ The creation of the field maps (e.g. rps map) is documented [here](https://githu
 
 `/home/melliott/scripts/dico_correct_v2.sh -n -k -f /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mag1_brain.nii* -e /data/joy/BBL/studies/pnc/rawData/$bblid/$sessionid/DTI_2x32_35/dicoms/*00.dcm $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico." /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*rpsmap.nii* /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mask.nii* $path/$bblid/$sessionid/DTI_64/eddy/$id"_eddy".nii.gz`
 
-** AFGR: Code blocks are nice here, I really appreciate that. You can also reference the previously created (dico wiki)[https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico]
 
 **Step 8**
 Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
 
-- requires distortion corrected image, dtistd_2_mask, rotated bvecs, ovals, and eddy motion parameters 
-- output is dtifit 
+- requires distortion corrected image, dtistd_2_mask, rotated bvecs, bvals, and eddy motion parameters 
+- output is dtifit (more info on dtifit can be found: http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#DTIFIT)
 -flags used
     -k: data input file
     -o: Output base name
@@ -154,8 +178,6 @@ Estimate tensor with confound regressors and with rotated b-vectors file distort
     -b: b values file
 
     `logrun dtifit -k $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico_dico.nii" -o $path/$bblid/$sessionid/DTI_64/dtifit/"$id"_dti_eddy_rbvecs -m $path/$bblid/$sessionid/DTI_64/raw_merged_dti/$id"_dtistd_2.mask.nii.gz" -r $path/$bblid/$sessionid/DTI_64/corrected_b_files/$id"_dti_merged_rotated".bvec -b $path/$bblid/$sessionid/DTI_64/corrected_b_files/*.bval --cni=$path/$bblid/$sessionid/DTI_64/eddy/$id".6param.eddy_parameters"`
-
-**AFGR: Can you expand on all of the flags provided, expecially where the data can be found? Also can you expand on what dtifit is? I'm really not sure what it is, is there a paper or anything you can reference for it?
 
 **Step 9**
 Pull QA data
