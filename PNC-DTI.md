@@ -147,7 +147,7 @@ Rotate bvecs
 
     `/home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters`
 
-** AFGR: Again does melliot's script live on the github repo, and can you provide a link to it if it does? Also can you expand on the inputs?
+** AFGR: Again does melliot's script live on the github repo, and can you provide a link to it if it does? 
 
 **Step 7**
 Apply distortion correction 
@@ -182,8 +182,8 @@ Estimate tensor with confound regressors and with rotated b-vectors file distort
 **Step 9**
 Pull QA data
 
--will print: clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
-
-** AFGR: How is the data pulled?
+-Takes values from QA file originated in the pipeline script and will extracts: clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
+-Output .csv file lives: data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_32/qa/$id_quality.csv
+data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_64/qa/$id_quality.csv
 
 Final data lives: /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit
