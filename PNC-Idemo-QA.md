@@ -96,23 +96,24 @@ The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFree
 
 More extensive documentation for each specific inclusion criterion can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-n=1,601-QA)
 
-The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
+The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria. The first number represents 1601 and the second is the breakdown for the rest of the longitudinal sample. 
 
 ```
 n      FLAGS
 -----------------
-718   [No flags]
-10    A
-40     B
-38      C
-13     D
-10     E
-2      BD
-2      BE
-6     DE
-1      BCD
-2      BDE
-4     CDE
-1      BCDE
+1304 + 718 = 2016   [No flags]
+98 + 10 = 108   A
+69 + 40 = 109   B
+70 + 38 = 108    C
+75 + 13 = 88    D
+75 + 10 = 85    E
+8 + 2 = 10     BD
+10 + 2 = 12     BE
+50 + 6 = 56    DE
+3 + 1 = 4     BCD
+8 + 2 = 10     BDE
+17 + 4 = 21    CDE
+3 + 1 =4     BCDE
+
 ```
-In summary, the total sample size was __n = 718__ with voxelwise exclusion applied and __n = 754__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total sample size was __n = 2016__ with voxelwise exclusion applied and __n = 1359 + 754 = 2016__ without applying voxelwise exclusion (criterion __B__).
