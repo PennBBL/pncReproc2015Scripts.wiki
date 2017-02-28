@@ -80,7 +80,7 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 The longitudinal data was QA'ed using the pipeline described here. [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-n=1,601-QA)
 
-We flagged 97 subjects based on five categories:
+We flagged 297 in 1601 sample and extra 97 subjects based on five categories:
 
 * __A.__ idemo data not acquired (We acquired 805)
 * __B.__ Voxelwise coverage (>0 inclusion points not covered)
