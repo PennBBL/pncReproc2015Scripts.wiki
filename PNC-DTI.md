@@ -16,7 +16,7 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 **Steps included in preprocessing:**
 
 1. Conversion of DICOMS to NIFTI file format using [Chris Rorden's dcm2nii.] (http://www.nitrc.org/plugins/mwiki/index.php/dcm2nii:MainPage)
-2. Concatenation of the two 32 direction DWI series.
+2. Concatenation of the two 32 direction DWI series. (64 direction data only)
 3. Automated Quality Assurance (QA).
 4. Creation of brain mask using FSL's [FMRIB58 FA template.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FMRIB58_FA)
 5. Motion and eddy current correction using FSL's [eddy tool.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy)
