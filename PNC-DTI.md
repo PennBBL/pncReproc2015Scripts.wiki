@@ -27,21 +27,24 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 
 Details of each of these steps are documented below. 
 
-* Inputs for the DTI_pipeline script are raw images
-    /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_35
-    /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_36
+** Input to the DTI_pipeline script is raw DICOM images:
+    
+    Examples:
+    /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_35/*.dcm
+    /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_36/*.dcm
+
 * Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
 
 **Getting set up:**
 
-* Input to this script is a .csv file that includes IDs (bblid_scanidxdate) for subjects that need to be processed. Due to the large number of subjects, this was split up into 9 subsets. 
+* Input to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate") 
 
-    /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
+Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
 
 **Creating output directories:**
 
-* Separate output directories are created for 32 and 64 direction data. The 32 direction processing uses the first DWI  series collected ('35 series'). The 64 direction processing merges the 35 and 36 series together (for a total of 71 total images). 
-
+* Separate output directories are created for 32 and 64 direction data. 
+    Examples:
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
 
