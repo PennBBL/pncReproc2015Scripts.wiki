@@ -27,28 +27,26 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 
 Details of each of these steps are documented below. 
 
-** Input to the DTI_pipeline script is raw DICOM images:
+**Preamble**
+
+* Input file to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate") 
+
+Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
+
+** Actual input data to the DTI_pipeline script is raw DICOM images:
     
     Examples:
     /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_35/*.dcm
     /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_36/*.dcm
 
-* Output will be converted and concatenated NIFTI file (.nii). QA metric text file(s) will be created. 
-
-**Getting set up:**
-
-* Input to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate") 
-
-Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
-
-**Creating output directories:**
+**Output directories:**
 
 * Separate output directories are created for 32 and 64 direction data. 
     Examples:
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
 
-**Creating images to be processed**:
+2. Conversion of DICOMS to NIFTI file format
 
 * This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
 
