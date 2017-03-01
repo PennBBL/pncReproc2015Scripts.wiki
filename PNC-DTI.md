@@ -55,15 +55,15 @@ Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/fi
 
 * Mark Elliott's sequence2nifti.sh script is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:  
  
-     Examples:
      Call:
      /home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $input_dicoms_1 $input_dicoms_2
   
-* Inputs are raw dicoms as listed above for the DTI_pipeline script inputs 
+* Inputs are the raw DICOMS from input folder 1 and input folder 2 
 
-* Output is the merged 64 direction nifti and is located in the following folder: 
+* Output is the merged 64 direction nifti and is located raw_merged_folder for each subject 
 
-   `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti/
+    Example:
+    `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti/
 
 **32 directions**
 * Standard mricron ([Chris Rorden](http://www.cabiatl.com/mricro/mricron/dcm2nii.html)) conversion is used with the following calls:
