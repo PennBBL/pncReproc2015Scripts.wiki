@@ -49,13 +49,14 @@ Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/fi
 
 **1. Conversion of DICOMS to NIFTI file format**
 
-* This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
+* This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction data.
 
 **64 directions**
 
-* sequence2nifti.sh is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:  
+* Mark Elliott's sequence2nifti.sh script is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:  
+ 
+ `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $input_dicoms_1 $input_dicoms_2`
   
-  `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $raw_35 $raw_36`
 
 * Inputs are raw dicoms as listed above for the DTI_pipeline script inputs 
 
