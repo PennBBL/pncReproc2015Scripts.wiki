@@ -77,12 +77,19 @@ Flag explanation:
 -p: protocol in filename
 
 -d: date in filename
+
 -e: Events (series/acq) in filename
+
 -i: ID in filename
+
 -v: convert every image in directory
+
 -f: source filename
+
 -r: reorient image to nearest orthogonal 
+
 -o: Output directory used
+
 
 * All 32 and 64 direction data are then converted from .nii to .nii.gz using the following command:
   
