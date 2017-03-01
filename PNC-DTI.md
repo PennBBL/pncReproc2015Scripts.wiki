@@ -68,9 +68,9 @@ Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/fi
 **32 directions**
 * Standard mricron ([Chris Rorden](http://www.cabiatl.com/mricro/mricron/dcm2nii.html)) conversion is used with the following calls:
 
-  `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $raw_35_dicoms` 
+  `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $input_folder` 
 
-Flags explanation: 
+Flag explanation: 
 
 -g: gzip output 
 -p: protocol in filename
