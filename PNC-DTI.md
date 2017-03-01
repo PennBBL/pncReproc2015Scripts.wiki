@@ -91,9 +91,9 @@ Flag explanation:
 -o: Output directory used
 
 
-* All 32 and 64 direction data are then converted from .nii to .nii.gz using the following command:
+All 32 and 64 direction data are then converted from .nii to .nii.gz using the following command:
   
-   /share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $raw_dicoms
+   /share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $nifti_output_from_conversion
 
 **Quality Assurance (QA)**
 
