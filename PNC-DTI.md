@@ -72,8 +72,10 @@ Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/fi
 
 Flag explanation: 
 
--g: gzip output 
+-g: gzip output
+
 -p: protocol in filename
+
 -d: date in filename
 -e: Events (series/acq) in filename
 -i: ID in filename
