@@ -55,9 +55,9 @@ Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/fi
 
 * Mark Elliott's sequence2nifti.sh script is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:  
  
- `/home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $input_dicoms_1 $input_dicoms_2`
+     Call:
+     /home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $input_dicoms_1 $input_dicoms_2
   
-
 * Inputs are raw dicoms as listed above for the DTI_pipeline script inputs 
 
 * Output is the merged 64 direction nifti and is located in the following folder: 
