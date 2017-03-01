@@ -46,7 +46,8 @@ Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/fi
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
 
-2. Conversion of DICOMS to NIFTI file format
+
+**1. Conversion of DICOMS to NIFTI file format**
 
 * This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction sets.
 
