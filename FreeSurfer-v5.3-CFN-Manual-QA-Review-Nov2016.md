@@ -24,7 +24,7 @@ In late October/November 2016 after running the FreeSurfer v5.3 CFN QA pipeline 
 
 # Manual QA Review Output:
 
-Out of the --- total scans flagged for manual review, --- were ultimately excluded from analysis after manual review, and --- were therefore included in analyses. 
+Out of the --- total scans flagged for manual review, --- were ultimately excluded from analysis after manual review, and --- were included in analyses. The manual review resulted therefore in going from --% of the sample being excluded, to --% of the sample being excluded, gaining us a total of --- more scans to be included in analyses. 
 
 * meanthickness_outlier-    
 * totalarea_outlier-    
