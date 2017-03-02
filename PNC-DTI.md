@@ -7,10 +7,13 @@
 The same steps except for concatenation are followed for 32 direction DTI data.
 
 **CfN DTI preprocessing script:**  
-The current PNC DTI preprocessing pipeline is designed to process both 32 direction and 64 direction data. It is configured to work on the CfN computing cluster. Preprocessing including QA is completed using this script: 
+The current PNC DTI preprocessing pipeline is designed to process both 32 direction and 64 direction data. It is configured to work on the CfN computing cluster. Preprocessing including QA is completed using this scripts: 
 
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
+
+*Note only GO1_DTI_pipeline.sh needs to be run as GO1_DTI_process.sh is called by GO1_DTI_pipeline.sh
 
 **Steps included in preprocessing:**
 
@@ -27,7 +30,11 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 
 Details of each of these steps are documented below. 
 
-#**DWI Preamble script**
+#**Preparation of DWI data and Quality Assurace**
+
+The following script runs Steps 1-4 above:
+
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 * Input file to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate")  
 
