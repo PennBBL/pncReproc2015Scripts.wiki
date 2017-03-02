@@ -30,8 +30,8 @@ Details of each of these steps are documented below.
 
 * Input file to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate")
      
-    Example: 
-    /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
+    Example:  
+    /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv  
 
 ** Actual input data to the DTI_pipeline script is raw DICOM images:
     
