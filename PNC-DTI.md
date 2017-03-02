@@ -135,7 +135,7 @@ Example
 
 **Step 4 Grid submission for batch processing**
 
-*As the QA script completes each subject ID is sequentially added to the $joblist that will submitted for processing. See Step 4.
+* As the QA script completes each subject ID is sequentially added to the $joblist that will submitted for processing. See Step 4.
 
 The following grid submission command is used to start the preprocessing script for each subject in the $joblist
 
