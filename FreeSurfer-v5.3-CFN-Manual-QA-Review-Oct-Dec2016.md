@@ -14,12 +14,12 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
 2) Each rater was assigned about 145 scans (out of the 436 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
 
-  *` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
+  ` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
 
 3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: ---) which are .html files that can be opened to examine FreeSurfer output images for quality. This was done using the following script:
 
   * HOW DO I MAKE A SNAPSHOT
-  * Note: When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows on your computer, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.
+  * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows on your computer, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.
  
 
 4) The .html files for each FreeSurfer scan were output by this script into directories specific to each rater.
@@ -44,25 +44,19 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
 
 
-  4.  
+  4. Review each image panel assessing the following things: 
+     * Check that all lobes are present, especially the ventral part of the temporal lobe
+     * Check that labels positions are not different from the general case 
+         ** Example of poor labeling:  
 
-* Download the script fsqc.sh: enigma.ini.usc.edu/wp-content/uploads/CORTEX/fsqc.sh
+
   ** Note: FreeSurfer and its utilities need to be in your path or this script will not run properly. You can type tksurfer on the command line to make sure it is available.
-
 The script fsqc.sh will create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels. To run the script, first source FreeSurfer’s environment variable $SUBJECTS_DIR to point to your subjects directory. 
 
-It will also create a website called index.html so that you can easily view the images. You can open the index.html file in any browserIf you are in a Linux environment you should be able to just type on the command line:
-#while in the output fsqcdir output folder
-firefox index.html  
 
 These are examples of successful reconstructions:
 
-Make sure to:
-•	Check that all lobes are present, especially the ventral part of the temporal lobe
-•	Check that labels positions are not different from the general case
-Here is an example of a poor labeling:
-
-5) Raters used the aforementioned steps to review the assigned FreeSurfer images and coded them one of the following manual QA ratings:
+5) After raters completed the aforementioned steps to review the assigned FreeSurfer images, they coded them one of the following manual QA ratings:
  
   * 0 = FreeSurfer data should be excluded from analysis
   * 1 = FreeSurfer data should be included in analysis  
@@ -70,7 +64,7 @@ Here is an example of a poor labeling:
 
 # Manual QA Review Output:
 
-Out of the --- total scans flagged for manual review, --- were ultimately excluded from analysis after manual review, and --- were included in analyses. The manual review resulted therefore in going from --% of the sample being excluded, to --% of the sample being excluded, gaining us a total of --- more scans to be included in analyses. 
+Out of the 436 total scans flagged for manual review, --- were ultimately excluded from analysis after manual review, and --- were included in analyses. The manual review resulted therefore in going from --% of the sample being excluded, to --% of the sample being excluded, gaining us a total of --- more scans to be included in analyses. 
 
 * meanthickness_outlier-    
 * totalarea_outlier-    
