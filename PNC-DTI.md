@@ -141,14 +141,13 @@ The following grid submission command is used to start the preprocessing script 
 
 ```
 Example:
-qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist`
+qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist
 ```
-
-** AFGR: Can you provide a link to this script on the github repo?
-
 **The processes of this script are now complete.**
 
 # **GO1_DTI_process.sh**
+
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 Final output of the DTI_process script is dtifit. 
 
