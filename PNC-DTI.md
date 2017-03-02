@@ -35,7 +35,7 @@ Details of each of these steps are documented below.
     /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
     ```
 
-** Actual input data to the DTI_pipeline script is raw DICOM images:  
+** Actual input data to the DTI_pipeline script is raw DICOM images:
     ```
     Examples:
     /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_35/*.dcm
