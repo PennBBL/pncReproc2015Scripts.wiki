@@ -18,7 +18,40 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
 3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: ---) which are .html files that can be opened to examine FreeSurfer output images for quality. This was done using the following script:
 
-  * HOW DO I MAKE A SNAPSHOT
+  ` /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/GetSnapshotsQaManualReview.sh`
+
+   * This script does the following steps:
+
+     1. Sets up the appropriate FreeSurfer environment variables  
+
+    export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"   
+    export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"   
+    export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/"   
+
+     2. Makes variables with the subject list for each rater  
+ 
+    slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"  
+    slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"  
+    slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"  
+
+     3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
+
+    #Loops through the subject list for that rater  
+    for i in `cat $slist_PV`; do  
+
+    #Create a variable with gets the bblid and datexscanid for each subject iteration  
+    bblid=`echo $i | cut -d "/" -f 1`;  
+    datexscanid=`echo $i | cut -d "/" -f 2`;  
+
+    #create a variable that gets the subject specific (bblid specific) subjects dir for that subject  
+    export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/"$bblid  
+
+    #run the script to output a snapshot html file in each rater's directory, each firefox file will be named with the bblid and datexscanid  
+    echo "$QA_TOOLS/recon_checker -s $datexscanid -snaps-out "/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PV_snapshots/"$bblid"_"$datexscanid".html" -snaps-only -snaps-overwrite"  
+
+    done
+
+
   * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows on your computer, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.
  
 
