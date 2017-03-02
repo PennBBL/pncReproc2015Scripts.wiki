@@ -33,15 +33,16 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
 ###The External Surface Method:
 
-  * 1. To view a snapshot file, cd into the directory that contains the .html snapshot file.
-  * 2. Type in the command line the following (example snapshot used here):
+  1. To view a snapshot file, cd into the directory that contains the .html snapshot file.
+  2. Type in the command line the following (example snapshot used here):  
+
        ` firefox 99991_*x6217.html & `
 
-  * 3. This will bring up a web page in Firefox that is titled "Subject Index". Click the link with the subject ID of the subject you wish to view the snapshots for. You will then see a page that looks like this:
+  3. This will bring up a web page in Firefox that is titled "Subject Index". Click the link with the subject ID of the subject you wish to view the snapshots for. You will then see a page that looks like this:
 
 
 
-  * 4.  
+  4.  
 
 * Download the script fsqc.sh: enigma.ini.usc.edu/wp-content/uploads/CORTEX/fsqc.sh
   ** Note: FreeSurfer and its utilities need to be in your path or this script will not run properly. You can type tksurfer on the command line to make sure it is available.
