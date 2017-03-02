@@ -6,6 +6,8 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
 
 **Note:** in October 2016 it was decided that the automatic QA for GO should be based on GO1 metrics (mean and SD) for the outlier flags. Previously, the entire sample was used to calculate standard deviation cut offs for each region, and then applied to that same entire sample. Now, the sample is subset to only GO1 1601 subjects (from /data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv), then those subjects who were rated manually (from the manual assessment of structural image quality [see: Adon Rosen's project] data: /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv) as a 0 (bad data) were excluded. The SD cut offs for each region, laterality, and cnr/snr were then calculated based on this clean GO1 subset, and applied to the whole data set. The old script to run outlier flags was /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R and the final output is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv. You will see the wiki updated to reflect new paths and steps below
 
+**Update:** in late October/November 2016 after the QA scripts detailed below were run, 3 manual raters were assigned to go over the FreeSurfer outputs that were flagged by ---- but not -----. This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running an automated QA pipeline (the one detailed below). The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. For more detail on this process please see the wiki in this same repository entitled "FreeSurfer v5.3 CFN Manual QA Review Nov2016".
+
 # Scripts Overview:
 
 * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
@@ -52,9 +54,7 @@ Previously before Oct 2016 GO1 implementation:
 * noutliers.lat.thickness.rois_outlier- 96  
 * failed_freesurfer- 4  
 
-Current, after Oct 2016 GO1 implementation:  
-
-[@megq please update-- these numbers only reflect auto-flag, not excluded after manual review].
+After Oct 2016 GO1 implementation (using GO1 to calculate SD cut-offs) but before post-automatic QA manual review:  
 
 * meanthickness_outlier- 124   
 * totalarea_outlier- 109   
@@ -67,7 +67,20 @@ Current, after Oct 2016 GO1 implementation:
 * noutliers.lat.thickness.rois_outlier- 96   
 * failed_freesurfer- 4 
 
-If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on QA.  
+Current, after Nov 2016 GO1 implementation (using GO1 to calculate SD cut-offs) and post-automatic QA manual review:  
+
+* meanthickness_outlier-    
+* totalarea_outlier-    
+* SubCortGrayVol_outlier-   
+* CortexVol_outlier-  
+* CorticalWhiteMatterVol_outlier-   
+* cnr_outlier-  
+* snr_outlier-   
+* noutliers.thickness.rois_outlier-  
+* noutliers.lat.thickness.rois_outlier-   
+* failed_freesurfer- 4 
+
+If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on automatic QA. Three raters then reviewed all scans that were flagged for --- but not ---- and determined if these scans should be ultimately included or excluded in analyses. (See wiki "FreeSurfer v5.3 CFN Manual QA Review Nov2016" for more detail).  
 
 All output from the QA pipeline:  
  * Aseg stats 
