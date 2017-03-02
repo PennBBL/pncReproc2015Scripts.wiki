@@ -115,9 +115,9 @@ Example:
 
 * Details on the QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775) and on this [wiki page.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data)
  
-* Input to the QA script is the NIFTI (.nii.gz) file generated above and the associated bvals and bvecs.
+* Input to the QA script is the NIFTI (.nii.gz) file generated above and the associated b-Values file (bvals) and  b-Vectors (bvecs) file.
 
-Input .nii.gz and bvals and bvecs are located for 64 and 32 direction respectively: 
+Input NIFTI and bvals and bvecs are located in the following folders for 64 and 32 direction data: 
 
 ```
 Examples:
@@ -125,8 +125,12 @@ Examples:
 /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32/raw_dti
 ```
 
-Call command is: 
-  `/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file`
+The following command runs the QA procedure:
+
+```
+Example
+/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file
+```
 
 * Upon completion of QA, the subject ID is added to joblist that will be the input for the process script. 
   
