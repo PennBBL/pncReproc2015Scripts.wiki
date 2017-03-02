@@ -4,7 +4,7 @@
 
 In late October/November 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the FreeSurfer outputs that were flagged by ---- but not -----. This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline which excluded about ----% of the sample. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
-# Manual Review QA Overview:
+# Manual Review QA Steps:
 
 1) FreeSurfer scans to be manually rated were identified based on the following criteria:
 
