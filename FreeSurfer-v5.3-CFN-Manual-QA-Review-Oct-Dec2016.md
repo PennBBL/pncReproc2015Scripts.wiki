@@ -36,9 +36,8 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
      3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
 
-`    #Loops through the subject list for that rater  `
+`    #Loops through the subject list for that rater  `  
     `for i in `cat $slist_PV`; do  `
-
     `#Create a variable with gets the bblid and datexscanid for each subject iteration  `
     `bblid=`echo $i | cut -d "/" -f 1`;  `
     `datexscanid=`echo $i | cut -d "/" -f 2`;  `
