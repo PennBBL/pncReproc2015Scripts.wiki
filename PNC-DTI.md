@@ -35,7 +35,7 @@ Example
 /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
 ```
 
-** Actual input data to the DTI_pipeline script is raw DICOM images:
+* Actual input data to the DTI_pipeline script is raw DICOM images:
 
 ```
 Examples
@@ -46,11 +46,11 @@ Examples
 **Output directories:**
 
 * Separate output directories are created for 32 and 64 direction data. 
-
-    Examples:
-    /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
-    /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
-
+```
+Examples:
+/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
+/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
+```
 
 **1. Conversion of DICOMS to NIFTI file format**
 
