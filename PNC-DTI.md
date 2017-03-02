@@ -113,7 +113,7 @@ Example:
 
 **Quality Assurance (QA)**
 
-* Details on the QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
+* Details on the QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775) and on this [wiki page.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data)
  
 * Input to the QA script is the NIFTI (.nii.gz) file generated above and the associated bvals and bvecs.
 
