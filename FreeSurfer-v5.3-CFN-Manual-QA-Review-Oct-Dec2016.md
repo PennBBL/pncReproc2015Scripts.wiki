@@ -22,13 +22,14 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
   This script does the following steps:
 
-     1. Sets up the appropriate FreeSurfer environment variables  
+   1. Sets up the appropriate FreeSurfer environment variables  
 
-    `export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"`  
 
-    `export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"`  
+    export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"  
 
-    `export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/"`  
+    export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"  
+
+    export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/"  
 
      2. Makes variables with the subject list for each rater  
  
