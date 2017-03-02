@@ -20,10 +20,9 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
   ` /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/GetSnapshotsQaManualReview.sh`
 
-  This script does the following steps:
+  This script does the following steps:  
 
    1. Sets up the appropriate FreeSurfer environment variables  
-
 
     export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"  
 
