@@ -1,4 +1,4 @@
-# **FreeSurfer v5.3 CFN Manual QA Review November 2016**
+# **FreeSurfer v5.3 CFN Manual QA Review Oct-Dec 2016**
 
 # Motivation:
 
