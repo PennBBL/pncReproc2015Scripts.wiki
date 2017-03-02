@@ -61,7 +61,7 @@ Examples:
 * Mark Elliott's sequence2nifti.sh script is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:
 
 ```
-Call:
+Example:
 /home/melliott/scripts/sequence2nifti.sh DTI_CONCAT $output $input_dicoms_1 $input_dicoms_2
 ```
   
@@ -78,7 +78,10 @@ Example:
 
 * Standard mricron ([Chris Rorden](http://www.cabiatl.com/mricro/mricron/dcm2nii.html)) conversion is used with the following calls:
 
-  `/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $input_folder` 
+```
+Example:
+/share/apps/mricron/ver_2015_06_01/dcm2nii -g N -p N -d N -e N -i N -v Y -f Y -r N -o $output_folder $input_folder
+``` 
 
 Flag explanation: 
 
