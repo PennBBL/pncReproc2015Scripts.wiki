@@ -39,6 +39,7 @@ Details of each of these steps are documented below.
 **Output directories:**
 
 * Separate output directories are created for 32 and 64 direction data. 
+    
     Examples:
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64
     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
