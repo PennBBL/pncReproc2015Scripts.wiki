@@ -52,7 +52,7 @@ Details of each of these steps are documented below.
 
 * This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction data.
 
-**64 directions**
+  **64 directions**
 
 * Mark Elliott's sequence2nifti.sh script is used with the DTI_CONCAT flag. This subscript merges the two DWI series, including the bvecs and bvals text files:  
  
