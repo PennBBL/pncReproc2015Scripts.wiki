@@ -51,6 +51,8 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
   
        done  
 
+  * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.  
+
 4) The .html files for each FreeSurfer scan were output by this script into directories specific to each rater.
 
  * Example directory: 
@@ -77,9 +79,6 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
       * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc).  
           *  Color Region Key:
 http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
-
-  * **Note:** FreeSurfer and its utilities need to be in your path or this script will not run properly. You can type tksurfer on the command line to make sure it is available.
-The script fsqc.sh will create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels. To run the script, first source FreeSurfer’s environment variable $SUBJECTS_DIR to point to your subjects directory. 
 
 5) After raters completed the aforementioned steps to review the assigned FreeSurfer images, they coded them one of the following manual QA ratings:
  
