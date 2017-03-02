@@ -37,10 +37,11 @@ Details of each of these steps are documented below.
 
 ** Actual input data to the DTI_pipeline script is raw DICOM images:
     ```
-    Examples:
+    Examples
     /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_35/*.dcm
     /data/joy/BBL/studies/pnc/rawData/$bblid/$subid/DTI_2x32_36/*.dcm
     ```
+
 **Output directories:**
 
 * Separate output directories are created for 32 and 64 direction data. 
