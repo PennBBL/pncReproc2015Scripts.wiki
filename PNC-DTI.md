@@ -63,8 +63,8 @@ Details of each of these steps are documented below.
 
 * Output is the merged 64 direction nifti and is located raw_merged_folder for each subject 
 
-    Example:
-    `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti/
+     Example:
+     /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti/
 
   **32 directions**
 
