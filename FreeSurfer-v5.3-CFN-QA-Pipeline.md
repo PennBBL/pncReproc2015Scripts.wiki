@@ -67,13 +67,11 @@ After Oct 2016 GO1 implementation (using GO1 to calculate SD cut-offs) but befor
 * noutliers.lat.thickness.rois_outlier- 96   
 * failed_freesurfer- 4 
 
-Current, after Nov 2016 GO1 implementation (using GO1 to calculate SD cut-offs) and post-automatic QA manual review:  
+If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on automatic QA. Three raters then reviewed all scans that were flagged for this automated QA but passed the T1 QA previously done (Adon Rosen's T1 QA pipeline), and determined if these scans should be ultimately included or excluded in analyses. (See wiki "FreeSurfer v5.3 CFN Manual QA Review Nov2016" for more detail).  
 
-Out of the 436 total n1601 scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 395 were included in analyses. 
+After this was implemented, out of the 436 total n1601 scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 395 were included in analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv
 
-These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv
-
-This compared back to the n2496 file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv) shows that after re-including those 395 scans that were ultimately included based on the manual FreeSurfer QA, the outlier flags are adjusted to reflect that information:
+These new inclusions compared back to the n2496 file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv) shows that after re-including those 395 1601 scans that were ultimately included based on the manual FreeSurfer QA, the outlier flags are adjusted to reflect that information:
 
 * meanthickness_outlier- 64   
 * totalarea_outlier- 62   
@@ -86,7 +84,8 @@ This compared back to the n2496 file (/data/joy/BBL/projects/pncReproc2015/frees
 * noutliers.lat.thickness.rois_outlier- 44  
 * failed_freesurfer- 4 
 
-If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on automatic QA. Three raters then reviewed all scans that were flagged for this automated QA but passed the T1 QA previously done (Adon Rosen's T1 QA pipeline), and determined if these scans should be ultimately included or excluded in analyses. (See wiki "FreeSurfer v5.3 CFN Manual QA Review Nov2016" for more detail).  
+This leads to an ultimate FreeSurfer "Final Exclude" (meaning excluded by either T1 QA, FreeSurfer Manual Review, or FreeSurfer automatic flags (for the remainder in the 2496 that aren't in the 1601)) exclusion of 249 scans and inclusion of 2247 for the n2496.  
+
 
 All output from the QA pipeline:  
  * Aseg stats 
