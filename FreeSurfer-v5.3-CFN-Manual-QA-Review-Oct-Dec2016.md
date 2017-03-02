@@ -72,17 +72,15 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
        ` firefox 99991_*x6217.html & `
 
-  3. This will bring up a web page in Firefox that is titled "Subject Index". Click the link with the subject ID of the subject you wish to view the snapshots for. You will then see a page that looks like this:
+  3. This will bring up a web page in Firefox that is titled "Subject Index". Click the link with the subject ID of the subject you wish to view the snapshots for. You will then see a page with several image panels.  
 
-
-
-  4. Review each image panel assessing the following things: 
+  4. Review each image panel (focusing on the final row of the html page) assessing the following things: 
       * Check that all lobes are present, especially the ventral part of the temporal lobe
       * It's best to focus on the external parcellations (being those in the final row of the html file). surfs/asegs are more difficult to read and often result in false flagging, whereas the external parcellations should be more clearly readable.
       * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc). 
 
       * Color Region Key:
-![Color Region Key](https://upenncnip.slack.com/files/lbeard/F30FGEUBZ/externalparcellationlegend.jpg)
+!http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
 
 
       * Example of poor parcellation:
