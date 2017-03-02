@@ -27,7 +27,7 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
   `/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JB_snapshots/99991_*x6217.html`  
 
-4) The raters were trained by Megan Quarmley and Lauren Beard utilizing the "External Surface Method" written by Derrek Hibar, Neda Jahanshad, Roberto Toro, Jerod Rasmussen, Theo van Erp, Esther Walton, Stefan Ehrlich (last updated May 4, 2014). This protocol was developed for several ENIGMA working groups utilizing FreeSurfer. (See: http://enigma.usc.edu/protocols/imaging-protocols/)
+5) The raters were trained by Megan Quarmley and Lauren Beard utilizing the "External Surface Method" written by Derrek Hibar, Neda Jahanshad, Roberto Toro, Jerod Rasmussen, Theo van Erp, Esther Walton, Stefan Ehrlich (last updated May 4, 2014). This protocol was developed for several ENIGMA working groups utilizing FreeSurfer. (See: http://enigma.usc.edu/protocols/imaging-protocols/)
 
 ###The External Surface Method:
 
