@@ -2,15 +2,16 @@
 
 # Motivation:
 
-In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 436 FreeSurfer outputs that were flagged by ---- but not -----. This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline which excluded about ----% of the sample. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
+In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 436 FreeSurfer outputs that were flagged by FreeSurfer automatic QA, but passed the T1 QA (t1Exclude==0 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
 ***
 
 # Manual Review QA Steps:
 
-1) FreeSurfer scans to be manually rated were identified based on the following criteria:
+1) FreeSurfer scans to be manually rated were identified if they met BOTH of the following criteria:
 
-  *
+  * If there is a 1 in any of the automatic QA flag columns for a subject (meanthickness_outlier, totalarea_outlier, SubCortGrayVol_outlier, CortexVol_outlier, CorticalWhiteMatterVol_outlier, cnr_outlier, snr_outlier, noutliers.thickness.rois_outlier, noutliers.lat.thickness.rois_outlier) in the FreeSurfer automatic QA file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv)  
+  * The scan passed the T1 QA previously performed (Adon Rosen's T1 QA pipeline) (i.e. had T1Exclude==0 in the data freeze)  
 
 2) Each rater was assigned about 145 scans (out of the 436 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
 
@@ -50,10 +51,6 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
   
        done  
 
-
-  * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows on your computer, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.
- 
-
 4) The .html files for each FreeSurfer scan were output by this script into directories specific to each rater.
 
  * Example directory: 
@@ -77,22 +74,12 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
   4. Review each image panel (focusing on the final row of the html page) assessing the following things: 
       * Check that all lobes are present, especially the ventral part of the temporal lobe
       * It's best to focus on the external parcellations (being those in the final row of the html file). surfs/asegs are more difficult to read and often result in false flagging, whereas the external parcellations should be more clearly readable.
-      * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc). 
+      * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc).  
+          *  Color Region Key:
+http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
 
-      * Color Region Key:
-!http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
-
-
-      * Example of poor parcellation:
-
- 
-
-
-  ** Note: FreeSurfer and its utilities need to be in your path or this script will not run properly. You can type tksurfer on the command line to make sure it is available.
+  * **Note:** FreeSurfer and its utilities need to be in your path or this script will not run properly. You can type tksurfer on the command line to make sure it is available.
 The script fsqc.sh will create a webpage with lateral and medial snapshots of pial surface reconstructions colored with cortical labels. To run the script, first source FreeSurfer’s environment variable $SUBJECTS_DIR to point to your subjects directory. 
-
-
-These are examples of successful reconstructions:
 
 5) After raters completed the aforementioned steps to review the assigned FreeSurfer images, they coded them one of the following manual QA ratings:
  
