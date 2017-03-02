@@ -82,7 +82,7 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
       * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc). 
 
       * Color Region Key:
-
+![Color Region Key](https://upenncnip.slack.com/files/lbeard/F30FGEUBZ/externalparcellationlegend.jpg)
 
 
       * Example of poor parcellation:
