@@ -12,7 +12,6 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 
-
 **Steps included in preprocessing:**
 
 1. Conversion of DICOMS to NIFTI file format using [Chris Rorden's dcm2nii.] (http://www.nitrc.org/plugins/mwiki/index.php/dcm2nii:MainPage)
@@ -30,7 +29,7 @@ Details of each of these steps are documented below.
 **Preamble**
 
 * Input file to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate")
-        Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
+     Example: /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/first_set.csv
 
 ** Actual input data to the DTI_pipeline script is raw DICOM images:
     
