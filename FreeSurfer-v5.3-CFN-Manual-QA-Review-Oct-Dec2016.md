@@ -14,7 +14,7 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
 2) Each rater was given about 145 scans (out of the 436 total flagged for manual review) to review manually.
 
-3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: ---) which are .html files which can be opened to examine FreeSurfer output images for quality. This was done using the following script:
+3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: ---) which are .html files that can be opened to examine FreeSurfer output images for quality. This was done using the following script:
 
   * HOW DO I MAKE A SNAPSHOT
 
