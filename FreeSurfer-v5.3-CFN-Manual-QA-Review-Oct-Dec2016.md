@@ -16,43 +16,39 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
   ` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
 
-3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: ---) which are .html files that can be opened to examine FreeSurfer output images for quality. This was done using the following script:
+3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: https://surfer.nmr.mgh.harvard.edu/fswiki/QATools) which are .html files that can be opened to examine FreeSurfer output images for quality. This was done using the following script:
 
   ` /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/GetSnapshotsQaManualReview.sh`
 
   This script does the following steps:  
 
-   1. Sets up the appropriate FreeSurfer environment variables  
+     1. Sets up the appropriate FreeSurfer environment variables  
 
-`export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"  
-     
-export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"  
-     
-export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/" ` 
-     
-
+       export FREESURFER_HOME="/share/apps/freesurfer/5.3.0" 
+       export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"    
+       export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/"  
 
      2. Makes variables with the subject list for each rater  
  
-`    slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"  `
-    `slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"  `
-    `slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"  `
+       slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"`  
+       slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"`  
+       slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"`  
 
      3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
 
-`    #Loops through the subject list for that rater  `  
-    `for i in `cat $slist_PV`; do  `
-    `#Create a variable with gets the bblid and datexscanid for each subject iteration  `
-    `bblid=`echo $i | cut -d "/" -f 1`;  `
-    `datexscanid=`echo $i | cut -d "/" -f 2`;  `
-
-    `#create a variable that gets the subject specific (bblid specific) subjects dir for that subject  `
-    `export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/"$bblid  `
-
-    `#run the script to output a snapshot html file in each rater's directory, each firefox file will be named with the bblid and datexscanid  `
-    `echo "$QA_TOOLS/recon_checker -s $datexscanid -snaps-out "/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PV_snapshots/"$bblid"_"$datexscanid".html" -snaps-only -snaps-overwrite"  `
-
-    `done`
+       #Loops through the subject list for that rater     
+       for i in `cat $slist_PV`; do   
+       #Create a variable with gets the bblid and datexscanid for each subject iteration  
+       bblid=`echo $i | cut -d "/" -f 1`;  
+       datexscanid=`echo $i | cut -d "/" -f 2`;  
+  
+       #create a variable that gets the subject specific (bblid specific) subjects dir for that subject   
+       export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/"$bblid   
+  
+       #run the script to output a snapshot html file in each rater's directory, each firefox file will be named with the bblid and datexscanid    
+       echo "$QA_TOOLS/recon_checker -s $datexscanid -snaps-out "/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PV_snapshots/"$bblid"_"$datexscanid".html" -snaps-only -snaps-overwrite"    
+  
+       done  
 
 
   * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows on your computer, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.
@@ -69,7 +65,7 @@ export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/" `
 
 5) The raters were trained by Megan Quarmley and Lauren Beard utilizing the "**External Surface Method**" written by Derrek Hibar, Neda Jahanshad, Roberto Toro, Jerod Rasmussen, Theo van Erp, Esther Walton, Stefan Ehrlich (last updated May 4, 2014). This protocol was developed for several ENIGMA working groups utilizing FreeSurfer. (See: http://enigma.usc.edu/protocols/imaging-protocols/)
 
-###The External Surface Method:
+### Viewing and Assessing Snapshots for Quality Assurance:
 
   1. To view a snapshot file, cd into the directory that contains the .html snapshot file.
   2. Type in the command line the following (example snapshot used here):  
@@ -81,9 +77,17 @@ export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/" `
 
 
   4. Review each image panel assessing the following things: 
-     * Check that all lobes are present, especially the ventral part of the temporal lobe
-     * Check that labels positions are not different from the general case 
-         ** Example of poor labeling:  
+      * Check that all lobes are present, especially the ventral part of the temporal lobe
+      * It's best to focus on the external parcellations (being those in the final row of the html file). surfs/asegs are more difficult to read and often result in false flagging, whereas the external parcellations should be more clearly readable.
+      * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc). 
+
+      * Color Region Key:
+
+
+
+      * Example of poor parcellation:
+
+ 
 
 
   ** Note: FreeSurfer and its utilities need to be in your path or this script will not run properly. You can type tksurfer on the command line to make sure it is available.
