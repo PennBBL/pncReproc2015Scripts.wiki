@@ -104,19 +104,26 @@ Flag explanation:
 -o: Output directory used
 
 
-All 32 and 64 direction data are then converted from .nii to .nii.gz using the following command:
+* All 32 and 64 direction data are then converted from .nii to .nii.gz using the following command:
   
-   /share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $nifti_output_from_conversion
+```
+Example:
+/share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $nifti_output_from_conversion
+```
 
 **Quality Assurance (QA)**
 
-* Details on theh QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
+* Details on the QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775)
  
 * Input to the QA script is the NIFTI (.nii.gz) file generated above and the associated bvals and bvecs.
 
 Input .nii.gz and bvals and bvecs are located for 64 and 32 direction respectively: 
-  `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti`
-  `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32/raw_dti`
+
+```
+Examples:
+/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/raw_merged_dti
+/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32/raw_dti
+```
 
 Call command is: 
   `/home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file`
