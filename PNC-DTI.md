@@ -17,12 +17,13 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 1. Conversion of DICOMS to NIFTI file format using [Chris Rorden's dcm2nii.] (http://www.nitrc.org/plugins/mwiki/index.php/dcm2nii:MainPage)
 2. Concatenation of the two 32 direction DWI series. (64 direction data only)
 3. Automated Quality Assurance (QA).
-4. Creation of brain mask using FSL's [FMRIB58 FA template.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FMRIB58_FA)
-5. Motion and eddy current correction using FSL's [eddy tool.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy)
-6. Extraction of detailed motion parameters.
-7. Rotation of diffusion encoding direction file (bvecs).
-8. Distortion Correction using B0 image using FSL's [FUGUE.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE)
-9. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
+4. Submission to Grid for batch processing
+5. Creation of brain mask using FSL's [FMRIB58 FA template.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FMRIB58_FA)
+6. Motion and eddy current correction using FSL's [eddy tool.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/eddy)
+7. Extraction of detailed motion parameters.
+8. Rotation of diffusion encoding direction file (bvecs).
+9. Distortion Correction using B0 image using FSL's [FUGUE.](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE)
+10. Tensor Estimation using FSL's [FDT Toolbox.](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide)
 
 Details of each of these steps are documented below. 
 
@@ -52,7 +53,7 @@ Examples:
 /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32
 ```
 
-**1. Conversion of DICOMS to NIFTI file format**
+**Steps 1 & 2: Conversion of DICOMS to NIFTI file format and Concatenation of 64 direction data**
 
 * This preprocessing script creates NIFTI images, direction (bvecs) and weighting (bvals) text files. The process differs for 32 and 64 direction data.
 
@@ -111,7 +112,7 @@ Example:
 /share/apps/fsl/5.0.8/bin/fslchfiletype NIFTI_GZ $nifti_output_from_conversion
 ```
 
-**Quality Assurance (QA)**
+**Step 3: Automated Quality Assurance (QA)**
 
 * Details on the QA procedure can be found in [Roalf et al., 2016](https://www.ncbi.nlm.nih.gov/pubmed/26520775) and on this [wiki page.](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data)
  
@@ -125,16 +126,23 @@ Examples:
 /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_32/raw_dti
 ```
 
-The following command runs the QA procedure:
+The following command runs the QA procedure and can run as a stand alone script:
 
 ```
 Example
 /home/melliott/scripts/qa_dti_v2.sh -keep $.nii.gz $bval $bvec $output_qa_file
 ```
 
-* Upon completion of QA, the subject ID is added to joblist that will be the input for the process script. 
-  
-  `qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist`
+**Step 4 Grid submission for batch processing**
+
+*As the QA script completes each subject ID is sequentially added to the $joblist that will submitted for processing. See Step 4.
+
+The following grid submission command is used to start the preprocessing script for each subject in the $joblist
+
+```
+Example:
+qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist`
+```
 
 ** AFGR: Can you provide a link to this script on the github repo?
 
