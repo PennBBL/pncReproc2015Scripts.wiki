@@ -88,27 +88,11 @@ http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
 
 # Manual QA Review Output:
 
-Out of the 436 total scans flagged for manual review, --- were ultimately excluded from analysis after manual review, and --- were included in analyses. The manual review resulted therefore in going from --% of the sample being excluded, to --% of the sample being excluded, gaining us a total of --- more scans to be included in analyses. 
+Out of the 436 total scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 395 were included in analyses. 
 
-* meanthickness_outlier-    
-* totalarea_outlier-    
-* SubCortGrayVol_outlier-   
-* CortexVol_outlier-  
-* CorticalWhiteMatterVol_outlier-   
-* cnr_outlier-  
-* snr_outlier-   
-* noutliers.thickness.rois_outlier-  
-* noutliers.lat.thickness.rois_outlier-   
-* failed_freesurfer- 4 
+These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv
 
-These exclusions are reflected in the ------ csv in the following path: --------
-
-  * Data dictionary for the columns:
-    * 
-    * 
-    * 
-
-
-
-
-
+  * Data dictionary for FreeSurfer columns in the n1601_t1QaData_v2.csv file:
+    * fsFlag = A binary flag indicating if a subject's data was "flagged" for manual review by the FreeSurfer Automatic QA pipeline (1=flagged for manual review, 0=not flagged by manual review) MQ (20161215)  
+    * fsReviewExclude = A binary flag indicating if the subject's data was excluded based on manual review by either Kevin Seelaus, Jason Blake, or Prayosha Villa. Only images which were flagged by FS Automatic QA (noted in fsFlag column) were reviewed manually (0=reviewed manually and ultimately included, 1=reviewed manually and ultimately excluded, NA= not reviewed manually) MQ (20161215)  
+    * fsFinalExclude = A binary flag indicating if the subject's data is excluded or not, this is a combination of the averageManualRating column and the fsReviewExclude column (0=included by both fsReviewExclude and averageManualRating; 1=excluded by either fsReviewExclude or averageManualRating) MQ (20161215)
