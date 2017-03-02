@@ -27,7 +27,7 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 
 Details of each of these steps are documented below. 
 
-**Preamble**
+#**DWI Preamble script**
 
 * Input file to GO1_DTI_pipeline.sh is a .csv file that includes IDs ($bblid_$scanid"xdate")  
 
@@ -145,7 +145,7 @@ qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncRepr
 ```
 **The processes of this script are now complete.**
 
-# **GO1_DTI_process.sh**
+# **DTI Preprocessing Script**
 
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
