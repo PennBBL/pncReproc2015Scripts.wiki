@@ -4,13 +4,13 @@
 
 To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.
 
-### FreeSurfer Processing:
+# FreeSurfer Processing:
 
 * FreeSurfer v5.3 was run on all n2416 subjects on CFN. 
 * Please see wiki under pncReproc2015Scripts repository entitled "FreeSurfer v5.3 CFN Processing Pipeline" (https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline) for a detailed description of the processing pipeline to run FreeSurfer v5.3. This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer v5.3 processing on CFN.
 
 
-### Automatic FreeSurfer QA:
+# Automatic FreeSurfer QA:
 
 * FreeSurfer Automatic QA was run on n2412 subjects on CFN (4 subjects failed FreeSurfer [Note: these are the same 4 subjects that failed previous FS iterations]). 
 * Please see wiki under pncReproc2015Scripts repository entitled "FreeSurfer v5.3 CFN QA Pipeline" (https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) for a detailed description of the QA pipeline to run FreeSurfer v5.3. This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer QA processing on CFN except for the following differences:
@@ -19,7 +19,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
    *  The output files directs to:  
      `/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416`  
 
-All output from the QA pipeline:  
+### All output from the QA pipeline:  
  * Aseg stats 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
@@ -59,4 +59,4 @@ All output from the QA pipeline:
  * SNR csv 
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/cnr/snr.txt
 
-### Manual FreeSurfer QA Review:  
+# Manual FreeSurfer QA Review:  
