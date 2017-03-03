@@ -20,7 +20,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
    *  The output files directs to:  
      `/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416`  
 
-### All output from the QA pipeline:  
+### Paths for all output from the QA pipeline:  
  * Aseg stats 
   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aseg.stats/aseg.stats.volume.csv
  * Mean thickness and total area  
