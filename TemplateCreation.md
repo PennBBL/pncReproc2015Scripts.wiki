@@ -132,10 +132,4 @@ Final normalized priors are here:
 
 /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/priorsNormFinal
 
-NOTE: prior_001-prior_006 are different tissue classes
-1 = csf
-2 = Cortical GM
-3 = Cortical WM
-4 = DGM
-5 = brain stem
-6 = cerebellum
+NOTE: prior_001-prior_006 are different tissue classes: 1 = csf; 2 = Cortical GM; 3 = Cortical WM; 4 = DGM; 5 = brain stem; 6 = cerebellum
