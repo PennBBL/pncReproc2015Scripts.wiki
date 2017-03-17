@@ -73,7 +73,7 @@ Both the primary image and all derivatives were normalised to a common [template
 
 Following the normalisation procedure, the quality of normalisation was assessed for all standardised brains using a voxelwise coverage metric. In brief, a number of _a priori_ control points were first specified in a manually generated mask. Control points were selected on the basis of their location near low-signal regions. Subsequently, the fraction of all control points included in each subject's normalised mask was computed. If any subject's normalised mask did not include all of the control points, then that subject was flagged for exclusion from a reduced voxelwise version of the imaging sample.
 
-#Longitudinal Processing
+###Longitudinal Processing
 
 ##Overview
 BOLD imaging data were acquired during the emotion identification task for subjects aged between 8 and 21; this task was based on the Penn Emotion Identification task described [here](http://www.sciencedirect.com/science/article/pii/S0165027009006153). For the original application to imaging data including task design, please cite [this paper](http://www.sciencedirect.com/science/article/pii/S0006899307026534). One prior PNC report has used this data--[Wolf et al.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4581844/) Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
