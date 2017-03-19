@@ -5,8 +5,8 @@ As part of the processing procedure for resting BOLD imaging data, the quality o
 
 The final tabulation of quality values and the dictionary are located here:
 ```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_RestQAData.csv
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/restQADataDictionary.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/rest/n1601_RestQAData.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/rest/restQADataDictionary.csv
 ```
 Reasons for exclusion/metrics of quality included (thresholds in parentheses):
 * __A.__ resting data not acquired
@@ -19,7 +19,7 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
-1110   [No flags]
+1102   [No flags]
 196    A
 21     B
 45     C
@@ -38,7 +38,7 @@ More extensive documentation for each specific inclusion criterion follows.
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/restbold/n1601_RestCoverageMask.nii.gz`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest/n1601_RestCoverageMask.nii.gz`
 
 For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed:
 
