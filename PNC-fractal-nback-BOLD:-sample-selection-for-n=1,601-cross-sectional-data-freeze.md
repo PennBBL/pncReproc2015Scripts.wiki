@@ -20,21 +20,20 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
-1319   [No flags]
-140    A
-46     B
+1340   [No flags]
+139    A
+26     B
 6      C
-18     D
-17     E
-2      BD
-2      BE
-31     DE
-1      BCD
-7      BDE
-10     CDE
-2      BCDE
+20     D
+18     E
+1      BE
+1      CD
+25     DE
+13     BDE
+11     CDE
+1      BCDE
 ```
-In summary, the total sample size was __n = 1319__ with voxelwise exclusion applied and __n = 1365__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total sample size was __n = 1340__ with voxelwise exclusion applied and __n = 1366__ without applying voxelwise exclusion (criterion __B__).
 
 Quality variables were aggregated by the [n-back quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/nbackQA2):
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA2`
@@ -45,15 +44,9 @@ More extensive documentation for each specific inclusion criterion follows.
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_NbackCoverageMask.nii.gz`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/nback/n1601_NbackCoverageMask.nii.gz`
 
-For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed:
-
-```
-/data/joy/BBL/applications/xcpEngine/utils/coverMask.R \
-   -i /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/NBACK_STD_MASKS.csv  \
-   -m /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/CATMASKS_PROB-mask.nii.gz
-```
+For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed as in the primary QA script above.
 
 Subjects whose masks did not cover all inclusion points were then flagged for exclusion from the sample.
 
