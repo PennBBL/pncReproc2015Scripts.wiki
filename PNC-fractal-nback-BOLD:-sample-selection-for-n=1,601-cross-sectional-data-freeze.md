@@ -5,8 +5,8 @@ As part of the processing procedure for fractal n-back BOLD imaging data, the qu
 
 The final tabulation of quality values and the dictionary are located here:
 ```
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/n1601_NbackQAData.csv
-/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/nback/nbackQADataDictionary.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/nback/n1601_NbackQAData.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/nback/nbackQADataDictionary.csv
 ```
 Reasons for exclusion/metrics of quality included (thresholds in parentheses):
 * __A.__ n-back data not acquired
