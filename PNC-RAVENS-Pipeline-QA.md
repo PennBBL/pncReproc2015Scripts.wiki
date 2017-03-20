@@ -1,4 +1,4 @@
-###QA Process
+### QA Process
 
 We flagged 58 subjects based on two categories:
 
@@ -13,8 +13,8 @@ As an additional post-processing step. We inspected the 10 images flagged using 
 
 The post-processing code is located in this [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
 
-#Longitudinal QA Process
-###QA Process
+# Longitudinal QA Process
+### QA Process
 
 We flagged 61 subjects using the thresholds generated from the 1601 based on two categories:
 
