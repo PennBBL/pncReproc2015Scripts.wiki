@@ -94,7 +94,7 @@ This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/idemo/g
 
 The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
 
-More extensive documentation for each specific inclusion criterion can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-n=1,601-QA)
+More extensive documentation for each specific inclusion criterion can be found in the first section of this wiki.
 
 The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria. The first number represents 1601 and the second is the breakdown for the rest of the longitudinal sample. 
 
