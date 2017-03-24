@@ -1,6 +1,6 @@
 ###QA Process
 
-We flagged 297 subjects based on five categories:
+We flagged 293 subjects based on five categories:
 
 * __A.__ idemo data not acquired (We acquired 1503)
 * __B.__ Voxelwise coverage (>0 inclusion points not covered)
@@ -21,7 +21,7 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
-1304   [No flags]
+1308   [No flags]
 98    A
 69     B
 70      C
