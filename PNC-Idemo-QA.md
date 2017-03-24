@@ -78,7 +78,7 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 # Longitudinal QA Process
 
-The longitudinal data was QA'ed using the pipeline described here. [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-n=1,601-QA)
+The longitudinal data was QA'ed using the pipeline described here above.
 
 We flagged 297 in 1601 sample and extra 97 subjects based on five categories:
 
