@@ -27,7 +27,7 @@ Fractal n-back data were processed using the XCP Engine, a multi-modal toolkit f
 
 The n-back processing pipeline was executed using the following XCP command:
 
-`xcpEngine -d /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/nback_201607.dsn -m c`
+`xcpEngine -d /data/joy/BBL/projects/pncReproc2015/nback/xcp/design/nback_TEMPLATE.dsn -m c`
 
 The software environment for data processing is also presented here for reference:
 
