@@ -27,3 +27,7 @@ This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master
 
 This is the path to the output QA: 
 `/data/joy/BBL/studies/pnc/n2416_dataFreeze//neuroimaging/t1struct/ravens/n2416_Ravens_Qa_2017March28.csv`
+
+# Regression Testing
+
+We tested the pipeline in two different ways, we used two different accounts (Megan Quarmley and Angel Garcia de la Garza) to recreate the same results for a sample of 10 subjects. Furthermore, Angel Garcia de la Garza reran the pipeline 3 times for a sample of 5 subjects to ensure that it is replicable. 
