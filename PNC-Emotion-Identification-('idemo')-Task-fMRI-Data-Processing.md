@@ -101,23 +101,3 @@ At last all the roi values and QA values are located here:
 `/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessingLongitudinalVals/dataRelease`
 
 were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/processing/n2416_idemo815_generateROIvals.R)
-
-## Assessment of reproducibility
-
-In order to evaluate processing reproducibility, the IDEMO analysis was replicated for a subsample of 20 subjects, at least 10 of which were selected from the longitudinal sample. The cohort list and design file for replication are detailed below:
-
-```
-/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessReplication_201704/replicaDesign.dsn
-/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessReplication_201704/replicaCohort.csv
-```
-
-Replication was assessed by a simple command-line comparison of voxelwise and ROI-wise pipeline outputs, which was sufficient to establish identity between the original and reproduced data. The code for this assessment is printed below.
-
-```
-for s in $subs
-   do
-   echo $s
-   fslcc /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610_replica/${s}/task/sigchange/*_cope14* /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610/${s}/task/sigchange/*_cope14*
-   diff /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610_replica/${s}/roiquant/GordonPNC/*cope14* /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610/${s}/roiquant/GordonPNC/*cope14*
-done
-```
