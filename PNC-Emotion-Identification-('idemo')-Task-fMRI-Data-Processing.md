@@ -1,5 +1,5 @@
 ## Materials and methods
-###Emotion Identification BOLD imaging data from the Philadelphia Neurodevelopmental Cohort
+### Emotion Identification BOLD imaging data from the Philadelphia Neurodevelopmental Cohort
 
 ## Overview
 BOLD imaging data were acquired during the emotion identification task for subjects aged between 8 and 21; this task was based on the Penn Emotion Identification task described [here](http://www.sciencedirect.com/science/article/pii/S0165027009006153). For the original application to imaging data including task design, please cite [this paper](http://www.sciencedirect.com/science/article/pii/S0006899307026534). One prior PNC report has used this data--[Wolf et al.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4581844/) Following acquisition, all subject data were initially stored in an XNAT repository and subsequently downloaded for processing using the computing cluster of the Centre for Functional Neuroimaging.
@@ -22,7 +22,8 @@ The idemo processing pipeline was executed using the following XCP command:
 During echoplanar image acquisition, the magnetic field introduces artefactual distortions into the acquired image, resulting in artefactual compaction or expansion (warping) of certain image regions. These distortions can be problematic; for instance, they may reduce the quality of image registration. Using information in B0-weighted fieldmaps (acquired concurrently with the echoplanar sequence), it is possible to correct for these field-induced distortions and "unwarp" the acquired image. Preparation of fieldmaps is described [elsewhere](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps).
 
 The XCP Engine's distortion-correction (`dico`) module is currently designed for internal (BBL) use only. It deploys an internal [BBL-only script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh), which itself enwraps FSL's [FUGUE](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FUGUE) utility. During the distortion correction procedure, an approximation of the temporal signal-to-noise ratio (tSNR) was computed using [3dTstat](https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dTstat.html) as the ratio of mean voxelwise intensity over time ("signal") to the standard deviation of (detrended) voxelwise intensity over time ("noise").
-####Preprocessing and task modelling
+
+#### Preprocessing and task modelling
 
 Standard fMRI pre-processing steps were completed using FSL's [FEAT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT), which was deployed by the XCP Engine's `task` module. First, to allow time for equilibration of the magnetic field, the initial 6 volumes of the task-free scan were discarded and omitted from further processing, resulting in a 225-volume timeseries. Retrospective rigid realignment of all functional volumes to a selected reference was performed using [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) (Jenkinson et al., 2002). Brain voxels were identified and extracted using [BET](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/BET) (Jenkinson et al., 2005). A temporal filter was applied with a high-pass cutoff of 0.01Hz. Next, images were spatially filtered in [SUSAN](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/SUSAN) using a Gaussian kernel of FWHM 6mm ([Smith and Brady, 1997](http://link.springer.com/article/10.1023/A:1007963824710)).
 
@@ -69,7 +70,7 @@ At last all the roi values were created together using [this script](https://git
 
 Both the primary image and all derivatives were normalised to a common [template](https://github.com/PennBBL/pncReproc2015Scripts/wiki/TemplateCreation) space, generated from a representative cohort of PNC subjects. The XCP Engine's `norm` module deploys ANTs-based diffeomorphic transforms to warp the subject's BOLD image into the conformation of the template, resulting in alignment of major neuroanatomical features across subjects. Following normalisation, additional subjects were flagged for exclusion on the basis of aberrant activation patterns.
 
-####Voxelwise coverage assessment
+#### Voxelwise coverage assessment
 
 Following the normalisation procedure, the quality of normalisation was assessed for all standardised brains using a voxelwise coverage metric. In brief, a number of _a priori_ control points were first specified in a manually generated mask. Control points were selected on the basis of their location near low-signal regions. Subsequently, the fraction of all control points included in each subject's normalised mask was computed. If any subject's normalised mask did not include all of the control points, then that subject was flagged for exclusion from a reduced voxelwise version of the imaging sample.
 
@@ -101,3 +102,22 @@ At last all the roi values and QA values are located here:
 
 were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/processing/n2416_idemo815_generateROIvals.R)
 
+## Assessment of reproducibility
+
+In order to evaluate processing reproducibility, the IDEMO analysis was replicated for a subsample of 20 subjects, at least 10 of which were selected from the longitudinal sample. The cohort list and design file for replication are detailed below:
+
+```
+/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessReplication_201704/replicaDesign.dsn
+/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessReplication_201704/replicaCohort.csv
+```
+
+Replication was assessed by a simple command-line comparison of voxelwise and ROI-wise pipeline outputs, which was sufficient to establish identity between the original and reproduced data. The code for this assessment is printed below.
+
+```
+for s in $subs
+   do
+   echo $s
+   fslcc /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610_replica/${s}/task/sigchange/*_cope14* /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610/${s}/task/sigchange/*_cope14*
+   diff /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610_replica/${s}/roiquant/GordonPNC/*cope14* /data/joy/BBL/studies/pnc/processedData/idemo/idemo_201610/${s}/roiquant/GordonPNC/*cope14*
+done
+```
