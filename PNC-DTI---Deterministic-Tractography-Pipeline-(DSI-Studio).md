@@ -6,7 +6,7 @@ The main processing script **pncReproc_run_deterministic_tractography** serves t
 
 **2.) To run deterministic tractography in DSI Studio**
 
-**3.) To generate structural connectivity matrices using the newly created node systems and tractography**
+**3.) To generate structural connectivity matrices using the newly created parcellations and tractography output**
 
 
 For every subject, the pipeline currently generates 24 structural brain networks with various node systems and edge weights.
@@ -32,16 +32,26 @@ After downloading a local version of this repository, you will want to add this 
 `PATH=${PATH}:~/pncReproc2015Scripts/diffusion/deterministic_20161201`
 
 
-# SUBMITTING JOBS TO CHEAD
+# **SAMPLE CONSTRUCTION**
+To process n1601 DTI data, I defined a sample where all subjects passed the following requirements:
 
-The wrapper script **Submit_pncReproc_deterministic_DTI.sh** runs through a provided subject list to define subject-specific variables. To process n1601 DTI data, I defined a sample where all subjects passed FreeSurfer QA (`fsFinalExclude==0` in `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv`), had a full 64-direction DTI sequence acquired (`final_64==1` in `/data/joy/BBL/projects/pncReproc2015/DTI_QA/DTI_QA_10_22.csv`), and had distortion-corrected DWI data (`dico==1` in `/data/joy/BBL/projects/pncReproc2015/DTI_QA/DTI_QA_10_22.csv`). 
+- **DTI 64-direction acquisition**
+`dti64ProtocolValidationStatus == 1` in `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/n1601_pnc_protocol_validation_params_status_20161220.csv`
 
-The resulting subject list included 1333 subjects, and was formatted in "bblid_scanid_date" format:
+- **B0 acquisition** and distortion-correction
+`b0ProtocolValidationStatus == 1` in `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/n1601_pnc_protocol_validation_params_status_20161220.csv`
 
-`/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/baumDti_FsFinalExclude_final64_dico_sublist_n1333.txt`
+- **FreeSurfer QA** (Lausanne parcellations depend on FS reconstruction)
+`fsFinalExclude==0` in `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_t1QaData_20170306.csv`
+
+# **SUBMITTING JOBS TO CHEAD**
+
+The wrapper script **Submit_pncReproc_deterministic_DTI.sh** runs through a provided subject list to define subject-specific variables. The subject list, defined using the criteria above, was written in "bblid_scanid_date" format:
+
+`/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/sublists/baumDti_FSexclude_dti64_b0acquired_n1325_subjList.txt`
 
 
-The wrapper **Submit_pncReproc_deterministic_DTI.sh** defines input/output directories, and writes out a subject-specific processing script which is submitted as a qsub job. The name of this script should contain some general details about the deterministic tractography parameters:
+The wrapper **Submit_pncReproc_deterministic_DTI.sh** defines input/output directories, and writes out a subject-specific processing script which is submitted as a qsub job. The name of this script should contain some general details about the deterministic tractography parameters. For example:
 
 `/data/joy/BBL/studies/pnc/processedData/diffusion/deterministic_20161201/${bblid}/"${dateid}"x"${scanid}"/logfiles/PNC_DTI_deterministic_tractography_"${bblid}"_"${dateid}"x"${scanid}"_wholeBrain_1mill_10_400mm.sh`
 
