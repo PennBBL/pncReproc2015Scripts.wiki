@@ -12,7 +12,7 @@ Each of these steps is further expanded upon below
 
 Raw anatomical images were viewed by three independent raters from within the BBL. Images were flagged on a 0-2 scale, where zero indicates an unusable image, one indicate a usable image with some visible artifact, and two indicates an image with no or only minimal artifact.  
 
-Scripts: Manual QA was performed on monstrum and chead, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) and [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n2416QAT1/chead/visual_mprage_check.sh)
+Scripts: Manual QA was performed on monstrum and chead, the scripts used to QA all of the n2416 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) and [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n2416QAT1/chead/visual_mprage_check.sh)
 
 Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n2416QAT1/chead/prepManualRanksCSV.R). 
 
