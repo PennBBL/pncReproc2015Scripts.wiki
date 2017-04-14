@@ -1,4 +1,4 @@
-# N1601 QA Results
+# N2416 QA Results
 [Script for QA](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n2416.R):
 
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore-n2416.R`
