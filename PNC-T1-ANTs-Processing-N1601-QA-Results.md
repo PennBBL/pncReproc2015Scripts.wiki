@@ -87,7 +87,7 @@ Brief: Outliers were identified for each ROI for the aforementioned modalities. 
 
 ## Manual Check of Outliers
 
-Brief: To ensure that the outliers were flagged for data acquisition quality issues and not processing issues the images that were flagged for being outliers were viewed manually by [Angel Garcia de la Garza](https://github.com/angelgar) and [Adon Rosen](https://github.com/adrose). Based on the flagging outcomes produced by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R) The modality that was flagged as well as the brain extracted T1 from the output of the ANTsCT pipeline were viewed. The breakdown for the each individual subject's flagging status can be found on chead here:
+Brief: To ensure that the outliers were flagged for data acquisition quality issues and not processing issues the images that were flagged for being outliers were viewed manually by [Angel Garcia de la Garza](https://github.com/angelgar) and [Adon Rosen](https://github.com/adrose). Based on the flagging outcomes produced by the aforementioned [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). The modality that was flagged as well as the brain extracted T1 from the output of the ANTsCT pipeline were viewed. The breakdown for the each individual subject's flagging status can be found on chead here:
 
 `/data/joy/BBL/projects/pncReproc2015/n1601QAT1/flaggingBasedonSD/n1601_go_QAFlags_Structural_final.csv`
 
