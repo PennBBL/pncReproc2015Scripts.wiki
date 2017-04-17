@@ -236,5 +236,5 @@ Extract QA metrics
 -Output .csv file lives: data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_32/qa/$id_quality.csv
 data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_64/qa/$id_quality.csv
 
-Script is complete and Final data lives here: 
+Script is complete and final data lives here: 
       `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit`
