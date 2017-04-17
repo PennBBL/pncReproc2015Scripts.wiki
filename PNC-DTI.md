@@ -225,7 +225,7 @@ Estimate tensor with confound regressors and with rotated b-vectors file distort
     -r: b vectors file
     -b: b values file
 
-     `logrun dtifit -k $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico_dico.nii" -o $path/$bblid/$sessionid/DTI_64/dtifit/"$id"_dti_eddy_rbvecs -m $path/$bblid/$sessionid/DTI_64/raw_merged_dti/$id"_dtistd_2.mask.nii.gz" -r $path/$bblid/$sessionid/DTI_64/corrected_b_files/$id"_dti_merged_rotated".bvec -b $path/$bblid/$sessionid/DTI_64/corrected_b_files/*.bval --cni=$path/$bblid/$sessionid/DTI_64/eddy/$id".6param.eddy_parameters"`
+       `logrun dtifit -k $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico_dico.nii" -o $path/$bblid/$sessionid/DTI_64/dtifit/"$id"_dti_eddy_rbvecs -m $path/$bblid/$sessionid/DTI_64/raw_merged_dti/$id"_dtistd_2.mask.nii.gz" -r $path/$bblid/$sessionid/DTI_64/corrected_b_files/$id"_dti_merged_rotated".bvec -b $path/$bblid/$sessionid/DTI_64/corrected_b_files/*.bval --cni=$path/$bblid/$sessionid/DTI_64/eddy/$id".6param.eddy_parameters"`
 
 **Step 9**
 Pull QA data
