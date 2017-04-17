@@ -174,16 +174,22 @@ The final output of this step should be the FMRIB58 mask in subject space.
 **Step 6**
 Motion and eddy current correction are implemented using FSL's EDDY tool 
 
-    `eddy --imain=$merged_64_direction_dit --mask=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy`
+    `eddy --imain=$merged_64_direction_dti --mask=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy`
 
 Flag explanation: 
 
- -imain: File containing all the images to estimate distortions for 
- -mask: Mask to indicate brain
- -acqp: File containing the acquisition parameters
- -index: File containing indices for all volumes in --imain into --acqp
- -bvecs: File containing the b-vectors for all volumes in --imain
- -bvals: File containing the b-values for all volumes in --imain
+ -imain: input DTI data 
+ 
+ -mask: brain mask derived above
+
+ -acqp: File containing the acquisition parameters (scanner specific)
+
+ -index: File containing indices for all DTI volumes (protocol specific)
+
+ -bvecs: File containing the b-vectors for all DTI volumes
+
+ -bvals: File containing the b-values for all DTI volumes
+
  -out: Basename for output
 
 **Step 7**
