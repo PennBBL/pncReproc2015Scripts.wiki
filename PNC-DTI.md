@@ -238,3 +238,5 @@ data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessioni
 
 Script is complete and final data lives here: 
       `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit`
+
+-DTI data are now ready for advanced registration (e.g. DTITK), post-processing (e.g. TBSS) or streamline estimation (e.g. bedpostx). 
