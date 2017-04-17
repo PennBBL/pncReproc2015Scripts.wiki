@@ -210,7 +210,6 @@ The creation of the field maps (e.g. rps map) is documented [here](https://githu
     -n: apply FUGUE correction
     -k: keep intermediate files (default is OFF)
     -f: FLIRT coregister the b0 map to the EPI using provided B0Map magnitude image
-
 `/home/melliott/scripts/dico_correct_v2.sh -n -k -f /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mag1_brain.nii* -e /data/joy/BBL/studies/pnc/rawData/$bblid/$sessionid/DTI_2x32_35/dicoms/*00.dcm $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico." /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*rpsmap.nii* /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mask.nii* $path/$bblid/$sessionid/DTI_64/eddy/$id"_eddy".nii.gz`
 
 
