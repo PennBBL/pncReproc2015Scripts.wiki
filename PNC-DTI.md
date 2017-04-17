@@ -232,12 +232,12 @@ Output should be in standard FSL format.
 **Step 9**
 Extract QA metrics
 
--This part of the script extracts the following information from the QA text file and saves a CSV file : clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
+- This part of the script extracts the following information from the QA text file and saves a CSV file : clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
 
--Output .csv files live here: data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_32/qa/$id_quality.csv
+- Output .csv files live here: data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_32/qa/$id_quality.csv
 data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_64/qa/$id_quality.csv
 
 Script is complete and final data lives here: 
       `/data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit`
 
--DTI data are now ready for advanced registration (e.g. DTITK), post-processing (e.g. TBSS) or streamline estimation (e.g. bedpostx). 
+- DTI data are now ready for advanced registration (e.g. DTITK), post-processing (e.g. TBSS) or streamline estimation (e.g. bedpostx). 
