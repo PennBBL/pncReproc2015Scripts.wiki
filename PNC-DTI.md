@@ -165,6 +165,7 @@ Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 D
 
 **Step 2**
 Inverse transform
+
     `convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat`
 
 **Step 3**
