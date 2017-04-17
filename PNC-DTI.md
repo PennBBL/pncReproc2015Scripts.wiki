@@ -30,7 +30,7 @@ The current PNC DTI preprocessing pipeline is designed to process both 32 direct
 
 Details of each of these steps are documented below. 
 
-#**Preparation of DWI data and Quality Assurace**
+**Preparation of DWI data and Quality Assurance**
 
 The following script runs Steps 1-4 above:
 
@@ -156,52 +156,47 @@ qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncRepr
 
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
-Final output of the DTI_process script is dtifit. 
-
 **Step 5**
 Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
 
     `flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat`
 
-**Step 2**
-Inverse transform
+Inverse the transformation matrix generated in Step 5 using FSL.
 
     `convert_xfm -omat $id_std_n_dwi_space.mat -inverse $id_dwi_n_standard_space.mat`
 
-**Step 3**
 Transform FMRIB58 FA to single subject space
 
     `flirt -in $FMRIB58_mask.nii.gz -ref qa/*b0_mean.nii.gz -inter nearestneighbour -applyxfm -init $id_std_n_dwi_space.mat -out $id_dtistd_2_mask.nii.gz` 
 
-**Step 4**
-Run FSL EDDY for motion correction and eddy current correction 
+The final output of this step should be the FMRIB58 mask in subject space. 
+
+**Step 6**
+Motion and eddy current correction are implemented using FSL's EDDY tool 
 
     `eddy --imain=$merged_64_direction_dit --mask=$id_dtistd_2_mask.nii.gz --acqp=$acqparams --index=$indexfile --bvecs=$bvecs --bvals=$bvals --out=eddy/$id_eddy`
 
-Flags explanation: 
+Flag explanation: 
 
---imain: File containing all the images to estimate distortions for 
---mask: Mask to indicate brain
---acqp: File containing the acquisition parameters
---index: File containing indices for all volumes in --imain into --acqp
---bvecs: File containing the b-vectors for all volumes in --imain
---bvals: File containing the b-values for all volumes in --imain
---out: Basename for output
+-imain: File containing all the images to estimate distortions for 
+-mask: Mask to indicate brain
+-acqp: File containing the acquisition parameters
+-index: File containing indices for all volumes in --imain into --acqp
+-bvecs: File containing the b-vectors for all volumes in --imain
+-bvals: File containing the b-values for all volumes in --imain
+-out: Basename for output
 
-**Step 5**
-Extract Motion Parameters from EDDY Corrected data
+**Step 7**
+Extraction of motion parameters from EDDY corrected data
 
     `cat $id"_eddy.eddy_parameters" | sed "s/  / /g" | cut  -d " " -f 1-6 > $id.6param.eddy_parameters`
 
-**Step 6**
-Rotate bvecs
+**Step 8**
+Rotation of diffusion encoding direction files (bvecs)
 
--uses Mark Elliott's ME_rotate_bvecs.sh 
--requires EDDY to be run and uses the EDDY output to rotate bvecs
+-In house rotation script (ME_rotate_bvecs.sh) is used to reorient b-vectors files based on EDDY derived motion parameters.
 
     `/home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters`
-
-** AFGR: Again does melliot's script live on the github repo, and can you provide a link to it if it does? 
 
 **Step 7**
 Apply distortion correction 
