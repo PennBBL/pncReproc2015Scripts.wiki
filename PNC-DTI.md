@@ -150,15 +150,15 @@ The following grid submission command is used to start the preprocessing script 
 Example:
 qsub -V -q all.q -S /bin/bash -j y -t 1-${ntasks} /data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh $joblist
 ```
-**The processes of this script are now complete.**
+**The processes of this script are now complete and the processes of the DTI Preprocessing Script now begin**
 
-# **DTI Preprocessing Script**
+**DTI Preprocessing Script **
 
 [/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 Final output of the DTI_process script is dtifit. 
 
-**Step 1**
+**Step 5**
 Create a DTI coverage mask for each subject by back transforming FSL's FMRIB58 DTI mask to native space (registers a single b=0 dwi image to FMRIB58 DTI FA map) 
 
     `flirt -dof6 -in qa/*b0mean.nii.gz -ref FMRIB58_FA_1mm.nii.gz -out $id_dwi_n_standard_space.nii.gz -omat $id_dwi_n_standardspace.mat`
