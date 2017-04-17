@@ -178,13 +178,13 @@ Motion and eddy current correction are implemented using FSL's EDDY tool
 
 Flag explanation: 
 
--imain: File containing all the images to estimate distortions for 
--mask: Mask to indicate brain
--acqp: File containing the acquisition parameters
--index: File containing indices for all volumes in --imain into --acqp
--bvecs: File containing the b-vectors for all volumes in --imain
--bvals: File containing the b-values for all volumes in --imain
--out: Basename for output
+ -imain: File containing all the images to estimate distortions for 
+ -mask: Mask to indicate brain
+ -acqp: File containing the acquisition parameters
+ -index: File containing indices for all volumes in --imain into --acqp
+ -bvecs: File containing the b-vectors for all volumes in --imain
+ -bvals: File containing the b-values for all volumes in --imain
+ -out: Basename for output
 
 **Step 7**
 Extraction of motion parameters from EDDY corrected data
