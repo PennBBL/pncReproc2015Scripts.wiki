@@ -16,8 +16,6 @@ Scripts: Manual QA was performed on monstrum, the script used to QA all of the n
 
 Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
 
-[@arosen: what is up with the "blob" subfolder? Not intuitive]
-
 The resulting mean across raters n for each bin are as follows:
 
 0:    11  
@@ -33,19 +31,16 @@ The resulting mean across raters n for each bin are as follows:
 Images with rating >0 were considered usable, and the "average rating" across the three raters can be used as an indicator of image quality and a useful covariate for group-level analyses.
 
 
-## Outlier flagging
+## Regional JLF ROI value production
 
-Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) images of potentially poor quality were identified based on outlying values from the quantified regional summary measures.  This was done for JLF, CT, CT Seg, and GMD pipelines.  Regional measures were flagged based on both raw regional values and laterality. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). T
+Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) images of potentially poor quality were identified based on outlying values from the quantified regional summary measures.  This was done for Volume, CT, CT Seg Volumes, and GMD pipelines.  Regional measures were flagged based on both raw regional values and laterality. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). 
 
 Note that this script was run on monstrum by [Angel](https://github.com/angelgar). 
 
-[@arosen: why run on monstrum?]
 
 This script resulted in various flags, the break down of flagging can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/chead/n1601_anatomicalFlagStatus.csv)
 
 The inputs to this script are the quantified modality values for the JLF parcellation find below how these values were created:
-
-[@arosen-- let's talk, but the steps below seem more focused on actually assembling the regional data, not flagging outliers. Is that true?]
 
 #### JLF Volumes:
 
@@ -87,7 +82,8 @@ Output: The n1601 CT values can be found here on chead:
 
 `/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_jlfCt.csv`
 
-[@arosen-- it seems like now you have a .csv's with the regional volumes. . . what script did you use to to identify outliers? that was the header for this section but as far as I can tell it has not been done yet.]
+#### Outlier Identification  
+Brief: Outliers were identified for each ROI for the aforementioned modalities. Outliers were termed to be anything greater or less then 2.5 standard deviations from the mean ROI value. Also performed were laterality checks to see if any subject's had deviations greater then 2.5 the mean lateral contrast. This was all performed in [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R) script
 
 ## Manual Check of Outliers
 
