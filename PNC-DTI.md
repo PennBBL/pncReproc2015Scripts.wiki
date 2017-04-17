@@ -214,10 +214,10 @@ The creation of the field maps (e.g. rps map) is documented [here](https://githu
       `/home/melliott/scripts/dico_correct_v2.sh -n -k -f /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mag1_brain.nii* -e /data/joy/BBL/studies/pnc/rawData/$bblid/$sessionid/DTI_2x32_35/dicoms/*00.dcm $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico" /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*rpsmap.nii* /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mask.nii* $path/$bblid/$sessionid/DTI_64/eddy/$id"_eddy".nii.gz`
 
 **Step 8**
-Estimate tensor with confound regressors and with rotated b-vectors file distortion correction 
+Estimate tensor with confound regressors using rotated b-vectors and distortion corrected NIFTI image
 
 - requires distortion corrected image, dtistd_2_mask, rotated bvecs, bvals, and eddy motion parameters 
-- output is dtifit (more info on dtifit can be found: http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#DTIFIT)
+- output is FSL's dtifit (more info on dtifit can be found: http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/UserGuide#DTIFIT)
 -flag explanation:
     -k: data input file
     -o: Output base name
@@ -227,11 +227,13 @@ Estimate tensor with confound regressors and with rotated b-vectors file distort
 
        `logrun dtifit -k $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico_dico.nii" -o $path/$bblid/$sessionid/DTI_64/dtifit/"$id"_dti_eddy_rbvecs -m $path/$bblid/$sessionid/DTI_64/raw_merged_dti/$id"_dtistd_2.mask.nii.gz" -r $path/$bblid/$sessionid/DTI_64/corrected_b_files/$id"_dti_merged_rotated".bvec -b $path/$bblid/$sessionid/DTI_64/corrected_b_files/*.bval --cni=$path/$bblid/$sessionid/DTI_64/eddy/$id".6param.eddy_parameters"`
 
-**Step 9**
-Pull QA data
+Output should be in standard FSL format.
 
--Takes values from QA file originated in the pipeline script and will extracts: clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
+**Step 9**
+Extract QA metrics
+
+-This part of the script extracts the following information from the QA text file and saves a CSV file : clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
 -Output .csv file lives: data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_32/qa/$id_quality.csv
 data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$sessionid/DTI_64/qa/$id_quality.csv
 
-Final data lives: /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit
+Script is complete and Final data lives here: /data/joy/BBL/studies/pnc/processedData/diffusion/pncDTI_2016_04/$bblid/$subid/DTI_64/dtifit
