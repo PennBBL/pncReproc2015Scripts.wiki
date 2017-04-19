@@ -31,3 +31,29 @@ This is the path to the output QA:
 # Regression Testing
 
 We tested the pipeline in two different ways, we used two different accounts (Megan Quarmley and Angel Garcia de la Garza) to recreate the same results for a sample of 10 subjects. Furthermore, Angel Garcia de la Garza reran the pipeline 3 times for a sample of 5 subjects to ensure that it is replicable. 
+
+## Assessment of reproducibility (2)
+
+In order to evaluate processing reproducibility, the RAVENS analysis was replicated for a subsample of 20 subjects, at least 10 of which were selected from the longitudinal sample. The cohort list for replication is detailed below:
+
+```
+/data/joy/BBL/projects/pncReproc2015/ravens/replication/cohort.csv
+```
+
+Replication was assessed by a simple command-line comparison of voxelwise pipeline outputs, which was sufficient to establish identity between the original and reproduced data. The code for this assessment is printed below.
+
+```
+pushd /data/joy/BBL/studies/pnc/processedData/structural/ravensReplica/
+subj=$(ls -d */*)
+for s in $subj
+   do
+   echo ${s}
+   for i in $(seq 3)
+      do
+      fslcc \
+      /data/joy/BBL/studies/pnc/processedData/structural/ravensReplica/${s}/*RAVENS_${i}.nii* \
+      /data/joy/BBL/studies/pnc/processedData/structural/ravensSBIA/${s}/*RAVENS_${i}.nii*
+   done
+done
+popd
+```
