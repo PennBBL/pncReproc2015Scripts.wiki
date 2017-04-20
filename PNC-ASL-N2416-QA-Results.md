@@ -91,6 +91,7 @@ In order to ensure the replicability of PCASL processing outputs, a subsample of
 To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the 
 
 ```
+subj=`find /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication -mindepth 2 -maxdepth 2 | rev | cut -f 1-2 -d / | rev`
 for s in $subj
 do
 echo "${s} Voxelwise cross-correlation: Subject-specific quantification, subject space"
