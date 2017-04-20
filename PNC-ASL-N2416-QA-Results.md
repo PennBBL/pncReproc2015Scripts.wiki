@@ -101,10 +101,6 @@ echo "${s} Voxelwise cross-correlation: Subject-specific quantification, standar
 fslcc /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/norm/*asl_quant_ssT1Std.nii.gz /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/norm/*asl_quant_ssT1Std.nii.gz
 echo "${s} Voxelwise cross-correlation: Standard quantification, standard space"
 fslcc /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/norm/*asl_quant_stdT1Std.nii.gz /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/norm/*asl_quant_stdT1Std.nii.gz
-echo "${s} ROI-wise quantification: Standard quantification"
-diff /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/roi/JLF/*_JLF_val_asl_quant_stdT1.1D /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/roi/JLF/*_JLF_val_asl_quant_stdT1.1D
-echo "${s} ROI-wise quantification: Subject-specific quantification"
-diff /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/roi/JLF/*_JLF_val_asl_quant_ssT1.1D /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/roi/JLF/*_JLF_val_asl_quant_ssT1.1D
 done
 ```
 
