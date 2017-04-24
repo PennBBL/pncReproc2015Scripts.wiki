@@ -1,7 +1,7 @@
 # RAVENS Pipeline
 
-### Background 
-From CBICA: "RAVENS maps are tissue density maps. They are always defined in the target image space. The RAVENS value at a voxel encodes how many times of volume has been deformed from the source image to the target image at this voxel. In other words, the RAVENS value records volumetric change ratio" [CBICA](https://www.cbica.upenn.edu/sbia/software/dramms/tools/ravens.html)
+### Method Description
+In order to conduct voxel-based morphometry analyses, we used regional analysis of volumes examined in normalized space (RAVENS).{Davatzikos et al., 2001} RAVENS maps are conceptually similar to other voxel‐based morphometry methodologies but have been shown to be more accurate and to perform better than other methods.{Davatzikos et al., 2001} We used Deformable Registration via Attribute Matching and Mutual-Saliency Weighting (DRAMMS), a software package designed for image registration, to construct gray matter RAVENS maps. RAVENS maps were then registered to a population‐specific template, which was defined as the single most representative T1 image of the sample. This automated selection ensured that the template had the maximum overall similarity to all images in the dataset, measured by calculating the correlation ratio between each image pair after linear alignment. RAVENS images were down‐sampled to 2mm and smoothed with an 8mm full-width, half maximum Gaussian kernel prior to NMF analyses. All voxelwise RAVENS maps flagged by the quality assurance procedures were reviewed manually.
 
 ### Input
 In order to generate our RAVENS maps we used the following:
