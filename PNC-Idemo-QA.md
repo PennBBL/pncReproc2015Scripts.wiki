@@ -80,9 +80,9 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 The longitudinal data was QA'ed using the pipeline described here above.
 
-We flagged 297 in 1601 sample and extra 97 subjects based on five categories:
+We flagged 293 in 1601 sample and extra 80 subjects based on five categories:
 
-* __A.__ idemo data not acquired (We acquired 805)
+* __A.__ idemo data not acquired (We acquired 805 + 1503)
 * __B.__ Voxelwise coverage (>0 inclusion points not covered)
 * __C.__ Mean activation (+/- 2SD in an _a posteriori_ map of the executive network, combined with qualitative visual inspection)
 * __D.__ Maximum relative RMS displacement (> 6 mm framewise)
@@ -90,7 +90,7 @@ We flagged 297 in 1601 sample and extra 97 subjects based on five categories:
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/QA/n815_idemo_AssembleQA.R) used to do this. 
 
-This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/idemo/goReprocessingLongitudinalVals/dataRelease/n815_idemo_FinalQA.csv`
+This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/idemo/goReprocesingWholeSample_2017Mar24/n2416_idemo_FinalQA.csv`
 
 The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
 
@@ -101,22 +101,21 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
-1304 + 718 = 2016   [No flags]
-98 + 10 = 108   A
-69 + 40 = 109   B
-70 + 38 = 108    C
-75 + 13 = 88    D
+98 + 10 = 108    A
+65 + 38 = 103    B
+70 + 22 = 92     C
+75 + 13 = 88     D
 75 + 10 = 85    E
 8 + 2 = 10     BD
-10 + 2 = 12     BE
-50 + 6 = 56    DE
+10 + 2 = 12      BE
+50 + 6 = 56     DE
 3 + 1 = 4     BCD
 8 + 2 = 10     BDE
-17 + 4 = 21    CDE
-3 + 1 =4     BCDE
+17 + 4 = 21     CDE
+3 + 1 = 4     BCDE
 
 ```
-In summary, the total sample size was __n = 2016__ with voxelwise exclusion applied and __n = 1359 + 754 = 2016__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total sample size was __n = 2043__ with voxelwise exclusion applied and __n = 1359 + 770 = 2129__ without applying voxelwise exclusion (criterion __B__).
 
 ## Assessment of reproducibility
 
