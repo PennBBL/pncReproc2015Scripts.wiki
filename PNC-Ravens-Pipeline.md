@@ -1,7 +1,5 @@
 # RAVENS Pipeline
 
-### Method Description
-In order to conduct voxel-based morphometry analyses, we used regional analysis of volumes examined in normalized space (RAVENS).{Davatzikos et al., 2001} RAVENS maps are conceptually similar to other voxel‐based morphometry methodologies but have been shown to be more accurate and to perform better than other methods.{Davatzikos et al., 2001} We used Deformable Registration via Attribute Matching and Mutual-Saliency Weighting (DRAMMS), a software package designed for image registration, to construct gray matter RAVENS maps. RAVENS maps were then registered to a population‐specific template, which was defined as the single most representative T1 image of the sample. This automated selection ensured that the template had the maximum overall similarity to all images in the dataset, measured by calculating the correlation ratio between each image pair after linear alignment. RAVENS images were down‐sampled to 2mm and smoothed with an 8mm full-width, half maximum Gaussian kernel prior to NMF analyses. All voxelwise RAVENS maps flagged by the quality assurance procedures were reviewed manually.
 
 ### Input
 In order to generate our RAVENS maps we used the following:
@@ -81,3 +79,9 @@ We resampled the Ravens GM map to 2mm isotropic space using the following [scrip
 The output of the pipeline has the suffix ` ${bblid}_${scanid}_RAVENS_2GM_2mm.nii.gz`
 
 Furthermore, we calculated the spatial correlation between the template in subject space and the extracted brain image for QA purposes as well as the mean GM value over cortical GM. The link to the script is [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/Output_Ravens_MeanGM_CT.sh)
+
+
+### Method Section Boilerplate
+In order to maximize sensitivity to detect subtle volumetric effects, advanced structural image processing and registration procedures were employed. A study-specic template was generated from a sample of 120 PNC subjects balanced across sex, race, and age bins using the buildTemplateParallel procedure in ANTs (Avants et al., 2011a). Study-specific tissue priors were created using a multi-atlas segmentation procedure(Wang et al., 2014) to guide segementation. Next, each subject's high-resolution structural image was processed using tools included in ANTs including brain extraction, N4 bias field correction (Tustison et al., 2010), and 3-class tissue segmentation using Atropos(Avants et al., 2011b).
+
+Voxelwise volumetric analyses used RAVENS maps (regional analysis of volumes examined in normalized space).  Conceptually, RAVENS maps are similar to other voxel-based morphometry methodologies but have been shown to be more accurate. Gray matter RAVENS maps were constructed using DRAMMS, and registered to a population-specific template, which was the single most-representative T1 image of the sample. The automated selection ensured that the template had the maximum overall similarity to all images in the dataset, measured by calculating the correlation ratio between each image pair after linear alignment. RAVENS images were down-sampled to 2mm and smoothed with an 8 mm full-width, half maximum Gaussian kernel prior to group level analyses.  Input images, MARS segmentations, and voxelwise RAVENS maps all were all reviewed manually as part of quality assurance procedures; exclusion did not differ by group status.
