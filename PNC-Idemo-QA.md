@@ -23,7 +23,7 @@ n      FLAGS
 -----------------
 1308   [No flags]
 98    A
-69     B
+65     B
 70      C
 75     D
 75     E
@@ -35,7 +35,7 @@ n      FLAGS
 17     CDE
 3      BCDE
 ```
-In summary, the total sample size was __n = 1304__ with voxelwise exclusion applied and __n = 1359__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total sample size was __n = 1308__ with voxelwise exclusion applied and __n = 1359__ without applying voxelwise exclusion (criterion __B__).
 #### Voxelwise coverage
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
