@@ -12,7 +12,7 @@ The processing output directory for this pipeline is
 Acquisition is described on this paper: [(Satterthwaite et al., 2014)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3947233/)
 
 ## Processing
-Emotional Identification task data was processed using the XCP Engine, a multi-modal toolkit for processing of neuroimages that deploys processing instruments from frequently used software libraries, including FSL, ANTs, and AFNI. The processing design specifications are freely and publicly available online as an [XCP design file (.dsn)](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingIdemo/designFiles/idemo_201610.dsn).
+Emotional Identification task data was processed using the XCP Engine, a multi-modal toolkit for processing of neuroimages that deploys processing instruments from frequently used software libraries, including FSL, ANTs, and AFNI. The processing design specifications are freely and publicly available online as an [XCP design file (.dsn)](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/processing/n2416Idemo_DesignFile_2016dec15.dsn).
 
 The idemo processing pipeline was executed using the following XCP command:
 `xcpEngine -d /data/joy/BBL/projects/pncReproc2015/idemo/goReprocessingIdemo/designFiles/idemo_201610.dsn -m c`
