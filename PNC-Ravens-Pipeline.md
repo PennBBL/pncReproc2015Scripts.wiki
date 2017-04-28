@@ -71,9 +71,8 @@ The output of the pipeline has the suffix ` ${bblid}_${scanid}_RAVENS_2GM_2mm.ni
 
 Furthermore, we calculated the spatial correlation between the template in subject space and the extracted brain image for QA purposes. The link to the script is [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/Output_Ravens_MeanGM_CT.sh)
 
-# Longitudinal Processing
+## Longitudinal Processing
 
-### Processing
 
 Following processing of the n=1,601 sample longitudinal data was processed using the identical pipeline described above.  (https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Ravens-Pipeline). We arrived to the final longitudinal sample (815 subjects) using the following [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/generateLongitudinalSample.R). We used the following [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/createDlist_Ravens_N2416_201612.sh) to generate the input list of subjects that was passed to the [pipeline](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/DRAMMS_CHEAD_QEUE.sh).
 
