@@ -20,16 +20,16 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
-2092   [No flags]
+2104   [No flags]
 154    A
-51     B
+39     B
 10     C
 24     D
-21     E
-4      BE
+23     E
+3      BE
 1      CD
-29     DE
-18     BDE
+27     DE
+19     BDE
 11     CDE
 1      BCDE
 ```
