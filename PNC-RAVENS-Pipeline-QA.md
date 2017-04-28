@@ -1,4 +1,4 @@
-### QA Process
+# QA Process
 
 We flagged 58 subjects based on two categories:
 
