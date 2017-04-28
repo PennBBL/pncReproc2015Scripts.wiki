@@ -1,6 +1,6 @@
 # Overview
 
-This wiki goes over the quality assurance pipeline for the RAVENS images. There are two different pipelines, the cross-sectional and longitudinal ones. We first ran the quality assurance pipeline on the cross-sectional data and applied the parameters acquired (means and SDs of QA metrics) to the longitudinal dataset. This QA pipeline was done separately from the structural QA pipeline. However, we found no further images that were flagged through this RAVENS QA pipeline. Therefore, if using RAVENS images, the correct QA metric is the t1Exclude variable in the t1QaData folder.
+This wiki goes over the quality assurance pipeline for the RAVENS images. There are two different pipelines, the cross-sectional and longitudinal ones. We first ran the quality assurance pipeline on the cross-sectional data and applied the parameters acquired (means and SDs of QA metrics) to the longitudinal dataset. This QA pipeline was done separately from the structural QA pipeline. However, we found no further images that were flagged through this RAVENS QA pipeline. Therefore, if using RAVENS images, the correct QA metric is the t1Exclude variable in the t1QaData folder. More info on the structural QA pipeline [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-ANTs-Processing-N2416-QA-Results).
 
 # QA Process
 
