@@ -1,3 +1,7 @@
+# Overview
+
+This wiki goes over the quality assurance pipeline for the RAVENS images. There are two different pipelines, the cross-sectional and longitudinal ones. We first ran the quality assurance pipeline on the cross-sectional data and apply the parameters acquired (means and SDs of QA metrics) to the longitudinal dataset. This QA pipeline was done separately from the structural QA pipeline. 
+
 # QA Process
 
 We flagged 58 subjects based on two categories:
