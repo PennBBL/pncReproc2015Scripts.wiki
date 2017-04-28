@@ -85,7 +85,7 @@ The output of the pipeline has the suffix ` ${bblid}_${scanid}_RAVENS_2GM_2mm.ni
 Furthermore, we calculated the spatial correlation between the template in subject space and the extracted brain image for QA purposes as well as the mean GM value over cortical GM. The link to the script is [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/Output_Ravens_MeanGM_CT.sh)
 
 
-## Method Section Boilerplate
+# Method Section Boilerplate
 
 In order to maximize sensitivity to detect subtle volumetric effects, advanced structural image processing and registration procedures were employed. A study-specificc template was generated from a sample of 120 PNC subjects balanced across sex, race, and age bins using the buildTemplateParallel procedure in ANTs. Study-specific tissue priors were created using a multi-atlas segmentation procedure (Wang et al., 2014) to guide segmentation. Next, each subject's high-resolution structural image was processed using tools included in ANTs including brain extraction, N4 bias field correction (Tustison et al., 2010), and 3-class tissue segmentation using Atropos (Avants et al., 2011). Voxelwise volumetric analyses used RAVENS maps (regional analysis of volumes examined in normalized space) (Davatzikos et al., 2001).  Conceptually, RAVENS maps are similar to other voxel-based morphometry methodologies but have been shown to be more accurate.  RAVENS maps were constructed using a highly accurate deformable registration with attribute matching and mutual salience weighting (DRAMMS; Ou et al., 2011).
 
