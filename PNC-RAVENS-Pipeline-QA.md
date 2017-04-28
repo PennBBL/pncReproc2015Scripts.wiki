@@ -13,7 +13,7 @@ This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master
 
 This is the path to the output QA: `/data/joy/BBL/studies/pnc/n1601_dataFreeze//neuroimaging/t1struct/ravens/n1601_Ravens_QA_2017March28.csv`
 
-As an additional post-processing step. We inspected the 10 images flagged using the mean GM measure and the 3 images with a spatial correlation lower than 0.95. While there were some extracted brains that were bad, there were all flagged under the T1QA pipeline. 
+As an additional post-processing step. We inspected the 10 images flagged using the mean GM measure and the 3 images with a spatial correlation lower than 0.95. While there were some extracted brains that were bad, there were all flagged under the T1QA pipeline. Therefore, we use the T1QA pipeline to QA ravens maps alone, and no added flags are needed. 
 
 The post-processing code is located in this [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
 
@@ -25,7 +25,7 @@ We flagged 114 subjects out of the 2416 using the thresholds generated from the 
 1. They were excluded due to being outliers in spatial correlation between template inn subject space and extracted brain image as defined by 2.5 SD below the mean (85 subjects, Thresholds: mean=0.9787415, SD=0.006017818)
 2. They were excluded due to being outliers in mean GM over GM CT as 2.5 SD away from the mean (31 subjects, Thresholds: mean=766.0938, SD=100.0331).
 
-As an additional post-processing step. We inspected the 10 images flagged using the mean GM measure and the 5 images with a spatial correlation less than 0.95. While there were some extracted brains that were bad, there were all flagged under the T1QA pipeline, and thus no additional exclusions were necessary.
+As an additional post-processing step. We inspected the 10 images flagged using the mean GM measure and the 5 images with a spatial correlation less than 0.95. While there were some extracted brains that were bad, there were all flagged under the T1QA pipeline, and thus no additional exclusions were necessary.Therefore, we use the T1QA pipeline to QA ravens maps alone, and no added flags are needed. 
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/n1601_GenerateQA_Ravens_meanCT.R) used to do this. 
 
