@@ -84,15 +84,21 @@ At all the roi values and QA values from the 2,416 sample are located here:
 
 were created together using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/processing/n2416_idemo815_generateROIvals.R)
 
-#Methods section boilerplate
+
+# Methods section boilerplate
 
 _Emotion Identification Task_
-	The emotion identification task employed a fast event-related design with a jittered inter-stimulus interval (ISI).  Subjects viewed 60 faces displaying neutral, happy, sad, angry, or fearful expressions, and were asked to label the emotion displayed.  Stimuli construction and validation are detailed elsewhere (R. C. Gur et al., 2002).  Briefly, the stimuli were color photographs of actors (50% female) who volunteered to participate in a study on emotion. They were coached by professional directors to express a range of facial expressions. For the present task, a subset of intense expressions was selected based on high degree of accurate identification (80%) by raters.  Each face was displayed for 5.5 seconds followed by a variable ISI of 0.5 to 18.5 seconds, during which a complex crosshair (matched the faces’ perceptual qualities) was displayed.  Total task duration was 10.5 minutes.  
+
+The emotion identification task employed a fast event-related design with a jittered inter-stimulus interval.  Subjects viewed 60 faces displaying neutral, happy, sad, angry, or fearful expressions, and were asked to label the emotion displayed.  Stimuli construction and validation are detailed elsewhere (R. C. Gur et al., 2002).  Briefly, the stimuli were color photographs of actors (50% female) who volunteered to participate in a study on emotion. They were coached by professional directors to express a range of facial expressions. For the present task, a subset of intense expressions was selected based on high degree of accurate identification (80%) by raters.  Each face was displayed for 5.5 seconds followed by a variable ISI of 0.5 to 18.5 seconds, during which a complex crosshair (matched the faces’ perceptual qualities) was displayed.  Total task duration was 10.5 minutes.  
+
 
 _Image Acquisition_
+
 Blood oxygen level dependent (BOLD) fMRI was acquired using a whole-brain, single-shot, multi-slice, gradient-echo (GE) echoplanar (EPI) sequence with the following parameters: TR/TE=3000/32 ms, flip=90°, FOV=192x192 mm, matrix=64X64, slice thickness/gap =3mm/0mm.  The resulting nominal voxel size was 3.0x3.0x3.0mm.  The n-back acquisition included 231 volumes; emotion identification included 210 volumes. Prior to timeseries acquisition, a magnetization-prepared, rapid acquisition gradient-echo (MPRAGE) T1-weighted image (TR 1810 ms, TE 3.51 ms, FOV 180x240 mm, matrix 256x192, 160 slices, TI 1100 ms, flip angle 9 degrees, effective voxel resolution of 0.9 x 0.9 x 1mm) was acquired to aid spatial normalization to standard atlas space.  In-scanner tasks were displayed using Presentation software, and responses and response times were recorded using a custom fiberoptic response pad. To acclimate subjects to the MRI environment, a mock scanning session allowed practicing the task on a decommissioned MRI scanner and head coil accompanied by acoustic recordings of the noise produced by gradient coils for each scanning pulse sequence.  Feedback regarding head movement was provided using the MoTrack motion tracking system, and motion disrupted a movie viewed by the participant.  
 
+
 _Image Processing_
+
 Data processing was conducted using tools that are part of FSL, AFNI, and ANTs using XCP (Ciric et al., In Preparation). Images were distortion corrected using FUGUE, slice-time corrected, skull-stripped, motion-corrected, spatially smoothed (6mm FWHM), and grand-mean scaled using mean-based intensity normalization. Subject-level statistical analyses were carried out with a canonical hemodynamic response function in FEAT. Events were modeled as 5.5sec boxcar, matching the duration of face presentation.  Statistical maps were co-registered to the T1 image using boundary-based registration, and normalized to a study-specific PNC adolescent template using the top-performing symmetric image normalization deformable registration included in ANTs. Images were down-sampled to 2-mm resolution prior to group-level analysis. 
 
 
