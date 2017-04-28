@@ -33,7 +33,7 @@ n      FLAGS
 11     CDE
 1      BCDE
 ```
-In summary, the total sample size was __n = 2092__ with voxelwise exclusion applied and __n = 2143__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total sample size was __n = 2104__ with voxelwise exclusion applied and __n = 2143__ without applying voxelwise exclusion (criterion __B__).
 
 Quality variables were aggregated by the [n-back quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/nbackQA2):
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/task/nback/quality/nbackQA2`
