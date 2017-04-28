@@ -1,5 +1,7 @@
 # RAVENS Pipeline
 
+### Overview
+RAVENS maps provide voxewlise estimates of volume, akin to VBM.   Maps were generated for all subjects, using some of the output from the ANTs pipeline (https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs). RAVENS maps are created using DRAMMS v1.4.  RAVENS maps are created for GM, WM, and CSF. Note that maps in the data release are unsmoothed; smoothing should be performed as appropriate for each project. 
 
 ### Input
 In order to generate our RAVENS maps we used the following:
@@ -39,6 +41,8 @@ For the following call each variable is defined as:
 + $defName: Output name for the deformation field
 + $ravens: output name for the ravens maps
 + $segname: atropos 3-class segmentation
+
+Note that this processing used dramms v 1.4.
 
 The script to generate the RAVENS maps can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/DRAMMS_CHEAD_QEUE.sh)
 
@@ -81,7 +85,13 @@ The output of the pipeline has the suffix ` ${bblid}_${scanid}_RAVENS_2GM_2mm.ni
 Furthermore, we calculated the spatial correlation between the template in subject space and the extracted brain image for QA purposes as well as the mean GM value over cortical GM. The link to the script is [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/ravens/n2416/Output_Ravens_MeanGM_CT.sh)
 
 
-### Method Section Boilerplate
-In order to maximize sensitivity to detect subtle volumetric effects, advanced structural image processing and registration procedures were employed. A study-specic template was generated from a sample of 120 PNC subjects balanced across sex, race, and age bins using the buildTemplateParallel procedure in ANTs (Avants et al., 2011a). Study-specific tissue priors were created using a multi-atlas segmentation procedure(Wang et al., 2014) to guide segementation. Next, each subject's high-resolution structural image was processed using tools included in ANTs including brain extraction, N4 bias field correction (Tustison et al., 2010), and 3-class tissue segmentation using Atropos(Avants et al., 2011b).
+## Method Section Boilerplate
 
-Voxelwise volumetric analyses used RAVENS maps (regional analysis of volumes examined in normalized space).  Conceptually, RAVENS maps are similar to other voxel-based morphometry methodologies but have been shown to be more accurate. Gray matter RAVENS maps were constructed using DRAMMS, and registered to a population-specific template, which was the single most-representative T1 image of the sample. The automated selection ensured that the template had the maximum overall similarity to all images in the dataset, measured by calculating the correlation ratio between each image pair after linear alignment. RAVENS images were down-sampled to 2mm and smoothed with an 8 mm full-width, half maximum Gaussian kernel prior to group level analyses.  Input images, MARS segmentations, and voxelwise RAVENS maps all were all reviewed manually as part of quality assurance procedures; exclusion did not differ by group status.
+In order to maximize sensitivity to detect subtle volumetric effects, advanced structural image processing and registration procedures were employed. A study-specificc template was generated from a sample of 120 PNC subjects balanced across sex, race, and age bins using the buildTemplateParallel procedure in ANTs. Study-specific tissue priors were created using a multi-atlas segmentation procedure (Wang et al., 2014) to guide segmentation. Next, each subject's high-resolution structural image was processed using tools included in ANTs including brain extraction, N4 bias field correction (Tustison et al., 2010), and 3-class tissue segmentation using Atropos (Avants et al., 2011). Voxelwise volumetric analyses used RAVENS maps (regional analysis of volumes examined in normalized space) (Davatzikos et al., 2001).  Conceptually, RAVENS maps are similar to other voxel-based morphometry methodologies but have been shown to be more accurate.  RAVENS maps were constructed using a highly accurate deformable registration with attribute matching and mutual salience weighting (DRAMMS; Ou et al., 2011).
+
+Avants, B.B., Tustison, N.J., Wu, J., Cook, P.A., and Gee, J.C. (2011). An open source multivariate framework for n-tissue segmentation with evaluation on public data. Neuroinformatics 9, 381-400.
+Davatzikos, C., Genc, A., Xu, D., and Resnick, S.M. (2001). Voxel-based morphometry using the RAVENS maps: methods and validation using simulated longitudinal atrophy. Neuroimage 14, 1361-1369.
+Ou, Y., Sotiras, A., Paragios, N., and Davatzikos, C. (2011). DRAMMS: Deformable registration via attribute matching and mutual-saliency weighting. Med Image Anal 15, 622-639.
+Tustison, N.J., Avants, B.B., Cook, P.A., Zheng, Y., Egan, A., Yushkevich, P.A., and Gee, J.C. (2010). N4ITK: improved N3 bias correction. IEEE Trans Med Imaging 29, 1310-1320.
+Wang, H., Cao, Y., Syeda-mahmood, T., 2014. Multi-atlas segmentation with learning-based label fusion. Machine Learning in Medical Imaging 35, 256-263.
+
