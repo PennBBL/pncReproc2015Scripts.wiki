@@ -1,6 +1,6 @@
 # Overview
 
-This wiki goes over the quality assurance pipeline for the IDEMO protocol. There are two different pipelines, the cross-sectional and longitudinal ones. We first ran the quality assurance pipeline on the cross-sectional data and applied the parameters acquired to the longitudinal dataset. We flagged the data based on four different categories, voxelwise coverage, mean activation of the executive network, maximum relative displacement, and mean relative displacement. This wiki contains a explanation of each of those categories as well as a breakdown of the number of subjects flagged by each QA variable. Furthermore, this wiki contains a section of the test that was done to assure replicability of the processing pipeline. 
+This wiki goes over the quality assurance pipeline for the IDEMO protocol. The IDEMO data were subdivided into two categories: cross-sectional (**n = 1601**) and longitudinal (**n = 2416**). We first ran the quality assurance pipeline on the cross-sectional data and applied the parameters acquired to the longitudinal dataset. We flagged the data based on four different categories: voxelwise coverage, mean activation during task performance, maximum relative displacement, and mean relative displacement. This wiki contains a explanation of each of those categories as well as a breakdown of the number of subjects flagged by each QA variable. Furthermore, this wiki describes the test that was done to assure replicability of the processing pipeline. 
 
 ### QA Process
 
@@ -8,7 +8,7 @@ We flagged 293 subjects based on five categories:
 
 * __A.__ idemo data not acquired (We acquired 1503)
 * __B.__ Voxelwise coverage (>0 inclusion points not covered)
-* __C.__ Mean activation (+/- 2SD in an _a posteriori_ map of the executive network, combined with qualitative visual inspection)
+* __C.__ Mean activation (+/- 2SD in an _a posteriori_ map of task-associated regions, combined with qualitative visual inspection)
 * __D.__ Maximum relative RMS displacement (> 6 mm framewise)
 * __E.__ Mean relative RMS displacement (> 0.5 mm framewise)
 
@@ -74,7 +74,7 @@ Subjects whose _task_ activation fell outside of 2 standard deviations of the gr
 
 #### Relative RMS displacement
 
-Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The [_maximum relative displacement_](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/maxRelDisp.R) indicates the maximum single-volume motion of the subject according to the root-mean-square metric. For the purposes of n-back sample inclusion, hard thresholds were established at 0.5mm for mean relative RMS displacement and 6mm for maximum relative RMS displacement. Aggregation of motion variables and application of exclusion criteria were handled by [a script for meanRMS](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/n1601_idemo_AssembleQA.R) and [a script for MaxRMS]
+Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/MCFLIRT) motion realignment procedure (Jenkinson et al., 2002). Two criteria for sample inclusion were obtained from the MCFLIRT output. The _mean relative displacement_ indicates the average volume-to-volume motion of the subject according to the root-mean-square metric. The [_maximum relative displacement_](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/task/nback/quality/maxRelDisp.R) indicates the maximum single-volume motion of the subject according to the root-mean-square metric. For the purposes of IDEMO sample inclusion, hard thresholds were established at 0.5mm for mean relative RMS displacement and 6mm for maximum relative RMS displacement. Aggregation of motion variables and application of exclusion criteria were handled by [a script for meanRMS](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/n1601_idemo_AssembleQA.R) and [a script for MaxRMS]
 
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_idemo_generateQAfiles.sh`
 `/data/joy/BBL/projects/pncReproc2015/idemo/QA/scripts/n1601_Calculate_MaxRMS.R`
@@ -82,7 +82,7 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 # Longitudinal QA Process
 
-The longitudinal data was QA'ed using the pipeline described here above.
+The longitudinal data were QA'ed using the pipeline described here above.
 
 We flagged 293 in 1601 sample and extra 80 subjects based on five categories:
 
