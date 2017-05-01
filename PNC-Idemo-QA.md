@@ -1,3 +1,7 @@
+# Overview
+
+This wiki goes over the quality assurance pipeline for the IDEMO protocol. There are two different pipelines, the cross-sectional and longitudinal ones. We first ran the quality assurance pipeline on the cross-sectional data and applied the parameters acquired to the longitudinal dataset. We flagged the data based on four different categories, voxelwise coverage, mean activation of the executive network, maximum relative displacement, and mean relative displacement. This wiki contains a explanation of each of those categories as well as a breakdown of the number of subjects flagged by each QA variable. Furthermore, this wiki contains a section of the test that was done to assure replicability of the processing pipeline. 
+
 ### QA Process
 
 We flagged 293 subjects based on five categories:
