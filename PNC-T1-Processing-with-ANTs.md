@@ -1,6 +1,7 @@
-# How Anatomical Images were Processed 
 
-General Overview: Various metrics can be derived from the anatomical T1 mprage image. The metrics of interest for this wiki include cortical thickness, and gray matter density. Papers explaining the introduction to these methods can be found below:  
+## General Overview: 
+
+Various metrics can be derived from the anatomical T1 mprage image. The metrics of interest for this wiki include cortical thickness, and gray matter density. Papers explaining the introduction to these methods can be found below:  
 
 1. [Cortical Thickness](http://noodle.med.yale.edu/papers/tmicortex.pdf)  
 2. [Gray Matter Density](https://www.ncbi.nlm.nih.gov/pubmed/9343609)
@@ -171,16 +172,16 @@ atropos3class_prob02SubjToTemp2mm.nii.gz : The subject's GM soft segmentation in
 ```
 
 
-#How to describe these procedures in methods sections of papers using PNC data
+# How to describe these procedures in methods sections of papers using PNC data
 
-###ANTsCT
+### ANTsCT
 
 Structural image processing used tools included in ANTs (Tustison et al., 2014), .  In order to avoid registration bias and maximize sensitivity to detect regional effects that can be impacted by registration error, a custom adolescent template and tissue priors were created using data from 140 PNC participants, balanced for age and sex.  Structural images were then processed and registered to this template using the ANTs cortical thickness pipeline (Tustison et al., 2014).  This procedure includes brain extraction, N4 bias field correction (Tustison et al., 2010), Atropos tissue segmentation (Avants et al., 2011b), the top-performing SyN diffeomorphic registration method (Klein et al., 2010; Avants et al., 2011a), and direct estimation of cortical thickness estimation in volumetric space  (Das et al., 2009).  Large-scale evaluation studies have shown that this highly accurate procedure for estimating cortical thickness is more sensitive to individual differences over the lifespan than comparable techniques  (Tustison et al., 2014). 
 
-###Grey matter density
+### Grey matter density
 Gray matter density was calculated using Atropos (Avants et al., 2011b), using an iterative segmentation procedure that is initialized using 3-class K-means segmentation. This procedure produces both a discrete 3-class hard segmentation as well as a probabilistic gray matter density map (soft segmentation) for each subject.
 
-#References
+# References
 
 Avants, B.B., Tustison, N.J., Song, G., Cook, P.A., Klein, A., and Gee, J.C. (2011a). A reproducible evaluation of ANTs similarity metric performance in brain image registration. Neuroimage 54, 2033-2044.
 
