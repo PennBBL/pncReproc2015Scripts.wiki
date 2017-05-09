@@ -76,13 +76,13 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 #### Regression testing
 
-In order to ensure the replicability of n-back processing outputs, a subsample of 18 subjects was selected at random from among the members of the n-back cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 18 subjects. Voxelwise and ROI-wise values for the 2-back>0-back contrast were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
+In order to ensure the replicability of n-back processing outputs, a subsample of 27 subjects was selected at random from among the members of the n-back cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 27 subjects. Voxelwise and ROI-wise values for the 2-back>0-back contrast were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
 
-To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the `3dRdROIstats` routine were identical.
+To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the `3dROIstats` routine were identical.
 
 ```
 orig=/data/joy/BBL/studies/pnc/processedData/nback/nback_201607/
-repl=/data/joy/BBL/studies/pnc/processedData/nback/nback_201607_replication/
+repl=/data/joy/BBL/studies/pnc/processedData/nback/nback_201704_replication_AGG/
 for s in $subj
 do
 echo "${s} Voxelwise cross-correlation: 2-back > 0-back, subject space"
