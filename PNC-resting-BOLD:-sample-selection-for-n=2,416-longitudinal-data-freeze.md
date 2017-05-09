@@ -72,10 +72,6 @@ echo "${s} Voxelwise cross-correlation: Regional homogeneity, subject space"
 fslcc ${orig}/${s}/reho/*reho.nii.gz ${repl}/${s}/reho/*reho.nii.gz
 echo "${s} Voxelwise cross-correlation: Amplitude of low-frequency fluctuations, subject space"
 fslcc ${orig}/${s}/alff/*alff.nii.gz ${repl}/${s}/alff/*alff.nii.gz
-echo "${s} Voxelwise cross-correlation: Regional homogeneity, standard space"
-fslcc ${orig}/${s}/norm/*rehoStd.nii.gz ${repl}/${s}/norm/*rehoStd.nii.gz
-echo "${s} Voxelwise cross-correlation: Amplitude of low-frequency fluctuations, standard space"
-fslcc ${orig}/${s}/norm/*alffStd.nii.gz ${repl}/${s}/norm/*alffStd.nii.gz
 echo "${s} ROI-wise quantification: Regional homogeneity"
 diff ${orig}/${s}/reho/roi/JLF/*_JLF_val_reho.1D ${repl}/${s}/reho/roi/JLF/*_JLF_val_reho.1D
 echo "${s} ROI-wise quantification: Amplitude of low-frequency fluctuations"
