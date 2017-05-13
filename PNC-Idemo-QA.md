@@ -84,7 +84,7 @@ Subject movement was assessed on the basis of outputs from the [MCFLIRT](http://
 
 The longitudinal data were QA'ed using the pipeline described here above.
 
-We flagged 293 in 1601 sample and extra 80 subjects based on five categories:
+We flagged 293 in 1601 sample and extra 80 subjects in the 2,416 longitudinal sample based on five categories:
 
 * __A.__ idemo data not acquired (We acquired 805 + 1503)
 * __B.__ Voxelwise coverage (>0 inclusion points not covered)
@@ -98,9 +98,11 @@ This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/idemo/g
 
 The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
 
+[ @angelgar : I am confused about these paths above. This is longitudinal QA, why are they in the 1601 directory? and the first path has non-standard naming and is not in the 2416 data freeze].   
+
 More extensive documentation for each specific inclusion criterion can be found in the first section of this wiki.
 
-The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria. The first number represents 1601 and the second is the breakdown for the rest of the longitudinal sample. 
+The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria. The first number represents 1601 and the second is the breakdown for the rest of the sample (n=2,416). 
 
 ```
 n      FLAGS
@@ -120,6 +122,9 @@ n      FLAGS
 
 ```
 In summary, the total sample size was __n = 2043__ with voxelwise exclusion applied and __n = 1359 + 770 = 2129__ without applying voxelwise exclusion (criterion __B__).
+
+[ @angelgar: why do you have a "1359 + 770" without voxelwise, but not a similar syntax for voxelwise?  Would make parallel and again clarify what the "+" denotes. I follow you but likely to confuse others]
+
 
 ## Assessment of reproducibility
 
