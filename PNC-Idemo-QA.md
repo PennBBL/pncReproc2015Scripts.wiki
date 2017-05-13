@@ -18,6 +18,8 @@ This is the path to the output QA: `/data/joy/BBL/studies/pnc/n1601_dataFreeze20
 
 The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
 
+[ @angelgar it doesn't look like these paths are current. . . can you update?]
+
 More extensive documentation for each specific inclusion criterion follows.
 
 The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
