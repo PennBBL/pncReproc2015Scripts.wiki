@@ -76,7 +76,7 @@ Output: The n1601 GMD values can be found here on chead:
 
 #### ANTsCT Values
 
-Breif: CT values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepAntsCTJLFOutput.R).
+Brief: CT values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepAntsCTJLFOutput.R).
 
 Output: The n1601 CT values can be found here on chead:
 
@@ -107,12 +107,50 @@ The final n1601 inclusion list can be found here on chead:
 
 The final results of these QA steps were:
 
-Include: 1521  
-Exclude: 80  
-Reprocess: 19  
+Include: 1531  
+Exclude: 61    
 
 ##Mask creation for analysis of ANTsCT images 
 
 For several projects, a mask of ANTsCT images is useful.  Unlike other modalities, which rely solely on coverage, per @cookpa, @antoniak created the mask based on the distribution of CT values.  Using a sample of n=1360 images (which pass T1 QA from the 1601 sample and health exclusion), we removed voxels where over half of the participants had a CT value of <0.1.  This procedure avoids floor effects where some voxels have many CT values of nearly zero.   The mask output is here:
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_antsCt_mask.nii.gz`
+
+# Longitudinal QA Process
+Brief: Similar procedures were taken to QA the longitudinal data. These included:  
+
+1. Manual, independent rating of raw images in triplicate   
+2. Distribution-based flagging of quantified measures from pipeline output  
+3. Manual review of flagged images from #2  
+
+
+## Raw image QA
+
+Brief: Images were viewed using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n2416QAT1/chead/visual_mprage_check.sh) which was run on chead, separate to the raw image QA that was run on monstrum. The output rankings were combined using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n2416QAT1/chead/prepManualRanksCSV.R). The results of the triplicate rating can be found below:  
+
+0:    16  
+.33:  13  
+.66:  37  
+1:    81  
+1.33: 132  
+1.66: 286  
+2:    1851
+
+Output: `/data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/t1struct/n2416_t1QaData_20170306.csv`
+
+## Distribution-based flagging
+
+Brief: The same outlier metrics calculated for the n1601 were applied to the n2416 longitudinal sample. This yielded a total of 167 from the longitudinal cohort being identified for further inspection. 61 images were flagged for antsCT segmentation volume outlier values, 57 for antsCT cortical thickness outlier values, 21 were flagged for GMD outlier values, and 34 were flagged for outlying JLF values. 
+
+## Manual review of flagged images  
+
+Brief: All images that were identified for having outlying values were then manually viewed by [Adon Rosen](https://github.com/adrose) and [Angel Garcia de la Garza](https://github.com/angelgar) to identify any processing issues. This was aided by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n2416QAT1/chead/visualInspection.sh). The output from this script can be found on chead here:  
+`/data/joy/BBL/projects/pncReproc2015/n2416QAT1/flaggingBasedonSD/` . 
+
+The final n2416 QA csv can be found here:  
+`/data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/t1struct/n2416_t1QaData_20170306.csv`  
+
+The final results of these QA steps were:
+
+Include: 2339  
+Exclude: 77   
