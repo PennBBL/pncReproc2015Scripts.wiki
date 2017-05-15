@@ -10,7 +10,7 @@ This script QA's the n1601 asl images using the metrics listed [here](https://gi
 
 `/data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/`
 
-####Results
+#### Results
 The main job of this script was to identify the images that are not useable from the n1601 cohort due to coverage, motion, poor signal, and outlier CBF values. The resulting values applied can be found below:
 
 ##### [Coverage](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL#coverage)
