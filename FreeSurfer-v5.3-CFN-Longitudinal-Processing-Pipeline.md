@@ -2,7 +2,7 @@
 
 # Motivation:
 
-After running the FreeSurfer longitudinal pipeline, it was discovered that much of the Go1 5.0 data was overwritten with version 5.3; thus leaving 25% of the sample with a different version. Does not impact Vandekar 2015 (analyses completed before this was done), but did impact ongoing work. GO1, GO2, Go3 data was processed through FreeSurfer cross-sectional v5.3 then through the longitudinal pipeline.
+After running the FreeSurfer longitudinal pipeline, it was discovered that much of the Go1 5.0 data was overwritten with version 5.3; thus leaving 25% of the sample with a different version. Does not impact Vandekar 2015 (analyses completed before this was done), but did impact ongoing work. GO1, GO2, Go3 data were processed through FreeSurfer cross-sectional v5.3 then through the longitudinal pipeline.
 
 ### Scripts Overview:
 
@@ -29,7 +29,7 @@ Runs FreeSurfer Longitudinal pipeline. The code is broken down into #### main se
 
 # FreeSurfer Processing:
 
-###Set necessary variables and check for existing FreeSurfer data
+### Set necessary variables and check for existing FreeSurfer data
 
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh  
 
