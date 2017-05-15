@@ -23,19 +23,19 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
   This script does the following steps:  
 
-     1. Sets up the appropriate FreeSurfer environment variables  
+1. Sets up the appropriate FreeSurfer environment variables  
 
        export FREESURFER_HOME="/share/apps/freesurfer/5.3.0" 
        export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"    
        export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/"  
 
-     2. Makes variables with the subject list for each rater  
+ 2. Makes variables with the subject list for each rater  
  
        slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"`  
        slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"`  
        slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"`  
 
-     3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
+3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
 
        #Loops through the subject list for that rater     
        for i in `cat $slist_PV`; do   
