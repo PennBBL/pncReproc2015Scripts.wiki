@@ -133,7 +133,7 @@ E = pcaslMeanGMValueExclude
 *Total Useable for ROI wise studies*: 2295    
 *Total Useable for voxelwise studies*: 2202 
 
-#### Regression testing
+# Regression testing
 
 In order to ensure the replicability of PCASL processing outputs, a subsample of 19 subjects was selected at random from among the members of the PCASL cohort that were not flagged on the basis of image quality. The output for these subjects can be found here:  
 
