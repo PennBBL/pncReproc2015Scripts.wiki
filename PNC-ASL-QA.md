@@ -21,8 +21,12 @@ The main job of this script was to identify the images that are not useable from
 (Those values are indexed at 1 - fslview indexes' at 0)
 Images with a value of 0 were then identified and rm'ed for coverage issues from the final voxel wise cohort. This resulted in 67 subjects being flagged. 
 
-The final coverage mask can be found on chead @ `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/pcasl/n1601_PcaslCoverageMask.nii.gz`. Which is a mask of all subjects that were not flagged based on coverage issues. 
-The coverage exclude should only be applied to a voxel wise analysis. 
+The final coverage mask can be found on chead @ 
+
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/pcasl/n1601_PcaslCoverageMask.nii.gz`.
+
+@arosen this path seems broken 
+ Which is a mask of all subjects that were not flagged based on coverage issues. The coverage exclude should only be applied to a voxel wise analysis. 
 
 ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 was labeled `NA`.  Note that all mean CBF was calculated within an ROI only over non-zero voxels. Although this issue did not occur. 
 
@@ -79,19 +83,20 @@ F = pcaslMeanGMValueExclude
 
 This script has two output CSV's the first is the PCASL values using the JLF segmentation, and the second is the PCASL QA values, find details about both below:
 
-#### PCASL Values:  
+#### Regional PCASL Values:  
+
+These csv contains the mean CBF value for each of the JLF ROI's   
 
 JLF Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_jlfAntsCTIntersectionPcaslValues_20170306.csv
+
 Glasser Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_glasserPcaslValues_20161014.csv
 
 
-Brief: These csv contains the mean CBF value for each of the JLF ROI's   
-
 #### PCASL QA Values:
 
-Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_PcaslQaData_20170403.csv 
+This csv conatins the QA variables and their respective values, as well as exclusion flags 
 
-Breif: This csv conatins the QA variables and their respective values, as well as exclusion flags 
+Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_PcaslQaData_20170403.csv 
 
 #### PCASL QA Values Dictionary:
 
