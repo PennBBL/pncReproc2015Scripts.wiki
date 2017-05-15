@@ -1,6 +1,6 @@
 # T1 Regional Modality QA Process
 
-Brief: Regional data derived from various pipelines (detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Regional-Data)) went through various QA steps. These involved:
+Brief: Regional data derived from various pipelines (detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs)) went through various QA steps. These involved:
 
 1. Manual, independent rating of raw images in triplicate
 2. Distribution-based flagging of quantified measures from pipeline output
@@ -62,9 +62,9 @@ Scripts: The final output for the JLF volume values were produced by scripts whi
 
 5. [combineAllVolVals.R](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/jlf/volumeValuesScripts/combineAllVolVals.R): This script is called within prepareDataValues.sh and combines the QA variables and writes the proper output.
 
-Output: The properly formatted volume values for the n1601 can be found here on chead:
+Output:  
 
-`/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_antsCtVol_jlfVol.csv`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_jlfAntsCTIntersectionVol_20170412.csv`
 
 #### Atropos 3 Class GMD Values:
 
@@ -72,15 +72,15 @@ Brief: GMD values were produced for the JLF atlas using [this script](https://gi
 
 Output: The n1601 GMD values can be found here on chead:
 
-`/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_jlfGMD.csv`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_jlfAtroposIntersectionGMD_20170410.csv `
 
 #### ANTsCT Values
 
-Brief: CT values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepAntsCTJLFOutput.R).
+Brief: CT values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/postProc/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepareValues/prepAntsCTJLFOutput.R).
 
 Output: The n1601 CT values can be found here on chead:
 
-`/data/joy/BBL/studies/pnc/summaryData_n1601_20160823/t1/n1601_jlfCt.csv`
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_jlfAntsCTIntersectionCT_20170331.csv`
 
 #### Outlier Identification  
 Brief: Outliers were identified for each ROI for the aforementioned modalities. Outliers were termed to be anything greater or less then 2.5 standard deviations from the mean ROI value. Also performed were laterality checks to see if any subject's had deviations greater then 2.5 the mean lateral contrast. This was all performed in [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R) script
