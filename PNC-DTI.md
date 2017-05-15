@@ -7,10 +7,10 @@
 The same steps except for concatenation are followed for 32 direction DTI data.
 
 **CfN DTI preprocessing script:**  
-The current PNC DTI preprocessing pipeline is designed to process both 32 direction and 64 direction data. It is configured to work on the CfN computing cluster. Preprocessing including QA is completed using this scripts: 
+The current PNC DTI preprocessing pipeline is designed to process both 32 direction and 64 direction data. It is configured to work on the CfN computing cluster. Preprocessing including QA is completed using these scripts: 
 
-[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
-[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh]   (https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_pipeline.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
+[/data/joy/BBL/projects/pncReproc2015/diffusionResourceFiles/GO1_DTI_process.sh](https://github.com/PennBBL/pncReproc2015Scripts/tree/diffusion/diffusion/dtiPreprocess)
 
 
 *Note only GO1_DTI_pipeline.sh needs to be run as GO1_DTI_process.sh is called by GO1_DTI_pipeline.sh
@@ -204,14 +204,14 @@ Rotation of diffusion encoding direction files (bvecs)
 
     `/home/melliott/scripts/ME_rotate_bvecs.sh $bvecs $output_bvecs $id_eddy_eddy_parameters`
 
-**Step 7**
+**Step 9**
 Apply distortion correction 
 
 The creation of the field maps (e.g. rps map) is documented [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#1-create-the-b0-maps). The application of the rps map is performed by [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/dico/dico_correct_v2.sh) which has a brief write up which can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico#2-apply-b0-maps-to-functional-and-perfusion-acquisitions).
 
-- requires b0map data: *mag1_brain.nii, *rpsmapnii, *mask.nii
+- requires b0map data: *mag1_brain.nii, *rpsmap.nii, *mask.nii
 - uses first dicom of the 35 direction data to apply the distortion correction 
-- uses Mark Elliott's dico_correct_v2.sh (/home/melliott/scripts/dico_corret_v2.sh)
+- uses Mark Elliott's dico_correct_v2.sh (/home/melliott/scripts/dico_correct_v2.sh)
 -flag explanation: 
     -n: apply FUGUE correction
     -k: keep intermediate files (default is OFF)
@@ -219,7 +219,7 @@ The creation of the field maps (e.g. rps map) is documented [here](https://githu
 
       `/home/melliott/scripts/dico_correct_v2.sh -n -k -f /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mag1_brain.nii* -e /data/joy/BBL/studies/pnc/rawData/$bblid/$sessionid/DTI_2x32_35/dicoms/*00.dcm $path/$bblid/$sessionid/DTI_64/dico_corrected/$id".dico" /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*rpsmap.nii* /data/joy/BBL/studies/pnc/processedData/b0mapwT2star/$bblid/$sessionid/*mask.nii* $path/$bblid/$sessionid/DTI_64/eddy/$id"_eddy".nii.gz`
 
-**Step 8**
+**Step 10**
 Estimate tensor with confound regressors using rotated b-vectors and distortion corrected NIFTI image
 
 - requires distortion corrected image, dtistd_2_mask, rotated bvecs, bvals, and eddy motion parameters 
@@ -235,7 +235,7 @@ Estimate tensor with confound regressors using rotated b-vectors and distortion 
 
 Output should be in standard FSL format.
 
-**Step 9**
+**Step 11**
 Extract QA metrics
 
 - This part of the script extracts the following information from the QA text file and saves a CSV file : clip count, tsnr, gmean, outmax, outmean, outcount, meanABSrms, menRELrms, maxABSrms, maxRELrms
