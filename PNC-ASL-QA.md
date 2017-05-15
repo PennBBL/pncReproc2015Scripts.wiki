@@ -26,6 +26,7 @@ The final coverage mask can be found on chead @
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/pcasl/n1601_PcaslCoverageMask.nii.gz`.
 
 @arosen this path seems broken 
+
  Which is a mask of all subjects that were not flagged based on coverage issues. The coverage exclude should only be applied to a voxel wise analysis. 
 
 ROI coverage exclusion is performed within the [roiquant](https://github.com/PennBBL/restBold/blob/master/modules/roiquant/roiquant.mod) module, where any ROI with a mode value of 0 was labeled `NA`.  Note that all mean CBF was calculated within an ROI only over non-zero voxels. Although this issue did not occur. 
