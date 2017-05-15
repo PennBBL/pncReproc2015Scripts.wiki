@@ -24,7 +24,7 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
 
 # FreeSurfer Processing:
 
-###Set necessary variables and check for existing FreeSurfer data
+### Set necessary variables and check for existing FreeSurfer data  
 
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/surf2grid.sh  
 
@@ -71,7 +71,8 @@ and moves on to the next subject.
   * For GO1, GO2, and GO3 FreeSurfer processing the SUBJECTS_DIR is unique to each subject but not to each timepoint. This SUBJECTS_DIR changes for each subject bblid, as per the directory structure set up on CFN (bblid/datexscanid). Previous projects and runs of Freesurfer elsewhere have maintained the same SUBJECTS_DIR for each subject.
 
 
-###Run FreeSurfer version 5.3
+### Run FreeSurfer version 5.3  
+
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/freesurfer_grid_submission.sh  
 
 **Requires:**  
