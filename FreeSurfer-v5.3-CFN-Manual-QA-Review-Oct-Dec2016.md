@@ -31,9 +31,9 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
  2. Makes variables with the subject list for each rater  
  
-       slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"    
-       slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"    
-       slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"    
+        slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"    
+        slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"    
+        slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"    
 
 3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
 
