@@ -23,9 +23,7 @@ Images with a value of 0 were then identified and rm'ed for coverage issues from
 
 The final coverage mask can be found on chead @ 
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/pcasl/n1601_PcaslCoverageMask.nii.gz`.
-
-@arosen this path seems broken 
+`/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_PcaslCoverageMask.nii.gz`.
 
  Which is a mask of all subjects that were not flagged based on coverage issues. The coverage exclude should only be applied to a voxel wise analysis. 
 
