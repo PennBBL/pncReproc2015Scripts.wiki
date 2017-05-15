@@ -9,7 +9,6 @@ The final tabulation of quality values and the dictionary are located here:
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/nback/n1601_NbackQAData.csv
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/nback/nbackQADataDictionary.csv
 (LONGITUDINAL)
-
 /data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/nback/n2416_NbackQAData.csv
 /data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/nback/nbackQADataDictionary.csv
 ```
