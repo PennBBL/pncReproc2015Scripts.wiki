@@ -98,7 +98,7 @@ Breif: This csv conatins the QA variables and their respective values, as well a
 Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/pcaslQADataDictionary.txt
 
 # Longitudinal QA Process
-[Script for QA](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n2416.R):  
+[Script for QA](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n2416.R): `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/pcasl/qa/imageQualityExplore-n2416.R` 
 
 ### Script brief:  
 
