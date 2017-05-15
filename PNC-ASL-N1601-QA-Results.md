@@ -129,7 +129,7 @@ E = pcaslMeanGMValueExclude
 
 ##### Final N Breakdown
 *Total Acquired*: 2385  
-*Total Processed*: 2385 
+*Total Processed*: 2385   
 *Total Useable for ROI wise studies*: 2295    
 *Total Useable for voxelwise studies*: 2202 
 
