@@ -85,11 +85,59 @@ JLF Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_
 Glasser Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_glasserPcaslValues_20161014.csv
 
 
-Brief: These csv contains the mean CBF value for each of the JLF ROI's 
+Brief: These csv contains the mean CBF value for each of the JLF ROI's   
+
+#### PCASL QA Values:
+
+Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_PcaslQaData_20170403.csv 
+
+Breif: This csv conatins the QA variables and their respective values, as well as exclusion flags 
+
+#### PCASL QA Values Dictionary:
+
+Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/pcaslQADataDictionary.txt
+
+# Longitudinal QA Process
+### QA Process:  
+
+The same metrics applied to the n1601 sample were then applied to the longitudinal n2416 sample using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n2416.R) script. The break down for flagged images can be found below.
+
+##### Flagging Break down table
+
+`NameZone	Count`  
+`A    		2`  
+`AB             35`  
+`ABC            1`      
+`ABD    	3`     
+`ABDE		2`    
+`ABE		4`    
+`B		29`   
+`BD		2`    
+`BE		1`    
+`C		6`    
+`D		97`      
+`E		3`  
+
+Name Values:   
+A = pcaslRelMeanRMSMotionExclude  
+B = pcaslTSNRExclude  
+C = pcaslNVolumesAcquiredExclude  
+D = pcaslCoverageExclude   
+E = pcaslMeanGMValueExclude   
+
+##### Final N Breakdown
+*Total Acquired*: 2385  
+*Total Processed*: 2385 
+*Total Useable for ROI wise studies*:2295    
+*Total Useable for voxelwise studies*:2202 
 
 #### Regression testing
 
-In order to ensure the replicability of PCASL processing outputs, a subsample of 19 subjects was selected at random from among the members of the PCASL cohort that were not flagged on the basis of image quality. Next, the full processing pipeline was repeated for these 19 subjects. Voxelwise and ROI-wise PCASL values were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
+In order to ensure the replicability of PCASL processing outputs, a subsample of 19 subjects was selected at random from among the members of the PCASL cohort that were not flagged on the basis of image quality. The output for these subjects can be found here:  
+
+`/data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication`   
+
+Next, the full processing pipeline was repeated for these 19 subjects. Voxelwise and ROI-wise PCASL values were compared across the original and repeated outputs of the processing stream for all subjects in the subsample.
 
 To compare voxelwise values, the [FSLCC](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) tool was used to compute spatial cross-correlation between each matching pair of quantified images on a voxelwise basis. This was computed for both subject-space and normalised images. To compare ROI-wise values, the `diff` tool was used to determine whether ROI-wise quantifications estimated by the 
 
@@ -110,13 +158,3 @@ echo "${s} ROI-wise quantification: Subject-specific quantification"
 diff /data/joy/BBL/studies/pnc/processedData/pcasl/pcaslReplication/${s}/asl/roi/JLF/*_JLF_val_asl_quant_ssT1.1D /data/joy/BBL/studies/pnc/processedData/pcasl/pcasl_201607291423/${s}/asl/roi/JLF/*_JLF_val_asl_quant_ssT1.1D
 done
 ```
-
-#### PCASL QA Values:
-
-Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/n1601_PcaslQaData_20170403.csv 
-
-Breif: This csv conatins the QA variables and their respective values, as well as exclusion flags 
-
-#### PCASL QA Values Dictionary:
-
-Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/pcaslQADataDictionary.txt
