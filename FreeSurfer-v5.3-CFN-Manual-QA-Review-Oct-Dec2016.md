@@ -2,18 +2,18 @@
 
 # Motivation:
 
-In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 436 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
+In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 437 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
 ***
 
 # Manual Review QA Steps:
 
-1) FreeSurfer scans to be manually rated were identified if they met BOTH of the following criteria:
+1) FreeSurfer scans to be manually rated were identified if they met the following criteria:
 
   * If there is a 1 in any of the automatic QA flag columns for a subject (meanthickness_outlier, totalarea_outlier, SubCortGrayVol_outlier, CortexVol_outlier, CorticalWhiteMatterVol_outlier, cnr_outlier, snr_outlier, noutliers.thickness.rois_outlier, noutliers.lat.thickness.rois_outlier) in the FreeSurfer automatic QA file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv)  
-  * The scan passed the T1 QA previously performed (Adon Rosen's T1 QA pipeline) (i.e. had T1Exclude==0 in the data freeze)  
 
-2) Each rater was assigned about 145 scans (out of the 436 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
+
+2) Each rater was assigned approximately 145 scans (out of the 437 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
 
   ` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
 
@@ -88,11 +88,11 @@ http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
 
 # Manual QA Review Output:
 
-Out of the 436 total scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 395 were included in analyses. 
+Out of the 437 total scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 396 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 1,526 scans included, and 75 scans excluded from the n1601 analyses.
 
-These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv
+These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_t1QaData_20170306.csv
 
-  * Data dictionary for FreeSurfer columns in the n1601_t1QaData_v2.csv file:
+  * Data dictionary for FreeSurfer columns in the t1QADataDictionary_v2-20170403.txt file in that same directory:
     * fsFlag = A binary flag indicating if a subject's data was "flagged" for manual review by the FreeSurfer Automatic QA pipeline (1=flagged for manual review, 0=not flagged by manual review) MQ (20161215)  
-    * fsReviewExclude = A binary flag indicating if the subject's data was excluded based on manual review by either Kevin Seelaus, Jason Blake, or Prayosha Villa. Only images which were flagged by FS Automatic QA (noted in fsFlag column) were reviewed manually (0=reviewed manually and ultimately included, 1=reviewed manually and ultimately excluded, NA= not reviewed manually) MQ (20161215)  
-    * fsFinalExclude = A binary flag indicating if the subject's data is excluded or not, this is a combination of the averageManualRating column and the fsReviewExclude column (0=included by both fsReviewExclude and averageManualRating; 1=excluded by either fsReviewExclude or averageManualRating) MQ (20161215)
+    * fsReviewExclude = A binary flag indicating if the subject's data was excluded based on manual review by either Kevin Seelaus, Jason Blake, or Prayosha Villa. Only images which were flagged by FS Automatic QA (noted in fsFlag column) were reviewed manually (0=reviewed manually and ultimately included, 1=reviewed manually and ultimately excluded, NA= not reviewed manually) MQ (20161215)
+    * fsFinalExclude = A binary flag indicating if the subject's data is excluded or not, this is a combination of the averageManualRating column and the fsReviewExclude column (0=included by both fsReviewExclude and averageManualRating; 1=excluded by either fsReviewExclude or averageManualRating) MQ (20170515)
