@@ -5,8 +5,12 @@ As part of the processing procedure for resting BOLD imaging data, the quality o
 
 The final tabulation of quality values and the dictionary are located here:
 ```
+(CROSS-SECTIONAL)
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/rest/n1601_RestQAData.csv
 /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/rest/restQADataDictionary.csv
+(LONGITUDINAL)
+/data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/rest/n2416_RestQAData.csv
+/data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/rest/restQADataDictionary.csv
 ```
 Reasons for exclusion/metrics of quality included (thresholds in parentheses):
 * __A.__ resting data not acquired
@@ -14,9 +18,10 @@ Reasons for exclusion/metrics of quality included (thresholds in parentheses):
 * __C.__ Number of frames with motion exceeding 0.25mm (> 20 frames)
 * __D.__ Mean relative RMS displacement (> 0.2 mm framewise)
 
-The table of exclusions follows. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
+The tables of exclusions follow. The left-hand column indicates the number of subjects flagged for each set of exclusion criteria.
 
 ```
+CROSS-SECTIONAL SAMPLE (n = 1601)
 n      FLAGS
 -----------------
 1102   [No flags]
@@ -27,7 +32,23 @@ n      FLAGS
 193    CD
 29     BCD
 ```
-In summary, the total sample size was __n = 1102__ with voxelwise exclusion applied and __n = 1123__ without applying voxelwise exclusion (criterion __B__).
+In summary, the total cross-sectional sample size was __n = 1102__ with voxelwise exclusion applied and __n = 1123__ without applying voxelwise exclusion (criterion __B__).
+
+
+```
+LONGITUDINAL SAMPLE (n = 2416)
+n      FLAGS
+-----------------
+1709   [No flags]
+292    A
+38     B
+66     C
+14     D
+1      BC
+254    CD
+42     BCD
+```
+In summary, the total longitudinal sample size was __n = 1709__ with voxelwise exclusion applied and __n = 1747__ without applying voxelwise exclusion (criterion __B__).
 
 Quality variables were aggregated by the [resting quality assessment script, located here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/restbold/quality/restQA2):
 `/data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/restbold/quality/restQA2`
@@ -38,7 +59,10 @@ More extensive documentation for each specific inclusion criterion follows.
 
 Voxelwise coverage was assessed on the basis of point-by-point exclusion. First, a number of _inclusion points_ were selected on the basis of their proximity to regions of poor coverage or signal dropout. Next, a mask containing these inclusion points was generated:
 
-`/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest/n1601_RestCoverageMask.nii.gz`
+```
+/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/rest/n1601_RestCoverageMask.nii.gz (CROSS-SECTIONAL)
+/data/joy/BBL/studies/pnc/n2416_dataFreeze2016/neuroimaging/rest/n2416_RestCoverageMask.nii.gz (LONGITUDINAL)
+```
 
 For each subject, the fraction of inclusion points covered by the subject's brain mask was then computed:
 
