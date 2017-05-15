@@ -51,7 +51,7 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
   
        done  
 
-  * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows. The monitor can be physically turned off while the scripts are running, however, to save power.  
+  * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows.  
 
 4) The .html files for each FreeSurfer scan were output by this script into directories specific to each rater.
 
