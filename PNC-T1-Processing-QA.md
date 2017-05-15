@@ -68,7 +68,7 @@ Output:
 
 #### Atropos 3 Class GMD Values:
 
-Brief: GMD values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepAtroposGMDJLFOutput.R).
+Brief: GMD values were produced for the JLF atlas using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/postProc/antsCTPostProcAndGMD.sh). The values were then prepared and a final output csv was written using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/antsCT/prepareValues/prepAtroposGMDJLF3classOutput.R).
 
 Output: The n1601 GMD values can be found here on chead:
 
