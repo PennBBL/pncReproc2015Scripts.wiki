@@ -98,9 +98,11 @@ Breif: This csv conatins the QA variables and their respective values, as well a
 Location: /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/asl/pcaslQADataDictionary.txt
 
 # Longitudinal QA Process
-### QA Process:  
+[Script for QA](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n2416.R):  
 
-The same metrics applied to the n1601 sample were then applied to the longitudinal n2416 sample using [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/pcasl/qa/imageQualityExplore-n2416.R) script. The break down for flagged images can be found below.
+### Script brief:  
+
+This script applies the same previously mentioned metrics to the n2416 longitudinal sample. The output from this script is detailed below.  
 
 ##### Flagging Break down table
 
@@ -128,8 +130,8 @@ E = pcaslMeanGMValueExclude
 ##### Final N Breakdown
 *Total Acquired*: 2385  
 *Total Processed*: 2385 
-*Total Useable for ROI wise studies*:2295    
-*Total Useable for voxelwise studies*:2202 
+*Total Useable for ROI wise studies*: 2295    
+*Total Useable for voxelwise studies*: 2202 
 
 #### Regression testing
 
