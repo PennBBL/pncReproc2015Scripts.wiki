@@ -710,9 +710,9 @@ Example:
 
 1)  loop through subjects (slist) and run QA_TOOLS recon checker, not checking aseg data, output order of files, or logfile status for outliers or errors and without taking snapshots and output this information into a temporary file  
 
-     for i in $(cat $slist); do    
-     $QA_TOOLS/recon_checker -s $i -nocheck-aseg -nocheck-status -nocheck-outputFOF -no-snaps  
-     done > temp.txt    
+        for i in $(cat $slist); do    
+        $QA_TOOLS/recon_checker -s $i -nocheck-aseg -nocheck-status -nocheck-outputFOF -no-snaps  
+        done > temp.txt    
 
 2) grep for subject id (bblid/datexscanid) and output into temp2.txt  
 
