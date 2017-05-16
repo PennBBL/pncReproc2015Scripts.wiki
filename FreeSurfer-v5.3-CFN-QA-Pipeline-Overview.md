@@ -658,29 +658,29 @@ Example:
 
 10) flag subjects for each measure based on mean - 2 SD cutoff (binary flagged [1=yes, 0=no] column)
 
-       #create a binary flag column (1=yes, 0=no) for average cnr and euler numbers (<2 SD =1, >2 SD=0)  
-       flags$graycsf_flag<- NA  
-       flags$graywhite_flag<- NA  
-       flags$euler_flag<- NA  
-                
-       for (i in 1:nrow(flags)){  
-         if (flags$mean_graycsf_cnr[i]<=graycsf_cutoff){  
-           flags$graycsf_flag[i]<- 1  
-         } else if (flags$mean_graycsf_cnr[i]>graycsf_cutoff){  
-           flags$graycsf_flag[i]<- 0   
-         }  
-         if (flags$mean_graywhite_cnr[i]<=graywhite_cutoff){  
-           flags$graywhite_flag[i]<- 1  
-         } else if (flags$mean_graywhite_cnr[i]>graywhite_cutoff){  
-           flags$graywhite_flag[i]<- 0   
-         }  
-         if (flags$mean_euler[i]<=euler_cutoff){  
-           flags$euler_flag[i]<- 1  
-         } else if (flags$mean_euler[i]>euler_cutoff){  
-           flags$euler_flag[i]<- 0   
-         } 
-              
-       } # for (i in 1:nrow(flags)){  
+        #create a binary flag column (1=yes, 0=no) for average cnr and euler numbers (<2 SD =1, >2 SD=0)   
+        flags$graycsf_flag<- NA   
+        flags$graywhite_flag<- NA   
+        flags$euler_flag<- NA   
+                            
+        for (i in 1:nrow(flags)){   
+          if (flags$mean_graycsf_cnr[i]<=graycsf_cutoff){   
+            flags$graycsf_flag[i]<- 1   
+          } else if (flags$mean_graycsf_cnr[i]>graycsf_cutoff){   
+            flags$graycsf_flag[i]<- 0    
+          }   
+          if (flags$mean_graywhite_cnr[i]<=graywhite_cutoff){  
+            flags$graywhite_flag[i]<- 1  
+          } else if (flags$mean_graywhite_cnr[i]>graywhite_cutoff){    
+           flags$graywhite_flag[i]<- 0     
+          }    
+          if (flags$mean_euler[i]<=euler_cutoff){  
+            flags$euler_flag[i]<- 1    
+          } else if (flags$mean_euler[i]>euler_cutoff){    
+            flags$euler_flag[i]<- 0     
+          }   
+                    
+        } # for (i in 1:nrow(flags)){    
 
 
 11) Merge in auto qa number of outliers roi thickness flags  
