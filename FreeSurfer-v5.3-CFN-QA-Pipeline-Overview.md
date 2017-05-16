@@ -546,12 +546,12 @@ Example:
 
     `flags<-names(full)[which(!names(full) %in% c('bblid', 'scanid'))]`  
 
-11)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv
-
-        noutliers.flags<-grep('noutlier', names(full), value=T)  
-        full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)  
-        write.csv(full, file.path(stats.dir, paste('all.flags.go1.based.' , subjnum,'.csv', sep='')), quote=FALSE, row.names=FALSE)  
-        cat('wrote file to', file.path(stats.dir, paste('all.flags.go1.based.' , subjnum,'.csv', sep='')), '\n')  
+11)  Write the outlier file to /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv   
+          
+         noutliers.flags<-grep('noutlier', names(full), value=T)    
+         full[,paste(noutliers.flags, 'outlier', sep="_")]<-as.numeric(scale(full[,noutliers.flags])>sdthresh)    
+         write.csv(full, file.path(stats.dir, paste('all.flags.go1.based.' , subjnum,'.csv', sep='')), quote=FALSE, row.names=FALSE)    
+         cat('wrote file to', file.path(stats.dir, paste('all.flags.go1.based.' , subjnum,'.csv', sep='')), '\n')    
 
 **Notes:**  
   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
