@@ -531,148 +531,148 @@ Example:
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-     * full path to directory where csv's should be output (output_dir)  
-   * Demographic data from the GO1 data release (/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv)  
-   * Automatic QA data from FreeSurfer QA pipeline (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv)
+      * full path to directory where csv's should be output (output_dir)  
+      * Demographic data from the GO1 data release (/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv)  
+      * Automatic QA data from FreeSurfer QA pipeline (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv)
 
 **Steps:**  
 
 1) Sets variables based on those passed by wrapper script and read in cnr and euler number csv's  
 
-    output.dir<-commandArgs(TRUE)[1]  
-    cnr_data<- read.csv("output.dir/cnr/cnr_buckner.csv")  
-    euler_data<- read.csv("output.dir/cnr/euler_number.csv")  
+       output.dir<-commandArgs(TRUE)[1]    
+       cnr_data<- read.csv("output.dir/cnr/cnr_buckner.csv")    
+       euler_data<- read.csv("output.dir/cnr/euler_number.csv")    
 
 2) Merge the files together into one data file and exclude the subjects that failed freesurfer processing (in this sample 4 subjects failed due to very poor scan quality and high motion)  
 
-    data<- cnr_data  
-    data$left_euler<- euler_data$left_euler[match(data$scanid,euler_data$scanid)]  
-    data$right_euler<- euler_data$right_euler[match(data$scanid,euler_data$scanid)]  
-
-    exclude_list<- c("20100910x3805","20101030x4047","20110716x5387","20110506x4981")  
-    data<- data[which(! data$scanid %in% exclude_list),]  
+       data<- cnr_data    
+       data$left_euler<- euler_data$left_euler[match(data$scanid,euler_data$scanid)]    
+       data$right_euler<- euler_data$right_euler[match(data$scanid,euler_data$scanid)]    
+                       
+       exclude_list<- c("20100910x3805","20101030x4047","20110716x5387","20110506x4981")    
+       data<- data[which(! data$scanid %in% exclude_list),]    
 
 3) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv)
 
-    cor_cnr_euler_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"gray_csf_lh"=c(cor(data$graycsflh,data$graycsflh),cor(data$graycsflh,data$graycsfrh),cor(data$graycsflh,data$graywhitelh),cor(data$graycsflh,data$graywhiterh),cor(data$graycsflh,data$left_euler),cor(data$graycsflh,data$right_euler)),"gray_csf_rh"=c(cor(data$graycsfrh,data$graycsflh),cor(data$graycsfrh,data$graycsfrh),cor(data$graycsfrh,data$graywhitelh),cor(data$graycsfrh,data$graywhiterh),cor(data$graycsfrh,data$left_euler),cor(data$graycsfrh,data$right_euler)),"gray_white_lh"=c(cor(data$graywhitelh,data$graycsflh),cor(data$graywhitelh,data$graycsfrh),cor(data$graywhitelh,data$graywhitelh),cor(data$graywhitelh,data$graywhiterh),cor(data$graywhitelh,data$left_euler),cor(data$graywhitelh,data$right_euler)),"gray_white_rh"=c(cor(data$graywhiterh,data$graycsflh),cor(data$graywhiterh,data$graycsfrh),cor(data$graywhiterh,data$graywhitelh),cor(data$graywhiterh,data$graywhiterh),cor(data$graywhiterh,data$left_euler),cor(data$graywhiterh,data$right_euler)),"left_euler"=c(cor(data$left_euler,data$graycsflh),cor(data$left_euler,data$graycsfrh),cor(data$left_euler,data$graywhitelh),cor(data$left_euler,data$graywhiterh),cor(data$left_euler,data$left_euler),cor(data$left_euler,data$right_euler)),"right_euler"=c(cor(data$right_euler,data$graycsflh),cor(data$right_euler,data$graycsfrh),cor(data$right_euler,data$graywhitelh),cor(data$right_euler,data$graywhiterh),cor(data$right_euler,data$left_euler),cor(data$right_euler,data$right_euler)))  
+       cor_cnr_euler_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"gray_csf_lh"=c(cor(data$graycsflh,data$graycsflh),cor(data$graycsflh,data$graycsfrh),cor(data$graycsflh,data$graywhitelh),cor(data$graycsflh,data$graywhiterh),cor(data$graycsflh,data$left_euler),cor(data$graycsflh,data$right_euler)),"gray_csf_rh"=c(cor(data$graycsfrh,data$graycsflh),cor(data$graycsfrh,data$graycsfrh),cor(data$graycsfrh,data$graywhitelh),cor(data$graycsfrh,data$graywhiterh),cor(data$graycsfrh,data$left_euler),cor(data$graycsfrh,data$right_euler)),"gray_white_lh"=c(cor(data$graywhitelh,data$graycsflh),cor(data$graywhitelh,data$graycsfrh),cor(data$graywhitelh,data$graywhitelh),cor(data$graywhitelh,data$graywhiterh),cor(data$graywhitelh,data$left_euler),cor(data$graywhitelh,data$right_euler)),"gray_white_rh"=c(cor(data$graywhiterh,data$graycsflh),cor(data$graywhiterh,data$graycsfrh),cor(data$graywhiterh,data$graywhitelh),cor(data$graywhiterh,data$graywhiterh),cor(data$graywhiterh,data$left_euler),cor(data$graywhiterh,data$right_euler)),"left_euler"=c(cor(data$left_euler,data$graycsflh),cor(data$left_euler,data$graycsfrh),cor(data$left_euler,data$graywhitelh),cor(data$left_euler,data$graywhiterh),cor(data$left_euler,data$left_euler),cor(data$left_euler,data$right_euler)),"right_euler"=c(cor(data$right_euler,data$graycsflh),cor(data$right_euler,data$graycsfrh),cor(data$right_euler,data$graywhitelh),cor(data$right_euler,data$graywhiterh),cor(data$right_euler,data$left_euler),cor(data$right_euler,data$right_euler)))    
+                     
+       #write table out  
+       write.csv(cor_cnr_euler_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv")           
 
-    #write table out
-    write.csv(cor_cnr_euler_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv")  
+4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing  
 
-4) Read in auto qa from FreeSurfer QA script output (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv, created by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R) and exclude those subjects that failed FreeSurfer processing
+       #read in auto qa csv    
+       auto_qa<- read.csv("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv")    
+                       
+       #subset auto qa to exclude those that failed freesurfer    
+       auto_qa<- auto_qa[which(! auto_qa$scanid %in% exclude_list),]    
 
-    #read in auto qa csv  
-    auto_qa<- read.csv("/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv")  
+5) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv)    
+              
+       cor_autoqa_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"meanthickness_outlier"=c(cor(auto_qa$meanthickness_outlier,data$graycsflh),cor(auto_qa$meanthickness_outlier,data$graycsfrh),cor(auto_qa$meanthickness_outlier,data$graywhitelh),cor(auto_qa$meanthickness_outlier,data$graywhiterh),cor(auto_qa$meanthickness_outlier,data$left_euler),cor(auto_qa$meanthickness_outlier,data$right_euler)),"totalarea_outlier"=c(cor(auto_qa$totalarea_outlier,data$graycsflh),cor(auto_qa$totalarea_outlier,data$graycsfrh),cor(auto_qa$totalarea_outlier,data$graywhitelh),cor(auto_qa$totalarea_outlier,data$graywhiterh),cor(auto_qa$totalarea_outlier,data$left_euler),cor(auto_qa$totalarea_outlier,data$right_euler)),"cnr_outlier"=c(cor(auto_qa$cnr_outlier,data$graycsflh),cor(auto_qa$cnr_outlier,data$graycsfrh),cor(auto_qa$cnr_outlier,data$graywhitelh),cor(auto_qa$cnr_outlier,data$graywhiterh),cor(auto_qa$cnr_outlier,data$left_euler),cor(auto_qa$cnr_outlier,data$right_euler)),"snr_outlier"=c(cor(auto_qa$snr_outlier,data$graycsflh),cor(auto_qa$snr_outlier,data$graycsfrh),cor(auto_qa$snr_outlier,data$graywhitelh),cor(auto_qa$snr_outlier,data$graywhiterh),cor(auto_qa$snr_outlier,data$left_euler),cor(auto_qa$snr_outlier,data$right_euler)),"noutliers.thickness.rois_outlier"=c(cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.thickness.rois_outlier,data$right_euler)),"noutliers.lat.thickness.rois_outlier"=c(cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$right_euler)))    
 
-    #subset auto qa to exclude those that failed freesurfer  
-    auto_qa<- auto_qa[which(! auto_qa$scanid %in% exclude_list),]  
-
-5) Create a data frame with r values of the correlations of cnr and euler numbers and output correlation matrix to table (/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv)  
-
-    cor_autoqa_table<- data.frame("measure"=c("gray/csf lh","gray/csf rh", "gray/white lh","gray/white rh","left_euler","right_euler"),"meanthickness_outlier"=c(cor(auto_qa$meanthickness_outlier,data$graycsflh),cor(auto_qa$meanthickness_outlier,data$graycsfrh),cor(auto_qa$meanthickness_outlier,data$graywhitelh),cor(auto_qa$meanthickness_outlier,data$graywhiterh),cor(auto_qa$meanthickness_outlier,data$left_euler),cor(auto_qa$meanthickness_outlier,data$right_euler)),"totalarea_outlier"=c(cor(auto_qa$totalarea_outlier,data$graycsflh),cor(auto_qa$totalarea_outlier,data$graycsfrh),cor(auto_qa$totalarea_outlier,data$graywhitelh),cor(auto_qa$totalarea_outlier,data$graywhiterh),cor(auto_qa$totalarea_outlier,data$left_euler),cor(auto_qa$totalarea_outlier,data$right_euler)),"cnr_outlier"=c(cor(auto_qa$cnr_outlier,data$graycsflh),cor(auto_qa$cnr_outlier,data$graycsfrh),cor(auto_qa$cnr_outlier,data$graywhitelh),cor(auto_qa$cnr_outlier,data$graywhiterh),cor(auto_qa$cnr_outlier,data$left_euler),cor(auto_qa$cnr_outlier,data$right_euler)),"snr_outlier"=c(cor(auto_qa$snr_outlier,data$graycsflh),cor(auto_qa$snr_outlier,data$graycsfrh),cor(auto_qa$snr_outlier,data$graywhitelh),cor(auto_qa$snr_outlier,data$graywhiterh),cor(auto_qa$snr_outlier,data$left_euler),cor(auto_qa$snr_outlier,data$right_euler)),"noutliers.thickness.rois_outlier"=c(cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.thickness.rois_outlier,data$right_euler)),"noutliers.lat.thickness.rois_outlier"=c(cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsflh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graycsfrh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhitelh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$graywhiterh),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$left_euler),cor(auto_qa$noutliers.lat.thickness.rois_outlier,data$right_euler)))  
-
-    #write out table
-    write.csv(cor_autoqa_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv")  
+       #write out table  
+       write.csv(cor_autoqa_table,"/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv")    
 
 6) Read in demographics data from GO1 data release and merge with cnr/euler data then subset the data to only be GO1 (since GO1 data release only has GO1 data)  
 
-    #read in demographic data  
-    demos<- read.csv("/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv")  
-
-    #change scanid so can match demographics to data  
-    data2<- data  
-    data2$scanid<- as.character(data2$scanid)  
-    data2$scanid<- substring(data2$scanid,10,nchar(data2$scanid))  
-
-    #merge dxpmr4 and age into cnr and euler data  
-    data2$age<- demos$ageAtGo1Scan[match(data2$scanid,demos$scanid)]  
-    data2$dxpmr4<- demos$goassessDxpmr4[match(data2$scanid,demos$scanid)]  
-
-    #subset data to only go1 data (only have go1 dx)  
-    data2<- data2[! is.na(data2$dxpmr4),]  
+       #read in demographic data    
+       demos<- read.csv("/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv")    
+                       
+       #change scanid so can match demographics to data    
+       data2<- data    
+       data2$scanid<- as.character(data2$scanid)    
+       data2$scanid<- substring(data2$scanid,10,nchar(data2$scanid))    
+                       
+       #merge dxpmr4 and age into cnr and euler data    
+       data2$age<- demos$ageAtGo1Scan[match(data2$scanid,demos$scanid)]    
+       data2$dxpmr4<- demos$goassessDxpmr4[match(data2$scanid,demos$scanid)]    
+                       
+       #subset data to only go1 data (only have go1 dx)    
+       data2<- data2[! is.na(data2$dxpmr4),]    
 
 7) Create and output frequency plots with counts of each cnr/euler number value and scatterplots of each cnr/euler number measure against GO1 age, colored by diagnosis with mean (blue), mean - 2 SD (yellow), mean - 2.5 SD (orange), and mean - 3 SD (red) lines  
 
-    #write graphs to a pdf  
-    pdf("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots.pdf")  
-
-    #loop through columns in data and plot histogram and scatterplot for each measure  
-    for (i in 3:ncol(data)){  
-  
-      #get range and dynamically create binwidth for histogram (cnr and euler numbers have very different value ranges)  
-      bw<- (max(data[,i])-min(data[,i]))/10  
-
-    #histogram  
-    g<- ggplot(data, aes(x=data[,i])) +  
-      geom_histogram(binwidth=bw,colour="black", fill="white") +  
-      ggtitle(colnames(data)[i]) +  
-        xlab(colnames(data)[i])  
-  
-      print(g)  
-
-    #scatterplot  
-      h<- ggplot(data2, aes(x=age, y=data2[,i], color=dxpmr4)) +  
-        geom_point(shape=1) +  
-        ggtitle(paste("GO1",colnames(data2)[i],sep=" ")) +  
-        ylab(colnames(data2)[i]) +  
-        xlab("Age") +  
-        geom_hline(aes(yintercept=mean(data2[,i])), colour="blue", linetype="dashed") +  
-        geom_hline(aes(yintercept=mean(data2[,i])-2*sd(data2[,i])), colour="yellow", linetype="dashed") +  
-        geom_hline(aes(yintercept=mean(data2[,i])-2.5*sd(data2[,i])), colour="orange", linetype="dashed") +  
-        geom_hline(aes(yintercept=mean(data2[,i])-3*sd(data2[,i])), colour="red", linetype="dashed")   
-    
-      print(h)  
-  
-     }  
-
-    dev.off()  
+       #write graphs to a pdf    
+       pdf("/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots.pdf")    
+                       
+       #loop through columns in data and plot histogram and scatterplot for each measure    
+       for (i in 3:ncol(data)){    
+                                              
+       #get range and dynamically create binwidth for histogram (cnr and euler numbers have very different value ranges)    
+       bw<- (max(data[,i])-min(data[,i]))/10    
+                       
+       #histogram    
+       g<- ggplot(data, aes(x=data[,i])) +    
+       geom_histogram(binwidth=bw,colour="black", fill="white") +    
+       ggtitle(colnames(data)[i]) +    
+       xlab(colnames(data)[i])    
+                                       
+       print(g)    
+                       
+       #scatterplot    
+       h<- ggplot(data2, aes(x=age, y=data2[,i], color=dxpmr4)) +    
+       geom_point(shape=1) +    
+       ggtitle(paste("GO1",colnames(data2)[i],sep=" ")) +    
+       ylab(colnames(data2)[i]) +    
+       xlab("Age") +    
+       geom_hline(aes(yintercept=mean(data2[,i])), colour="blue", linetype="dashed") +    
+       geom_hline(aes(yintercept=mean(data2[,i])-2*sd(data2[,i])), colour="yellow", linetype="dashed") +    
+       geom_hline(aes(yintercept=mean(data2[,i])-2.5*sd(data2[,i])), colour="orange", linetype="dashed") +    
+       geom_hline(aes(yintercept=mean(data2[,i])-3*sd(data2[,i])), colour="red", linetype="dashed")     
+                                  
+        print(h)    
+                
+       }    
+                
+       dev.off()    
 
 
 8)  create a data frame with mean values for gray/csf cnr, gray/white cnr, and euler numbers across hemispheres 
 
-    #create a dataframe which will get the flags based on euler and cnr calculations  
-    flags<- data  
-
-    #get mean values for gray/csf cnr, gray/white cnr and euler numbers (average across hemispheres)  
-    flags$mean_euler<-(flags$left_euler+flags$right_euler)/2  
-    flags$mean_graycsf_cnr<- (flags$graycsflh+flags$graycsfrh)/2  
-    flags$mean_graywhite_cnr<- (flags$graywhitelh+flags$graywhiterh)/2  
-
-    #subset data frame to only IDs and averages  
-    flags<- flags[,c(1,2,10:12)]  
+       #create a dataframe which will get the flags based on euler and cnr calculations    
+       flags<- data    
+                       
+       #get mean values for gray/csf cnr, gray/white cnr and euler numbers (average across hemispheres)    
+       flags$mean_euler<-(flags$left_euler+flags$right_euler)/2    
+       flags$mean_graycsf_cnr<- (flags$graycsflh+flags$graycsfrh)/2    
+       flags$mean_graywhite_cnr<- (flags$graywhitelh+flags$graywhiterh)/2    
+                              
+       #subset data frame to only IDs and averages    
+       flags<- flags[,c(1,2,10:12)]    
 
 9) create variables to be used as cutoff values for cnr and euler number flagging qa (mean - 2 SD)  
 
-    #create variables that get the standard deviation for cnr and euler number averages
-    graycsf_cutoff<- mean(flags$mean_graycsf_cnr-(2*sd(flags$mean_graycsf_cnr)))  
-    graywhite_cutoff<- mean(flags$mean_graywhite_cnr-(2*sd(flags$mean_graywhite_cnr)))  
-    euler_cutoff<- mean(flags$mean_euler-(2*sd(flags$mean_euler)))  
+       #create variables that get the standard deviation for cnr and euler number averages  
+       graycsf_cutoff<- mean(flags$mean_graycsf_cnr-(2*sd(flags$mean_graycsf_cnr)))    
+       graywhite_cutoff<- mean(flags$mean_graywhite_cnr-(2*sd(flags$mean_graywhite_cnr)))    
+       euler_cutoff<- mean(flags$mean_euler-(2*sd(flags$mean_euler)))    
 
 10) flag subjects for each measure based on mean - 2 SD cutoff (binary flagged [1=yes, 0=no] column)
 
-    #create a binary flag column (1=yes, 0=no) for average cnr and euler numbers (<2 SD =1, >2 SD=0)  
-    flags$graycsf_flag<- NA  
-    flags$graywhite_flag<- NA  
-    flags$euler_flag<- NA  
-
-    for (i in 1:nrow(flags)){  
-      if (flags$mean_graycsf_cnr[i]<=graycsf_cutoff){  
-    flags$graycsf_flag[i]<- 1  
-    } else if (flags$mean_graycsf_cnr[i]>graycsf_cutoff){  
-    flags$graycsf_flag[i]<- 0   
-    }  
-    if (flags$mean_graywhite_cnr[i]<=graywhite_cutoff){  
-      flags$graywhite_flag[i]<- 1  
-    } else if (flags$mean_graywhite_cnr[i]>graywhite_cutoff){  
-      flags$graywhite_flag[i]<- 0   
-    }  
-    if (flags$mean_euler[i]<=euler_cutoff){  
-      flags$euler_flag[i]<- 1  
-    } else if (flags$mean_euler[i]>euler_cutoff){  
-      flags$euler_flag[i]<- 0   
-    }  
-
-    } # for (i in 1:nrow(flags)){  
+       #create a binary flag column (1=yes, 0=no) for average cnr and euler numbers (<2 SD =1, >2 SD=0)    
+       flags$graycsf_flag<- NA    
+       flags$graywhite_flag<- NA    
+       flags$euler_flag<- NA    
+                                     
+       for (i in 1:nrow(flags)){    
+       if (flags$mean_graycsf_cnr[i]<=graycsf_cutoff){    
+         flags$graycsf_flag[i]<- 1    
+       } else if (flags$mean_graycsf_cnr[i]>graycsf_cutoff){    
+         flags$graycsf_flag[i]<- 0     
+       }    
+       if (flags$mean_graywhite_cnr[i]<=graywhite_cutoff){    
+         flags$graywhite_flag[i]<- 1    
+       } else if (flags$mean_graywhite_cnr[i]>graywhite_cutoff){    
+         flags$graywhite_flag[i]<- 0     
+       }    
+       if (flags$mean_euler[i]<=euler_cutoff){    
+         flags$euler_flag[i]<- 1    
+       } else if (flags$mean_euler[i]>euler_cutoff){    
+         flags$euler_flag[i]<- 0     
+       }    
+                
+       } # for (i in 1:nrow(flags)){    
 
 11) Merge in auto qa number of outliers roi thickness flags  
 
@@ -680,15 +680,15 @@ Example:
 
 12) create a total outliers column in the data (which sums the number of flags across measures for each subject) and a binary flagged column which gets a 1 for a subject if there is at least 1 flagged measure for that subject and a 0 if there were no outliers in any measure for that subject  
 
-    #subset data frame to only IDs and flags  
-    flags<- flags[,c(1,2,6:9)]  
-
-    #create a total outliers column which gets the number of total outliers and a column which gets a binary flag 1=yes, 0=no  
-    flags$total_outliers<- NA  
-    x<- cbind(flags$graycsf_flag,flags$graywhite_flag,flags$euler_flag,flags$noutliers.thickness.rois_outlier)  
-    flags$total_outliers<- apply(x,1,sum)  
-    flags$flagged<- flags$total_outliers  
-    flags$flagged[flags$flagged>0]<- 1  
+       #subset data frame to only IDs and flags    
+       flags<- flags[,c(1,2,6:9)]    
+                        
+       #create a total outliers column which gets the number of total outliers and a column which gets a binary flag 1=yes, 0=no  
+       flags$total_outliers<- NA  
+       x<- cbind(flags$graycsf_flag,flags$graywhite_flag,flags$euler_flag,flags$noutliers.thickness.rois_outlier)    
+       flags$total_outliers<- apply(x,1,sum)    
+       flags$flagged<- flags$total_outliers    
+       flags$flagged[flags$flagged>0]<- 1    
 
 13) write out flagged csv (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2496.csv)  
 
@@ -696,11 +696,11 @@ Example:
 
 14) creates tables with number of subjects flagged based on the cnr/euler number qa flags by diagnosis and by age to check the biases of the qa flagging procedure towards age or diagnosis  
 
-    data2$flagged<- flags$flagged[match(data2$bblid,flags$bblid)]  
-
-    table(data2$flagged,data2$dxpmr4)  
-    table(data2$flagged,data2$age)  
-    mean(data2$age[data2$flagged==1])  
+       data2$flagged<- flags$flagged[match(data2$bblid,flags$bblid)]    
+                              
+       table(data2$flagged,data2$dxpmr4)    
+       table(data2$flagged,data2$age)    
+       mean(data2$age[data2$flagged==1])    
 
 
 ### Create SNR csv  
