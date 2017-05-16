@@ -2,7 +2,7 @@
 
 # Motivation:
 
-In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 437 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
+In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 437 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The three raters (Prayosha Villa, Jason Blake, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
 ***
 
