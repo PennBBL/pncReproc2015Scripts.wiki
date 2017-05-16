@@ -60,7 +60,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
 
 See the [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601) for Manual QA process for n1601, note that this is a different process than was done for the n2416 as the Snapshots process that is detailed for n1601 Manual QA returned unresolved technical difficulties when attempting to run for the n2416. This is most likely due to updates in X11 and Mac operating systems, however an older process for Manual QA was instead implemented for the n2416 in interest of time. 
 
-In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline") on all n2416 subjects, 2 manual raters were assigned to go over the ## FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The two raters (Jason Blake and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
+In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline") on all n2416 subjects, 2 manual raters were assigned to go over the 180 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The two raters (Jason Blake and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
 ***
 
@@ -107,10 +107,10 @@ in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc201
 ### Viewing and Assessing Images for Quality Assurance:
 
   1. After opening the tkmedit image the raters assessed the quality of the image by assessing the following things:  
-      * Check that all lobes are present, especially the ventral part of the temporal lobe 
-
-See the foll
-
+      * Poor segmentation of white matter surface. Pial surface extends past gray matter surface  
+      * Gray matter surface captures skull  
+      * Poor segmentation of lobes (common in temporal pole)  
+      * Pial surfaces not following gray and white matter as they should  
 
 5) After raters completed the aforementioned steps to review the assigned FreeSurfer images, they output a fsReviewExclude manual rating and notes as to why that rating was given in /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/n2416_FsManualQaReview.csv. fsReviewExlude 0=included in analyses, 1=excluded from analysis.  
 
