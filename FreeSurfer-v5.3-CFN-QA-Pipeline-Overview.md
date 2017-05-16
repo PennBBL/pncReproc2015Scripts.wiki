@@ -4,9 +4,9 @@
 
 After running the FreeSurfer longitudinal pipeline, it was discovered that much of the Go1 5.0 data was overwritten with version 5.3; thus leaving 25% of the sample with a different version. Does not impact Vandekar 2015 (analyses completed before this was done), but did impact ongoing work. GO1 FreeSurfer data had to be reprocessed so all subjects were processed with the same version.
 
-**Note:** in October 2016 it was decided that the automatic QA for GO should be based on GO1 metrics (mean and SD) for the outlier flags. Previously, the entire sample was used to calculate standard deviation cut offs for each region, and then applied to that same entire sample. Now, the sample is subset to only GO1 1601 subjects (from /data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv), then those subjects who were rated manually (from the manual assessment of structural image quality [see: Adon Rosen's project] data: /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv) as a 0 (bad data) were excluded. The SD cut offs for each region, laterality, and cnr/snr were then calculated based on this clean GO1 subset, and applied to the whole data set. The old script to run outlier flags was /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R and the final output is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n2496.csv. You will see the wiki updated to reflect new paths and steps below
+**Note:** in October 2016 it was decided that the automatic QA for GO should be based on GO1 metrics (mean and SD) for the outlier flags. Previously, the entire sample was used to calculate standard deviation cut offs for each region, and then applied to that same entire sample. Now, the sample is subset to only GO1 1601 subjects (from /data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv), then those subjects who were rated manually (from the manual assessment of structural image quality [see: Adon Rosen's project] data: /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv) as a 0 (bad data) were excluded. The SD cut offs for each region, laterality, and cnr/snr were then calculated based on this clean GO1 subset, and applied to the whole data set. The old script to run outlier flags was /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers.R and the final output is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.n1601.csv. You will see the wiki updated to reflect new paths and steps below
 
-**Update:** in late October/November 2016 after the QA scripts detailed below were run, 3 manual raters were assigned to go over the FreeSurfer outputs that were flagged by FreeSurfer automatic QA pipeline but not T1 QA pipeline (Adon Rosen's T1 QA pipeline, i.e. T1Exclude==0 in the data freeze file). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running an automated QA pipeline (the one detailed below). The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. For more detail on this process please see the wiki in this same repository entitled "FreeSurfer v5.3 CFN Manual QA Review Nov2016".
+**Update:** in late October/November 2016 after the QA scripts detailed below were run, 3 manual raters were assigned to go over the FreeSurfer outputs that were flagged by FreeSurfer automatic QA pipeline. This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running an automated QA pipeline (the one detailed below). The three raters (Prayosha Villa, Jason Blake, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. For more detail on this process please see the wiki in this same repository entitled [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601).
 
 # Scripts Overview:
 
@@ -35,10 +35,11 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * ROI- laterality thickness difference  
  * Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)  
  * Create SNR csv  
+ * Create summary of automatic flags csv  
 
 # Output:
 
-The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv
+The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
 
@@ -67,71 +68,51 @@ After Oct 2016 GO1 implementation (using GO1 to calculate SD cut-offs) but befor
 * noutliers.lat.thickness.rois_outlier- 96   
 * failed_freesurfer- 4 
 
-If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be excluded based on automatic QA. Three raters then reviewed all scans that were flagged for this automated QA but passed the T1 QA previously done (Adon Rosen's T1 QA pipeline), and determined if these scans should be ultimately included or excluded in analyses. (See wiki "FreeSurfer v5.3 CFN Manual QA Review Nov2016" for more detail).  
+If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be flagged based on automatic QA.  
 
-After this was implemented, out of the 436 total n1601 scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 395 were included in analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_v2.csv
-
-These new inclusions compared back to the n2496 file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv) shows that after re-including those 395 1601 scans that were ultimately included based on the manual FreeSurfer QA, the outlier flags are adjusted to reflect that information:
-
-* meanthickness_outlier- 64   
-* totalarea_outlier- 62   
-* SubCortGrayVol_outlier- 61  
-* CortexVol_outlier- 64 
-* CorticalWhiteMatterVol_outlier- 62  
-* cnr_outlier- 0 
-* snr_outlier- 63  
-* noutliers.thickness.rois_outlier- 66 
-* noutliers.lat.thickness.rois_outlier- 44  
-* failed_freesurfer- 4 
-
-This leads to an ultimate FreeSurfer "Final Exclude" (meaning excluded by either T1 QA, FreeSurfer Manual Review, or FreeSurfer automatic flags (for the remainder in the 2496 that aren't in the 1601)) exclusion of 249 scans and inclusion of 2247 for the n2496.  
-
+After this was implemented, out of the 437 total n1601 scans flagged for manual review, # were ultimately excluded from analysis after manual review, and # were included in analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_20170306.csv  
 
 All output from the QA pipeline:  
  * Aseg stats 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/n1601_aseg.stats.volume.csv
  * Mean thickness and total area  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_bilateral.meanthickness.totalarea.csv
  * Left hemisphere thickness 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.thickness.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_lh.aparc.stats.thickness.csv
  * Right hemisphere thickness 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.thickness.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_rh.aparc.stats.thickness.csv
  * Left hemisphere volume 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.volume.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_lh.aparc.stats.volume.csv
  * Right hemisphere volume 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.volume.csv  
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_rh.aparc.stats.volume.csv  
  * Left hemisphere area 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/lh.aparc.stats.area.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_lh.aparc.stats.area.csv
  * Right hemisphere area 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/rh.aparc.stats.area.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_rh.aparc.stats.area.csv
  * Euler number data
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv
  * CNR data
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv
  * CNR csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
+   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
  * Left hemisphere Euler number csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
+   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
  * Right hemisphere Euler number csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
+   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv
- * Correlation matrix of cnr and euler numbers  
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table.csv  
- * Correlation matrix of cnr/euler numbers and auto qa
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv  
- * Plots of cnr and euler number distributions  
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots.pdf  
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv
  * CNR and euler number flags csv  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_n2496.csv  
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n1601.csv  
  * SNR csv 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_snr.txt  
+ * Summary csv of automatic QA flags, and which subjects are flagged for Manual QA review  
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
 
 ***
 
 # QA Pipeline:
 
-**Wrapper Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
+**Wrapper Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
 
 **Requires:**  
  * subject list in the form of a text file (slist) (list of bblid/datexscanid)  
@@ -147,14 +128,17 @@ Example:
     `export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/`    
     `export PATH=$FREESURFER_HOME/bin/:$PATH` 
 
- * GO1 specific file paths so can calculate SD cut-offs based on GO1 and manual GO1 QA, and the SD threshold you wish to flag outliers based on
+ * GO1 specific file paths so can calculate SD cut-offs based on GO1 and manual GO1 QA, the SD threshold you wish to flag outliers based on, the subject number of the sample, and the demographics file    
     `sdthresh=2`  
     `go1_list=/data/joy/BBL/projects/pncReproc2015/antsCT/n1601_bblid_scanid_dateid.csv`    
-    `t1_qa=/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/n1601_summaryData/t1/n1601_t1QaData.csv`  
+    `t1_qa=/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_t1QaData_20170306.csv`  
+    `subjnum="n1601"`  
+    `demos=/data/joy/BBL/studies/pnc/subjectData/n1601_go1_datarel_073015.csv`  
 
 
-###Create subcortical volume segmentation csv - aseg stats  
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
+### Create subcortical volume segmentation csv - aseg stats  
+
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
 
 **Steps:**  
 
@@ -169,16 +153,18 @@ Example:
 
     `asegstats2table --subjectsfile=$slist -t $output_dir/aseg.stats/aseg.stats.volume.csv -m volume --skip`  
  
-3) The output table is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/aseg.stats.volume.csv  
+3) The output table is /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/n1601_aseg.stats.volume.csv  
 
-###Create mean QA data charts (thickness and surface area charts)
+### Create mean QA data charts (thickness and surface area charts)  
+
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh  
 
 **Requires:**  
-  * Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+  * Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
      * subject list (slist)
      * subject bblid specific directory (SUBJECTS_DIR)  
      * full path of directory where csv should be output (output_dir)  
+     * subject number of sample (subjnum)  
 
 **Steps:**  
 
@@ -187,6 +173,7 @@ Example:
     export OUTPUT_DIR=$2    
     export SUBJECTS_DIR=$3  
     slist=$1  
+    subjnum=$4  
 
 2) Checks to make sure that the aparc.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats)  
 
@@ -194,9 +181,9 @@ Example:
 	  mkdir $OUTPUT_DIR/aparc.stats   
     fi  
 
-3) Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv  
+3) Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1610_bilateral.meanthickness.totalarea.csv  
 
-    `echo bblid,scanid,rh.meanthickness,rh.totalarea,lh.meanthickness,lh.totalarea > $OUTPUT_DIR/aparc.stats/bilateral.meanthickness.totalarea.csv`  
+    `echo bblid,scanid,rh.meanthickness,rh.totalarea,lh.meanthickness,lh.totalarea > $OUTPUT_DIR/aparc.stats/"$subjnum"_bilateral.meanthickness.totalarea.csv`  
 
 4) Loops through subjects and pulls bblid and scanid from slist    
 
@@ -210,93 +197,95 @@ Example:
 
 7) If the files do exist, it greps for "MeanThickness" and "SurfArea" in each subject's aparc stats file created by recon-all  
 
-   (Steps 5-7)  
+        (Steps 5-7)    
+                                                  
+        ### RH MEAN THICKNESS AND TOTAL AREA ###  
+        ########################################  
+                subdir=$SUBJECTS_DIR/$i    
+                if [ ! -e "$subdir/stats/rh.aparc.stats" ]; then    
+                  echo "no rh.aparc.stats file for" $i    
+                  rmt="NA"    
+                  rta="NA"    
+                else    
+                  string=`grep MeanThickness,  $subdir/stats/rh.aparc.stats`     
+                  rmt=`echo $string | cut -d "," -f 4`    
+                  string=`grep SurfArea,  $subdir/stats/rh.aparc.stats`     
+                  rta=`echo $string | cut -d "," -f 4`    
+                fi    
+		                                                   
+        ### LH MEAN THICKNESS AND TOTAL AREA ###    
+        ########################################   
+                if [ ! -e "$subdir/stats/lh.aparc.stats" ]; then    
+                  echo "no lh.aparc.stats file for" $i    
+                  lmt="NA"    
+                  lta="NA"    
+                else    
+                  string=`grep MeanThickness,  $subdir/stats/lh.aparc.stats`     
+                  lmt=`echo $string | cut -d "," -f 4`    
+                  string=`grep SurfArea,  $subdir/stats/lh.aparc.stats`     
+                  lta=`echo $string | cut -d "," -f 4`    
+                fi    
 
-    ### RH MEAN THICKNESS AND TOTAL AREA ###
-    ########################################
-         subdir=$SUBJECTS_DIR/$i  
-         if [ ! -e "$subdir/stats/rh.aparc.stats" ]; then  
-            echo "no rh.aparc.stats file for" $i  
-            rmt="NA"  
-            rta="NA"  
-          else  
-             string=`grep MeanThickness,  $subdir/stats/rh.aparc.stats`   
-             rmt=`echo $string | cut -d "," -f 4`  
-             string=`grep SurfArea,  $subdir/stats/rh.aparc.stats`   
-             rta=`echo $string | cut -d "," -f 4`  
-          fi  
-		
-    ### LH MEAN THICKNESS AND TOTAL AREA ###  
-    ######################################## 
-         if [ ! -e "$subdir/stats/lh.aparc.stats" ]; then  
-             echo "no lh.aparc.stats file for" $i  
-             lmt="NA"  
-             lta="NA"  
-         else  
-             string=`grep MeanThickness,  $subdir/stats/lh.aparc.stats`   
-             lmt=`echo $string | cut -d "," -f 4`  
-             string=`grep SurfArea,  $subdir/stats/lh.aparc.stats`   
-             lta=`echo $string | cut -d "," -f 4`  
-          fi  
+8) It outputs this data into the table /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1601_bilateral.meanthickness.totalarea.csv    
 
-8) It outputs this data into the table /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/bilateral.meanthickness.totalarea.csv  
+    `echo $bblid,$scanid,$rmt,$rta,$lmt,$lta >> $OUTPUT_DIR/aparc.stats/"$subjnum"_bilateral.meanthickness.totalarea.csv`  
 
-    `echo $bblid,$scanid,$rmt,$rta,$lmt,$lta >> $OUTPUT_DIR/aparc.stats/bilateral.meanthickness.totalarea.csv`
+### Create parcellation csv's - aparc stats  
 
-###Create parcellation csv's - aparc stats 
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
 
 **Steps:**   
 
 1) Run aparcstats2table on each hemisphere/measure combination (left and right hemispheres for volume, thickness, and area). Subject's without aparc stats files are skipped using the --skip flag  
 
-2) Outputs this parcelation data into 6 tables in /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/ with the naming convention of [hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv  
+2) Outputs this parcelation data into 6 tables in /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/ with the naming convention of [subjnum]_[hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv    
 
-   (Steps 1-2)  
+        (Steps 1-2)    
+                            
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.thickness.csv -m thickness --skip      
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.thickness.csv -m thickness --skip      
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.volume.csv -m volume --skip      
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.volume.csv -m volume --skip      
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.area.csv --skip      
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.area.csv --skip    
 
-    aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.thickness.csv -m thickness --skip    
-    aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.thickness.csv -m thickness --skip    
-    aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.volume.csv -m volume --skip    
-    aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.volume.csv -m volume --skip    
-    aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.area.csv --skip    
-    aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.area.csv --skip  
+### Create CNR and Euler Numbers csv's  
 
-###Create CNR and Euler Numbers csv's
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh  
 
 **Requires:**  
-   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
+   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh
      * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_go3_freesurfer53_qa_run_list.txt)
      * subject bblid specific directory (SUBJECTS_DIR)
-     * full path to directory where files should be output (output_dir)
-     * subject specific surf directory (surf)
-     * subject specific mri directory (mri)
-     * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)  
+     * full path to directory where files should be output (output_dir)  
+     * subject number passed by QA script (subjnum)  
+   * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)  
 
 **Steps:**  
 
 1) Sets variables based on those passed by wrapper script  
 
-    export SUBJECTS_DIR=$2 
-    export OUTPUT_DIR=$3
-    slist=$1  
-    outdir=$OUTPUT_DIR/cnr 
-    file=$outdir/cnr_buckner.csv  
-    euler_file=$outdir/euler_number.csv  
+       export SUBJECTS_DIR=$2   
+       export OUTPUT_DIR=$3  
+       slist=$1    
+       subjum=$4  
+       outdir=$OUTPUT_DIR/cnr   
+       file=$outdir/cnr_buckner.csv    
+       euler_file=$outdir/euler_number.csv    
 
-2) Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv  
+2) Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv  
 
     echo "bblid,scanid,total,graycsflh,graycsfrh,graywhitelh,graywhiterh" > $file    
     echo "bblid,scanid,left_euler,right_euler" > $euler_file  
  
 3) Loops through subjects and pulls bblid and scanid from slist and creates variables for the surf and mri directories  
 
-    for i in $(cat $slist);do  
-      bblid=$(echo $i | cut -d"/" -f1)  
-      scanid=$(echo $i | cut -d"/" -f2)  
-      echo "working on subject" $i  
-      surf=`ls -d $SUBJECTS_DIR/$i/surf`    
-      mri=`ls -d $SUBJECTS_DIR/$i/mri`   
+        for i in $(cat $slist);do    
+        bblid=$(echo $i | cut -d"/" -f1)    
+        scanid=$(echo $i | cut -d"/" -f2)    
+        echo "working on subject" $i    
+        surf=`ls -d $SUBJECTS_DIR/$i/surf`      
+        mri=`ls -d $SUBJECTS_DIR/$i/mri`     
 
 4) Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)  
   
@@ -304,31 +293,31 @@ Example:
 
 5) Create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres    
 
-    #create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the 			variables then need to be cut in order to get just the number)     
+       #create variables for total cnr, gray/csf for left and right hemispheres and gray/white for left and right hemispheres (total and cnr variables are grepping the information from the subject specific file, the variables then need to be cut in order to get just the number)       
+                                      
+       total=`grep "total CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`    
+       total2=`echo $total |cut -f 4 -d " "`    
+       cnr=`grep "gray/white CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`    
+       graycsflh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 2 | cut -d " " -f 2`    
+       graycsfrh=`echo $cnr | cut -d "," -f 3 | cut -d "=" -f 2 | cut -d " " -f 2`    
+       graywhitelh=`echo $cnr | cut -d "," -f 1 | cut -d "=" -f 2 | cut -d " " -f 2`    
+       graywhiterh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 3 | cut -d " " -f 2`      
 
-     total=`grep "total CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
-     total2=`echo $total |cut -f 4 -d " "`  
-     cnr=`grep "gray/white CNR" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_cnr.txt"`  
-     graycsflh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 2 | cut -d " " -f 2`  
-     graycsfrh=`echo $cnr | cut -d "," -f 3 | cut -d "=" -f 2 | cut -d " " -f 2`  
-     graywhitelh=`echo $cnr | cut -d "," -f 1 | cut -d "=" -f 2 | cut -d " " -f 2`  
-     graywhiterh=`echo $cnr | cut -d "," -f 2 | cut -d "=" -f 3 | cut -d " " -f 2`    
-
-6) Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/cnr_buckner.csv)   
+6) Outputs CNR data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv)   
 
     `echo $bblid,$scanid,$total2,$graycsflh,$graycsfrh,$graywhitelh,$graywhiterh >> $file`  
 
 7) Runs mris_euler on the lh.orig.nofix and rh.orig.nofix files to calculate euler numbers for left and right hemispheres and outputs all measures into their subject specific euler files (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt and /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt)  
  
-    script -c "mris_euler_number $surf/lh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt"  
-    script -c "mris_euler_number $surf/rh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt"  
+       script -c "mris_euler_number $surf/lh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt"    
+       script -c "mris_euler_number $surf/rh.orig.nofix" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt"    
 
 8) Creates variables for left and right euler numbers by grepping from the lh/rh_euler.txt files  
  
-    left=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`  
-    right=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`
+       left=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_lh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`    
+       right=`grep ">" $SUBJECTS_DIR/$i/stats/$bblid"_"$scanid"_rh_euler.txt" | cut -d ">" -f 1 | cut -d "=" -f 4 | cut -d " " -f 2`  
 
-9) Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/euler_number.csv)  
+9) Outputs Euler number data into an appended table (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv)  
 
     `echo  $bblid,$scanid,$left,$right >> $euler_file`  
 
@@ -336,141 +325,145 @@ Example:
   * mris_euler must be run with script -c preceeding it so that the output can be put into a file  
   * The methods for this script were obtained from Chalavi, et al, BMC medical Imaging, 2012. doi:10.1186/1471-2342-12-27. [http://www.biomedcentral.com/1471-2342/12/27](http://www.biomedcentral.com/1471-2342/12/27)  
 
-###Flag subjects based on whether they are an outlier (>2sd) in any of the following fields
+### Flag subjects based on whether they are an outlier (>2sd) in any of the following fields  
 **Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers_go1_apply.R  
 
 **Requires:**  
-   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
-     * subjects directory (subjects.dir)  
+   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
+     * output directory (output_dir)  
+     * list of go1 subjects (go1_list)   
+     * standard deviation threshold for cut offs (sdthresh)  
+     * t1 qa file (t1_qa)  
+     * subject number of sample (subjnum)  
 
 **Steps:**  
 
 1) Create directory variables  
 
-    stats.dir<-file.path(subjects.dir)  
-    aparc.dir<-file.path(stats.dir, 'aparc.stats')  
-    aseg.dir<-file.path(stats.dir, 'aseg.stats')  
-    area.dir<-file.path(stats.dir, 'aparc.stats/area')  
-    curvature.dir<-file.path(stats.dir, 'aparc.stats/curvature')  
+        stats.dir<-file.path(subjects.dir)    
+        aparc.dir<-file.path(stats.dir, 'aparc.stats')    
+        aseg.dir<-file.path(stats.dir, 'aseg.stats')    
+        area.dir<-file.path(stats.dir, 'aparc.stats/area')    
+        curvature.dir<-file.path(stats.dir, 'aparc.stats/curvature')    
 
 2)  Create variables for files  
 
-    mean.file<-file.path(aparc.dir, 'bilateral.meanthickness.totalarea.csv')  
-    cnr.file<-file.path(stats.dir, 'cnr/cnr_buckner.csv')  
-    snr.file<-file.path(stats.dir, 'cnr/snr.txt')  
-    aseg.volume.file<-file.path(aseg.dir, 'aseg.stats.volume.csv')  
-    lh.thickness.file<-file.path(aparc.dir, 'lh.aparc.stats.thickness.csv')  
-    rh.thickness.file<-file.path(aparc.dir, 'rh.aparc.stats.thickness.csv')  
+       mean.file<-file.path(aparc.dir, paste(subjnum, '_bilateral.meanthickness.totalarea.csv',sep=""))  
+       cnr.file<-file.path(stats.dir, 'cnr', paste(subjnum, '_cnr_buckner.csv',sep=""))  
+       snr.file<-file.path(stats.dir, 'cnr', paste(subjnum, '_snr.txt',sep=""))  
+       aseg.volume.file<-file.path(aseg.dir, paste(subjnum, '_aseg.stats.volume.csv',sep=""))  
+       lh.thickness.file<-file.path(aparc.dir, paste(subjnum, '_lh.aparc.stats.thickness.csv',sep=""))  
+       rh.thickness.file<-file.path(aparc.dir, paste(subjnum, '_rh.aparc.stats.thickness.csv',sep=""))  
 
 3)  Read in mean, cnr, snr, and aseg data and merge into a file called full   
 
-    mean.data<-read.csv(mean.file, strip.white=TRUE)
-    mean.data$meanthickness<-rowMeans(mean.data[, c('rh.meanthickness', 'lh.meanthickness')])
-    mean.data$totalarea<-rowSums(mean.data[, c('rh.totalarea', 'lh.totalarea')])
-    mean.data<-mean.data[,!(grepl('lh', names(mean.data)) | grepl('rh', names(mean.data)))]
-    cnr.data<-read.csv(cnr.file, strip.white=TRUE, header=FALSE)
-    full<-mean.data
-    full$cnr<- cnr.data$V3[match(full$scanid,cnr.data$V2)]
-    snr.data<-try(read.table(snr.file, strip.white=TRUE, header=FALSE, col.names=c('subject', 'snr')))
-    if(is.data.frame(snr.data)){
-         snr.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(snr.data$subject), split="/")), 2, as.character)
-         snr.data<-snr.data[,-1]
-        full$snr<- snr.data$snr[match(full$scanid,snr.data$scanid)]
-     }
-    aseg.volume.data<-read.table(aseg.volume.file, strip.white=TRUE, header=TRUE)
-    aseg.volume.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(aseg.volume.data$Measure.volume), split="/")), 2, as.character)
-    aseg.volume.data<-aseg.volume.data[,c("bblid", "scanid", "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol")]
-    full$SubCortGrayVol<- aseg.volume.data$SubCortGrayVol[match(full$scanid,aseg.volume.data$scanid)]
-    full$CortexVol<- aseg.volume.data$CortexVol[match(full$scanid,aseg.volume.data$scanid)]
-    full$CorticalWhiteMatterVol<- aseg.volume.data$CorticalWhiteMatterVol[match(full$scanid,aseg.volume.data$scanid)]  
+       mean.data<-read.csv(mean.file, strip.white=TRUE)  
+       mean.data$meanthickness<-rowMeans(mean.data[, c('rh.meanthickness', 'lh.meanthickness')])  
+       mean.data$totalarea<-rowSums(mean.data[, c('rh.totalarea', 'lh.totalarea')])  
+       mean.data<-mean.data[,!(grepl('lh', names(mean.data)) | grepl('rh', names(mean.data)))]  
+       cnr.data<-read.csv(cnr.file, strip.white=TRUE, header=FALSE)  
+       full<-mean.data  
+       full$cnr<- cnr.data$V3[match(full$scanid,cnr.data$V2)]  
+       snr.data<-try(read.table(snr.file, strip.white=TRUE, header=FALSE, col.names=c('subject', 'snr')))  
+       if(is.data.frame(snr.data)){  
+              snr.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(snr.data$subject), split="/")), 2, as.character)  
+              snr.data<-snr.data[,-1]  
+              full$snr<- snr.data$snr[match(full$scanid,snr.data$scanid)]  
+       }  
+       aseg.volume.data<-read.table(aseg.volume.file, strip.white=TRUE, header=TRUE)  
+       aseg.volume.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(aseg.volume.data$Measure.volume), split="/")), 2, as.character)  
+       aseg.volume.data<-aseg.volume.data[,c("bblid", "scanid", "SubCortGrayVol", "CortexVol", "CorticalWhiteMatterVol")]  
+       full$SubCortGrayVol<- aseg.volume.data$SubCortGrayVol[match(full$scanid,aseg.volume.data$scanid)]  
+       full$CortexVol<- aseg.volume.data$CortexVol[match(full$scanid,aseg.volume.data$scanid)]  
+       full$CorticalWhiteMatterVol<- aseg.volume.data$CorticalWhiteMatterVol[match(full$scanid,aseg.volume.data$scanid)]    
 
 4) Read in thickness data and merge left and right thickness data into one file  
   
-    thickness.data<-read.table(lh.thickness.file, header=TRUE, strip.white=TRUE)
-    rh.thickness.data<-read.table(rh.thickness.file, header=TRUE, strip.white=TRUE)
-    thickness.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(thickness.data$lh.aparc.thickness), split="/")), 2, as.character)
-    rh.thickness.data[,c('bblid', 'scanid')]<-apply(do.call(rbind,strsplit(as.character(rh.thickness.data$rh.aparc.thickness), split="/")), 2, as.character)
-    rh.thickness.data<-rh.thickness.data[,-1]
-    thickness.data<-thickness.data[,-1]
-    thickness.data<-merge(thickness.data, rh.thickness.data, all=TRUE,by=c("scanid","bblid"))
-    rm('rh.thickness.data')  
+       thickness.data<-read.table(lh.thickness.file, header=TRUE, strip.white=TRUE)  
+       rh.thickness.data<-read.table(rh.thickness.file, header=TRUE, strip.white=TRUE)  
+       thickness.data[,c('bblid', 'scanid')]<-apply(do.call(rbind, strsplit(as.character(thickness.data$lh.aparc.thickness), split="/")), 2, as.character)  
+       rh.thickness.data[,c('bblid', 'scanid')]<-apply(do.call(rbind,strsplit(as.character(rh.thickness.data$rh.aparc.thickness), split="/")), 2, as.character)  
+       rh.thickness.data<-rh.thickness.data[,-1]  
+       thickness.data<-thickness.data[,-1]  
+       thickness.data<-merge(thickness.data, rh.thickness.data, all=TRUE,by=c("scanid","bblid"))  
+       rm('rh.thickness.data')    
 
 5)  Flag thickness data based on ROI outliers > 2SD of GO1 data (excluding manual rating of 0) 
 
-    lh.names<-grep('lh', names(thickness.data), value=TRUE)  
-    rh.names<-sub('lh', 'rh', lh.names)  
-    
-    #subset data to only those in list and then also exclude any one that failed manual qa from that list  
-    subset.data<-thickness.data[thickness.data$scanid %in% calc_subset_list$datexscanid,]  
-    subset.data$scanid_short<- calc_subset_list$scanid[match(subset.data$scanid,calc_subset_list$datexscanid)]  
-    subset.data$average_manual_qa<- manual_t1_qa$averageManualRating[match(subset.data$scanid_short,manual_t1_qa$scanid)]  
-    
-    subset.data<- subset.data[! subset.data$average_manual_qa=="0",]  
-    
-    tmp_lh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
-    tmp_lh[1]<- thickness.data$scanid  
-    colnames(tmp_lh)[1]<-"scanid"  
-    colnames(tmp_lh)[2:ncol(tmp_lh)]<- lh.names  
-    
-    tmp_rh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(rh.names)+1))  
-    tmp_rh[1]<- thickness.data$scanid  
-    colnames(tmp_rh)[1]<-"scanid"  
-    colnames(tmp_rh)[2:ncol(tmp_rh)]<- rh.names  
-    
-    #then calculate the 2SD cut off for each lh.name and rh.name and calculate if each subject in the full dataset is a SD outlier based on the threshold you set (sdthresh) calculated only one GO1 and non-0 manual QA subjects  
-    
-    for (i in lh.names){  
-    
-    sd_thresh<-(sdthresh*(sd(subset.data[,i])))  
-    
-    sd_above_value<- mean(subset.data[,i])+sd_thresh  
-    sd_below_value<- mean(subset.data[,i])-sd_thresh  
-    
-    tmp_lh[i]<- "0"  
-    tmp_lh[i][thickness.data[i]>sd_above_value]<- "1"  
-    tmp_lh[i][thickness.data[i]<sd_below_value]<- "1"  
-    
-    }  
-    for (i in rh.names){  
-    
-    sd_thresh<-(sdthresh*(sd(subset.data[,i])))  
-    
-    sd_above_value<- mean(subset.data[,i])+sd_thresh  
-    sd_below_value<- mean(subset.data[,i])-sd_thresh  
-    
-    tmp_rh[i]<- "0"  
-    tmp_rh[i][thickness.data[i]>sd_above_value]<- "1"  
-    tmp_rh[i][thickness.data[i]<sd_below_value]<- "1"  
-    }  
-    
-    tmp<- cbind(tmp_lh,tmp_rh[2:ncol(tmp_rh)])  
-    tmp2<-data.frame(sapply(tmp[2:ncol(tmp)], function(x) as.numeric(as.character(x))))  
-    tmp2<- cbind(tmp[1],tmp2)  
-    
-    ###get number of thickness ROIs (sum of 1's just calculated for each subject)  
-    # count number of outlying regions for each subject  
-    thickness.data$noutliers.thickness.rois<-rowSums(tmp2[2:ncol(tmp2)])  
-    
-
+       lh.names<-grep('lh', names(thickness.data), value=TRUE)    
+       rh.names<-sub('lh', 'rh', lh.names)    
+                         
+       #subset data to only those in list and then also exclude any one that failed manual qa from that list  
+       subset.data<-thickness.data[thickness.data$scanid %in% calc_subset_list$datexscanid,]  
+       subset.data$scanid_short<- calc_subset_list$scanid[match(subset.data$scanid,calc_subset_list$datexscanid)]  
+       subset.data$average_manual_qa<- manual_t1_qa$averageManualRating[match(subset.data$scanid_short,manual_t1_qa$scanid)]  
+                         
+       subset.data<- subset.data[! subset.data$average_manual_qa=="0",]  
+                         
+       tmp_lh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
+       tmp_lh[1]<- thickness.data$scanid  
+       colnames(tmp_lh)[1]<-"scanid"  
+       colnames(tmp_lh)[2:ncol(tmp_lh)]<- lh.names  
+                         
+       tmp_rh<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(rh.names)+1))  
+       tmp_rh[1]<- thickness.data$scanid  
+       colnames(tmp_rh)[1]<-"scanid"  
+       colnames(tmp_rh)[2:ncol(tmp_rh)]<- rh.names  
+                  
+           #then calculate the 2SD cut off for each lh.name and rh.name and calculate if each subject in the full dataset is a SD outlier based on the threshold you set (sdthresh) calculated only one GO1 and non-0 manual QA subjects  
+                  
+       for (i in lh.names){  
+                  
+       sd_thresh<-(sdthresh*(sd(subset.data[,i])))  
+                  
+       sd_above_value<- mean(subset.data[,i])+sd_thresh  
+       sd_below_value<- mean(subset.data[,i])-sd_thresh  
+           
+       tmp_lh[i]<- "0"  
+       tmp_lh[i][thickness.data[i]>sd_above_value]<- "1"  
+        tmp_lh[i][thickness.data[i]<sd_below_value]<- "1"  
+                  
+           }  
+           for (i in rh.names){  
+                  
+           sd_thresh<-(sdthresh*(sd(subset.data[,i])))  
+           
+           sd_above_value<- mean(subset.data[,i])+sd_thresh  
+           sd_below_value<- mean(subset.data[,i])-sd_thresh    
+             
+           tmp_rh[i]<- "0"    
+           tmp_rh[i][thickness.data[i]>sd_above_value]<- "1"    
+           tmp_rh[i][thickness.data[i]<sd_below_value]<- "1"    
+           }    
+                    
+           tmp<- cbind(tmp_lh,tmp_rh[2:ncol(tmp_rh)])    
+           tmp2<-data.frame(sapply(tmp[2:ncol(tmp)], function(x) as.numeric(as.character(x))))    
+           tmp2<- cbind(tmp[1],tmp2)    
+                    
+           ###get number of thickness ROIs (sum of 1's just calculated for each subject)    
+           # count number of outlying regions for each subject    
+           thickness.data$noutliers.thickness.rois<-rowSums(tmp2[2:ncol(tmp2)])    
+                         
+                            
 6)  Flag thickness data based on laterality > SD of GO1 data (excluding manual rating of 0)
 
-    ####number of outliers in laterality for each subject  
-    tmp_laterality<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
-    tmp_laterality[1]<- thickness.data$scanid  
-    colnames(tmp_laterality)[1]<-"scanid"  
-    colnames(tmp_laterality)[2:ncol(tmp_laterality)]<- lh.names  
-
-    for (i in lh.names){  
-    r_name<- paste("rh",substring(i,4,10000),sep="_")   
-    sd_above_value<-(mean((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name]))+(sdthresh*(sd((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name])))))  
-    sd_below_value<-(mean((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name]))-(sdthresh*(sd((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name])))))  
-
-    tmp_laterality[i]<- "0"  
-    tmp_laterality[i][(thickness.data[,i] - thickness.data[,r_name])/(thickness.data[,i] + thickness.data[,r_name])>sd_above_value]<- "1"  
-    tmp_laterality[i][(thickness.data[,i] - thickness.data[,r_name])/(thickness.data[,i] + thickness.data[,r_name])<sd_below_value]<- "1"  
-    }  
-
-    thickness.data$noutliers.lat.thickness.rois<-rowSums(tmp_laterality[2:ncol(tmp_laterality)])  
+       ####number of outliers in laterality for each subject  
+       tmp_laterality<-data.frame(matrix(NA, nrow=(nrow(thickness.data)),ncol=length(lh.names)+1))  
+       tmp_laterality[1]<- thickness.data$scanid  
+       colnames(tmp_laterality)[1]<-"scanid"  
+       colnames(tmp_laterality)[2:ncol(tmp_laterality)]<- lh.names  
+                     
+       for (i in lh.names){  
+       r_name<- paste("rh",substring(i,4,10000),sep="_")   
+       sd_above_value<-(mean((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name]))+(sdthresh*(sd((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name])))))  
+       sd_below_value<-(mean((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name]))-(sdthresh*(sd((subset.data[,i] - subset.data[,r_name])/(subset.data[,i] + subset.data[,r_name])))))  
+              
+       tmp_laterality[i]<- "0"  
+       tmp_laterality[i][(thickness.data[,i] - thickness.data[,r_name])/(thickness.data[,i] + thickness.data[,r_name])>sd_above_value]<- "1"  
+       tmp_laterality[i][(thickness.data[,i] - thickness.data[,r_name])/(thickness.data[,i] + thickness.data[,r_name])<sd_below_value]<- "1"  
+           }  
+              
+       thickness.data$noutliers.lat.thickness.rois<-rowSums(tmp_laterality[2:ncol(tmp_laterality)])  
   
 
 7)  Flag mean data (mean thickness, total surface area, Cortical volume, Subcortical gray matter, Cortical White matter) based on > 2 SD of GO1 data (excluding manual rating of 0)
@@ -533,8 +526,8 @@ Example:
   * For the ROI based measures we compute number of roi outliers for each subject then compute outliers across subjects for number of ROIs flagged.
   *  The measures that are flagged are based on comments here: http://saturn/wiki/index.php/QA  
 
-###Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa.R
+### Flag  (gray/csf flag, gray/white flag, euler number flag, number outliers rois thickness flag, total outliers)  
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa.R  
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh
