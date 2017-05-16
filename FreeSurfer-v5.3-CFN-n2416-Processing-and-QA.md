@@ -20,39 +20,39 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
 
 ### Paths for all output from the QA pipeline:  
  * Aseg stats 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/n2416_aseg.stats.volume.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/n2416_aseg.stats.volume.csv
  * Mean thickness and total area  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_bilateral.meanthickness.totalarea.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_bilateral.meanthickness.totalarea.csv
  * Left hemisphere thickness 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.thickness.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.thickness.csv
  * Right hemisphere thickness 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.thickness.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.thickness.csv
  * Left hemisphere volume 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.volume.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.volume.csv
  * Right hemisphere volume 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.volume.csv  
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.volume.csv  
  * Left hemisphere area 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.area.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.area.csv
  * Right hemisphere area 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.area.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.area.csv
  * Euler number data
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_euler_number.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_euler_number.csv
  * CNR data
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_cnr_buckner.csv
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_cnr_buckner.csv
  * CNR csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
+    * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
  * Left hemisphere Euler number csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
+    * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
  * Right hemisphere Euler number csv (subject specific)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
+    * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
  * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers)   
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2416.csv  
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2416.csv  
  * CNR and euler number flags csv    
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n2416.csv  
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n2416.csv  
  * SNR csv   
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_snr.txt  
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_snr.txt  
  * summary csv of outliers and if subject is ultimately flagged for manual review or not    
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv  
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv  
 
 # Manual FreeSurfer QA Review:  
 
