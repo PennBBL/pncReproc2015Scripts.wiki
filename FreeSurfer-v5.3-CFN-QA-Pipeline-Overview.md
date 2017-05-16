@@ -703,28 +703,28 @@ Example:
     mean(data2$age[data2$flagged==1])  
 
 
-###Create SNR csv  
-**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA.sh  
+### Create SNR csv  
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
 
 **Steps:**  
 
 1)  loop through subjects (slist) and run QA_TOOLS recon checker, not checking aseg data, output order of files, or logfile status for outliers or errors and without taking snapshots and output this information into a temporary file  
 
-    for i in $(cat $slist); do  
-    $QA_TOOLS/recon_checker -s $i -nocheck-aseg -nocheck-status -nocheck-outputFOF -no-snaps  
-    done > temp.txt  
+     for i in $(cat $slist); do    
+     $QA_TOOLS/recon_checker -s $i -nocheck-aseg -nocheck-status -nocheck-outputFOF -no-snaps  
+     done > temp.txt    
 
 2) grep for subject id (bblid/datexscanid) and output into temp2.txt  
 
-    grep "wm-anat-snr results" temp.txt | cut -d"(" -f2 | cut -d")" -f1 >temp2.txt  
+    `grep "wm-anat-snr results" temp.txt | cut -d"(" -f2 | cut -d")" -f1 >temp2.txt`    
 
 3)  loop through each bblid in temp.txt, and pull the snr value from temp.txt and output to temp3.txt 
     
-    for i in $(cat -n temp.txt | grep "wm-anat-snr results" | cut -f1); do  
-    echo $(sed -n "$(echo $i +2 | bc)p" temp.txt | cut -f1)  
-    done > temp3.txt 
+        for i in $(cat -n temp.txt | grep "wm-anat-snr results" | cut -f1); do    
+        echo $(sed -n "$(echo $i +2 | bc)p" temp.txt | cut -f1)    
+        done > temp3.txt   
 
-4)  append each subject's snr data into the snr.txt file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/snr.txt)  
+4)  append each subject's snr data into the snr.txt file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_snr.txt)  
 
 `paste temp2.txt temp3.txt > $output_dir/cnr/snr.txt`  
 
