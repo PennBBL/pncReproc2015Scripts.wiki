@@ -51,7 +51,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
     * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n2416.csv  
  * SNR csv   
     * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_snr.txt  
- * summary csv of outliers and if subject is ultimately flagged for manual review or not    
+ * Summary csv of outliers and if subject is ultimately flagged for manual review or not    
     * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv  
 
 # Manual FreeSurfer QA Review:  
