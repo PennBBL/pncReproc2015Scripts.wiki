@@ -16,9 +16,9 @@ Runs FreeSurfer version 5.3. The code is broken down into two main sections:
 # Output:
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
-  * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
+    * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/
  * Log files (.o and .e) for each subject
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/logs/  
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/logs/  
 
 ***
 
