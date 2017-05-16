@@ -13,59 +13,54 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
 # Automatic FreeSurfer QA:
 
 * FreeSurfer Automatic QA was run on n2412 subjects on CFN (4 subjects failed FreeSurfer **Note:** these are the same 4 subjects that failed previous FS iterations). 
-* Please see wiki under pncReproc2015Scripts repository entitled "FreeSurfer v5.3 CFN QA Pipeline" (https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) for a detailed description of the QA pipeline for FreeSurfer v5.3. 
+* Please see wiki under pncReproc2015Scripts repository entitled "FreeSurfer v5.3 CFN QA Pipeline Overview" (https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline-Overview) for a detailed description of the QA pipeline for FreeSurfer v5.3. 
 * This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer QA processing on CFN except for the following differences:
    *  The subject list used is:  
     `/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_freesurfer53_qa_run_list_n2416.txt`
-   *  The output files directs to:  
-     `/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416`  
 
 ### Paths for all output from the QA pipeline:  
  * Aseg stats 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aseg.stats/aseg.stats.volume.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats/n2416_aseg.stats.volume.csv
  * Mean thickness and total area  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/bilateral.meanthickness.totalarea.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_bilateral.meanthickness.totalarea.csv
  * Left hemisphere thickness 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/lh.aparc.stats.thickness.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.thickness.csv
  * Right hemisphere thickness 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/rh.aparc.stats.thickness.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.thickness.csv
  * Left hemisphere volume 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/lh.aparc.stats.volume.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.volume.csv
  * Right hemisphere volume 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/rh.aparc.stats.volume.csv  
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.volume.csv  
  * Left hemisphere area 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/lh.aparc.stats.area.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_lh.aparc.stats.area.csv
  * Right hemisphere area 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/aparc.stats/rh.aparc.stats.area.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n2416_rh.aparc.stats.area.csv
  * Euler number data
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/cnr/euler_number.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_euler_number.csv
  * CNR data
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/cnr/cnr_buckner.csv
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_cnr_buckner.csv
  * CNR csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt
  * Left hemisphere Euler number csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_lh_euler.txt
  * Right hemisphere Euler number csv (subject specific)
   * /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_rh_euler.txt  
- * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers) 
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/all.flags.go1.based.n2416.csv
- * Correlation matrix of cnr and euler numbers  
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/n2416/go1_go2_go3_fs53_cnr_euler_correlation_table.csv  
- * Correlation matrix of cnr/euler numbers and auto qa
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/n2416/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table.csv  
- * Plots of cnr and euler number distributions  
-  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/n2416/go1_go2_go3_fs53_cnr_euler_distribution_plots.pdf  
- * CNR and euler number flags csv  
-  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/cnr_euler_flags_n2416.csv  
- * SNR csv 
-   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/n2416/cnr/snr.txt
+ * Overall data (mean thickness, cnr, snr, total area, cortical and subcortical volume, and outliers)   
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2416.csv  
+ * CNR and euler number flags csv    
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n2416.csv  
+ * SNR csv   
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n2416_snr.txt  
+ * summary csv of outliers and if subject is ultimately flagged for manual review or not    
+   * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv  
 
 # Manual FreeSurfer QA Review:  
-# **FreeSurfer v5.3 CFN Manual QA Review Oct-Dec 2016**
 
 # Motivation:
 
-In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline"), 3 manual raters were assigned to go over the 437 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The three raters (Prayosha Villa, Jason Black, and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
+See the [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601)for Manual QA process for n1601, note that this is a different process than was done for the n2416 as the Snapshots process that is detailed for n1601 Manual QA returned unresolved technical difficulties when attempting to run for the n2416. This is most likely due to updates in X11 and Mac operating systems, however an older process for Manual QA was instead implemented for the n2416 in interest of time. 
+
+In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline") on all n2416 subjects, 2 manual raters were assigned to go over the ## FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The two raters (Jason Blake and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
 ***
 
@@ -73,7 +68,7 @@ In late October 2016 after running the FreeSurfer v5.3 CFN QA pipeline (detailed
 
 1) FreeSurfer scans to be manually rated were identified if they met the following criteria:
 
-  * If there is a 1 in any of the automatic QA flag columns for a subject (meanthickness_outlier, totalarea_outlier, SubCortGrayVol_outlier, CortexVol_outlier, CorticalWhiteMatterVol_outlier, cnr_outlier, snr_outlier, noutliers.thickness.rois_outlier, noutliers.lat.thickness.rois_outlier) in the FreeSurfer automatic QA file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n2496.csv)  
+  * If there is a 1 in any of the automatic QA flag columns for a subject (meanthickness_outlier, totalarea_outlier, SubCortGrayVol_outlier, CortexVol_outlier, CorticalWhiteMatterVol_outlier, snr_outlier, noutliers.thickness.rois_outlier, noutliers.lat.thickness.rois_outlier, graycsf_flag, graywhite_flag, euler_flag) in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv)  
 
 
 2) Each rater was assigned approximately 145 scans (out of the 437 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
