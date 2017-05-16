@@ -58,7 +58,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
 
 # Motivation:
 
-See the [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601)for Manual QA process for n1601, note that this is a different process than was done for the n2416 as the Snapshots process that is detailed for n1601 Manual QA returned unresolved technical difficulties when attempting to run for the n2416. This is most likely due to updates in X11 and Mac operating systems, however an older process for Manual QA was instead implemented for the n2416 in interest of time. 
+See the [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601) for Manual QA process for n1601, note that this is a different process than was done for the n2416 as the Snapshots process that is detailed for n1601 Manual QA returned unresolved technical difficulties when attempting to run for the n2416. This is most likely due to updates in X11 and Mac operating systems, however an older process for Manual QA was instead implemented for the n2416 in interest of time. 
 
 In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki "FreeSurfer v5.3 CFN QA Pipeline") on all n2416 subjects, 2 manual raters were assigned to go over the ## FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in the data freeze folder). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The two raters (Jason Blake and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
