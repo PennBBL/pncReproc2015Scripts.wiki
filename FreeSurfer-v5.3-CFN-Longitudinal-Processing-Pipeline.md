@@ -141,7 +141,7 @@ For more information see the FreeSurfer Wiki at: [FreeSurfer Longitudinal Wiki](
 **Output:**  
 
  * FreeSurfer longitudinal data for each subject/timepoint  
-  * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid]_[datexscanid].long.[bblid].long  
+    * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid]_[datexscanid].long.[bblid].long  
 
 **Steps:**  
 
@@ -175,7 +175,7 @@ For more information see the FreeSurfer Wiki at: [FreeSurfer Longitudinal Wiki](
         export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"  
         export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"  
 
-  * The FreeSurfer step2 wrapper script detailed above to be run to pass variables to these scripts
+  * The FreeSurfer step2 wrapper script detailed above to be run to pass variables to this scripts
 
 **Steps:**  
 
