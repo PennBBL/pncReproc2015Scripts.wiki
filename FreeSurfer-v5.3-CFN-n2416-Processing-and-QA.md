@@ -68,7 +68,20 @@ In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki 
 
 1) FreeSurfer scans to be manually rated were identified if they met the following criteria:
 
-  * If there is a 1 in any of the automatic QA flag columns for a subject (meanthickness_outlier, totalarea_outlier, SubCortGrayVol_outlier, CortexVol_outlier, CorticalWhiteMatterVol_outlier, snr_outlier, noutliers.thickness.rois_outlier, noutliers.lat.thickness.rois_outlier, graycsf_flag, graywhite_flag, euler_flag) in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv)  
+  * If there is a 1 in any of the following automatic QA flag columns for a subject:     
+       * meanthickness_outlier     
+       * totalarea_outlier  
+       * SubCortGrayVol_outlier  
+       * CortexVol_outlier   
+       * CorticalWhiteMatterVol_outlier   
+       * snr_outlier   
+       * noutliers.thickness.rois_outlier   
+       * noutliers.lat.thickness.rois_outlier   
+       * graycsf_flag    
+       * graywhite_flag   
+       * euler_flag    
+
+in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv)   
 
 
 2) Each rater was assigned approximately 145 scans (out of the 437 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
