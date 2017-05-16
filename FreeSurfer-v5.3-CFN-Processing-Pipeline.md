@@ -87,11 +87,11 @@ and moves on to the next subject.
 
 1) creates variables from the arguments passed to the script.  
 
-    export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"     
-    export SUBJECTS_DIR=$2  
-    export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"  
-    mprage=$1  
-    subjid=$3
+        export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"       
+        export SUBJECTS_DIR=$2    
+        export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"    
+        mprage=$1    
+        subjid=$3  
 
 2) runs recon-all -i (initial set up) to create each subject's unique subject/timepoint FS directory structure (surfpath from previous script: /data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/$bblid/$subjid)  
 
