@@ -68,7 +68,7 @@ In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki 
 
 1) FreeSurfer scans to be manually rated were identified if they met the following criteria:
 
-  * If there is a 1 in any of the following automatic QA flag columns for a subject:     
+  If there is a 1 in any of the following automatic QA flag columns for a subject:     
        * meanthickness_outlier     
        * totalarea_outlier  
        * SubCortGrayVol_outlier  
