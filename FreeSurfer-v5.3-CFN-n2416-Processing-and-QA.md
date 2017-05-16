@@ -83,87 +83,44 @@ In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki 
 
 in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv)   
 
-
-2) Each rater was assigned approximately 145 scans (out of the 437 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JB_snapshots.csv) in the directory:
+2) Each rater was assigned 90 scans (out of the 180 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JBManualQaList_n2416.csv) in the directory:
 
   ` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
 
-3) These FreeSurfer scans selected for manual review were transformed into "snapshots" (See: https://surfer.nmr.mgh.harvard.edu/fswiki/QATools) which are .html files that can be opened to examine FreeSurfer output images for quality. This was done using the following script:
+3) These FreeSurfer scans selected for manual review were opened using tkmedit (See: [tkmedit FS wiki](https://surfer.nmr.mgh.harvard.edu/fswiki/tkmedit)) which is a command to open a viewer to examine FreeSurfer output images for quality. This was done was running the following steps:  
 
-  ` /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/GetSnapshotsQaManualReview.sh`
-
-  This script does the following steps:  
 
 1. Sets up the appropriate FreeSurfer environment variables  
 
-       export FREESURFER_HOME="/share/apps/freesurfer/5.3.0" 
-       export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53"    
-       export QA_TOOLS="/data/joy/BBL/applications/QAtools_v1.1/"  
+        export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"   
+        export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"  
 
- 2. Makes variables with the subject list for each rater  
+2. Create a variable for each bblid's subject specific subject directory  
  
-        slist_PV="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PVManualQaList.csv"    
-        slist_JB="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JBManualQaList.csv"    
-        slist_KS="/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/KSManualQaList.csv"    
+`export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]"`   
 
-3. For each rater (JB, PV, then KS) it then creates and outputs the snapshots for each subject assigned to that rater into a subject specific html file in the rater's directory (within /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview)(only one rater process shown to save space here):  
+3. Open the image with pial surfaces loaded in tkmedit   
 
-       #Loops through the subject list for that rater     
-       for i in `cat $slist_PV`; do   
-       #Create a variable with gets the bblid and datexscanid for each subject iteration  
-       bblid=`echo $i | cut -d "/" -f 1`;  
-       datexscanid=`echo $i | cut -d "/" -f 2`;  
-  
-       #create a variable that gets the subject specific (bblid specific) subjects dir for that subject   
-       export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/"$bblid   
-  
-       #run the script to output a snapshot html file in each rater's directory, each firefox file will be named with the bblid and datexscanid    
-       echo "$QA_TOOLS/recon_checker -s $datexscanid -snaps-out "/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/PV_snapshots/"$bblid"_"$datexscanid".html" -snaps-only -snaps-overwrite"    
-  
-       done  
+`tkmedit datexscanid T1.mgz lh.pial -aux-surface rh.pial`  
 
-  * **Note:** When taking snapshots, the tkmedit and tksurfer windows that appear can't be blocked by other windows, and the screensaver can't be activated while these scripts are running. Otherwise, the script will take snapshots of the screensaver or the interfering windows.  
 
-4) The .html files for each FreeSurfer scan were output by this script into directories specific to each rater.
+### Viewing and Assessing Images for Quality Assurance:
 
- * Example directory: 
+  1. After opening the tkmedit image the raters assessed the quality of the image by assessing the following things:  
+      * Check that all lobes are present, especially the ventral part of the temporal lobe 
 
-  `/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JB_snapshots`  
- * Example snapshot:  
+See the foll
 
-  `/data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/JB_snapshots/99991_*x6217.html`  
 
-5) The raters were trained by Megan Quarmley and Lauren Beard utilizing the "**External Surface Method**" written by Derrek Hibar, Neda Jahanshad, Roberto Toro, Jerod Rasmussen, Theo van Erp, Esther Walton, Stefan Ehrlich (last updated May 4, 2014). This protocol was developed for several ENIGMA working groups utilizing FreeSurfer. (See: http://enigma.usc.edu/protocols/imaging-protocols/)
-
-### Viewing and Assessing Snapshots for Quality Assurance:
-
-  1. To view a snapshot file, cd into the directory that contains the .html snapshot file.
-  2. Type in the command line the following (example snapshot used here):  
-
-       ` firefox 99991_*x6217.html & `
-
-  3. This will bring up a web page in Firefox that is titled "Subject Index". Click the link with the subject ID of the subject you wish to view the snapshots for. You will then see a page with several image panels.  
-
-  4. Review each image panel (focusing on the final row of the html page) assessing the following things: 
-      * Check that all lobes are present, especially the ventral part of the temporal lobe
-      * It's best to focus on the external parcellations (being those in the final row of the html file). surfs/asegs are more difficult to read and often result in false flagging, whereas the external parcellations should be more clearly readable.
-      * Check for correct color labeling of a region, as well as reasonable shape (not being too large/small, missing chunks, etc).  
-          *  Color Region Key:
-http://episurg.pbworks.com/w/page/104391043/Mapping%20Electrodes%20to%20Atlases
-
-5) After raters completed the aforementioned steps to review the assigned FreeSurfer images, they coded them one of the following manual QA ratings:
- 
-  * 0 = FreeSurfer data should be excluded from analysis
-  * 1 = FreeSurfer data should be included in analysis  
-
+5) After raters completed the aforementioned steps to review the assigned FreeSurfer images, they output a fsReviewExclude manual rating and notes as to why that rating was given in /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview/n2416_FsManualQaReview.csv. fsReviewExlude 0=included in analyses, 1=excluded from analysis.  
 
 # Manual QA Review Output:
 
-Out of the 437 total scans flagged for manual review, 41 were ultimately excluded from analysis after manual review, and 396 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 1,526 scans included, and 75 scans excluded from the n1601 analyses.
+Out of the 180 total scans flagged for manual review, 56 were ultimately excluded from analysis after manual review, and 124 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 2,278 scans included, and 138 scans excluded from the n2416 analyses.  
 
-These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_t1QaData_20170306.csv
+These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/t1struct/n2416_t1QaData_20170516.csv  
 
-  * Data dictionary for FreeSurfer columns in the t1QADataDictionary_v2-20170403.txt file in that same directory:
+  * Data dictionary for FreeSurfer columns is in the /data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/t1QADataDictionary_v2-20170403.txt file:
     * fsFlag = A binary flag indicating if a subject's data was "flagged" for manual review by the FreeSurfer Automatic QA pipeline (1=flagged for manual review, 0=not flagged by manual review) MQ (20161215)  
     * fsReviewExclude = A binary flag indicating if the subject's data was excluded based on manual review by either Kevin Seelaus, Jason Blake, or Prayosha Villa. Only images which were flagged by FS Automatic QA (noted in fsFlag column) were reviewed manually (0=reviewed manually and ultimately included, 1=reviewed manually and ultimately excluded, NA= not reviewed manually) MQ (20161215)
-    * fsFinalExclude = A binary flag indicating if the subject's data is excluded or not, this is a combination of the averageManualRating column and the fsReviewExclude column (0=included by both fsReviewExclude and averageManualRating; 1=excluded by either fsReviewExclude or averageManualRating) MQ (20170515)
+    * fsFinalExclude = A binary flag indicating if the subject's data is excluded or not, this is a combination of the averageManualRating column and the fsReviewExclude column (0=included by both fsReviewExclude and averageManualRating; 1=excluded by either fsReviewExclude or averageManualRating) MQ (20170515)  
