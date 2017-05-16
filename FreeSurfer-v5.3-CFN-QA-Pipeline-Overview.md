@@ -241,13 +241,13 @@ Example:
 2) Outputs this parcelation data into 6 tables in /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/ with the naming convention of [subjnum]_[hemi lh/rh].aparc.stats.[measurement volume/thickness/area].csv    
 
         (Steps 1-2)    
-                            
-        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.thickness.csv -m thickness --skip      
-        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.thickness.csv -m thickness --skip      
-        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.volume.csv -m volume --skip      
-        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.volume.csv -m volume --skip      
-        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/lh.aparc.stats.area.csv --skip      
-        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/rh.aparc.stats.area.csv --skip    
+                                          
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_lh.aparc.stats.thickness.csv -m thickness --skip  
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_rh.aparc.stats.thickness.csv -m thickness --skip  
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_lh.aparc.stats.volume.csv -m volume --skip  
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_rh.aparc.stats.volume.csv -m volume --skip  
+        aparcstats2table --hemi lh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_lh.aparc.stats.area.csv --skip  
+        aparcstats2table --hemi rh --subjectsfile=$slist -t $output_dir/aparc.stats/"$subjnum"_rh.aparc.stats.area.csv --skip          
 
 ### Create CNR and Euler Numbers csv's  
 
@@ -255,37 +255,45 @@ Example:
 
 **Requires:**  
    *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh
-     * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_go3_freesurfer53_qa_run_list.txt)
-     * subject bblid specific directory (SUBJECTS_DIR)
-     * full path to directory where files should be output (output_dir)  
-     * subject number passed by QA script (subjnum)  
+       * subject list (slist) (/data/joy/BBL/studies/pnc/subjectData/go1_go2_go3_freesurfer53_qa_run_list.txt)
+       * subject bblid specific directory (SUBJECTS_DIR)
+       * full path to directory where files should be output (output_dir)  
+       * subject number passed by QA script (subjnum)  
    * FreeSurfer specific environments be set (FREESURFER_HOME and QA_TOOLS)  
 
 **Steps:**  
 
 1) Sets variables based on those passed by wrapper script  
 
-       export SUBJECTS_DIR=$2   
-       export OUTPUT_DIR=$3  
-       slist=$1    
-       subjum=$4  
-       outdir=$OUTPUT_DIR/cnr   
-       file=$outdir/cnr_buckner.csv    
-       euler_file=$outdir/euler_number.csv    
+         #set freesurfer specific variables (unique to GO1/GO2 and cfn)  
+         export SUBJECTS_DIR=$2  
+         export OUTPUT_DIR=$3  
+         export QA_TOOLS=/data/joy/BBL/applications/QAtools_v1.1/  
+         export FREESURFER_HOME=/share/apps/freesurfer/5.3.0/  
+         export PATH=$FREESURFER_HOME/bin/:$PATH  
+         subjnum=$4  
+                    
+         #set subject list, directory to output aggregated files to, and the filenames of those aggregate files  
+         slist=$1  
+         outdir=$OUTPUT_DIR/cnr  
+                    
+         file=$outdir/"$subjnum"_cnr_buckner.csv  
+         euler_file=$outdir/"$subjnum"_euler_number.csv  
+
 
 2) Creates and outputs headers to the aggregate files /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_cnr_buckner.csv and /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_euler_number.csv  
 
-    echo "bblid,scanid,total,graycsflh,graycsfrh,graywhitelh,graywhiterh" > $file    
-    echo "bblid,scanid,left_euler,right_euler" > $euler_file  
+         echo "bblid,scanid,total,graycsflh,graycsfrh,graywhitelh,graywhiterh" > $file      
+         echo "bblid,scanid,left_euler,right_euler" > $euler_file    
  
 3) Loops through subjects and pulls bblid and scanid from slist and creates variables for the surf and mri directories  
 
         for i in $(cat $slist);do    
-        bblid=$(echo $i | cut -d"/" -f1)    
-        scanid=$(echo $i | cut -d"/" -f2)    
-        echo "working on subject" $i    
-        surf=`ls -d $SUBJECTS_DIR/$i/surf`      
-        mri=`ls -d $SUBJECTS_DIR/$i/mri`     
+          bblid=$(echo $i | cut -d"/" -f1)    
+          scanid=$(echo $i | cut -d"/" -f2)    
+          echo "working on subject" $i    
+          surf=`ls -d $SUBJECTS_DIR/$i/surf`      
+          mri=`ls -d $SUBJECTS_DIR/$i/mri`     
 
 4) Runs mri_cnr on the orig.mgz file to calculate cnr and outputs all measures into their subject specific CNR file (/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]/[datexscanid]/[bblid]_[datexscanid]_cnr.txt)  
   
