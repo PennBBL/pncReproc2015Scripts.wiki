@@ -51,7 +51,7 @@ For more information see the FreeSurfer Wiki at: [FreeSurfer Longitudinal Wiki](
 **Output:**  
 
  * FreeSurfer averaged template for each subject  
-  * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid].long  
+    * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid].long  
 
 **Steps:**  
 
