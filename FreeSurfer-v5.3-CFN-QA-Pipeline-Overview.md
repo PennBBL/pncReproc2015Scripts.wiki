@@ -142,11 +142,11 @@ Example:
 
 **Steps:**  
 
-1) Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats)  
+1) Checks to make sure that the aseg.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aseg.stats)    
 
-    if [ ! -e "$output_dir/aseg.stats" ]; then  
-	mkdir -p $output_dir/aseg.stats
-    fi  
+        if [ ! -e "$output_dir/aseg.stats" ]; then    
+          mkdir -p $output_dir/aseg.stats  
+        fi    
 
 
 2) It then runs asegstats2table which takes each subject's subcortical stats file created by recon-all and outputs the data into a table in which each row is a subject and each column is a segmentation volume (in mm3). If a subject is missing their aseg file then that subject is skipped (using the --skip argument to asegstats2table).  
@@ -170,16 +170,16 @@ Example:
 
 1) Sets variables based on those passed by wrapper script
 
-    export OUTPUT_DIR=$2    
-    export SUBJECTS_DIR=$3  
-    slist=$1  
-    subjnum=$4  
+        export OUTPUT_DIR=$2      
+        export SUBJECTS_DIR=$3    
+        slist=$1    
+        subjnum=$4    
 
 2) Checks to make sure that the aparc.stats csv does not exist, and if it doesn't then make the appropriate directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats)  
 
-    if [ ! -e $OUTPUT_DIR/aparc.stats ]; then  
-	  mkdir $OUTPUT_DIR/aparc.stats   
-    fi  
+        if [ ! -e $OUTPUT_DIR/aparc.stats ]; then    
+            mkdir $OUTPUT_DIR/aparc.stats     
+        fi    
 
 3) Creates and outputs headers to the aggregate file /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/aparc.stats/n1610_bilateral.meanthickness.totalarea.csv  
 
@@ -187,9 +187,9 @@ Example:
 
 4) Loops through subjects and pulls bblid and scanid from slist    
 
-     for i in $(cat $slist); do  
-         bblid=$(echo $i | cut -d"/" -f1)  
-         scanid=$(echo $i | cut -d"/" -f2)  
+        for i in $(cat $slist); do    
+           bblid=$(echo $i | cut -d"/" -f1)    
+           scanid=$(echo $i | cut -d"/" -f2)    
   
 5) Checks for the subject's right and left aparc.stats files  
 
