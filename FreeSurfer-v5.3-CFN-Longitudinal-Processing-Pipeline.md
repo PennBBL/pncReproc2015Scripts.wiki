@@ -19,13 +19,13 @@ For more information see the FreeSurfer Wiki at: [FreeSurfer Longitudinal Wiki](
 # Output:
 
  * FreeSurfer data for each subject (mri, stats, surf, label)
-  * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid]_[datexscanid]
+    * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid]_[datexscanid]
  * FreeSurfer averaged template for each subject  
-  * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid].long  
+    * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid].long  
  * FreeSurfer longitudinal data for each subject/timepoint  
-  * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid]_[datexscanid].long.[bblid].long  
+    * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/[bblid]_[datexscanid].long.[bblid].long  
  * Log files (.o and .e) for each subject  
-  * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/logs/  
+    * /data/joy/BBL/projects/pncReproc2015/freesurferLongitudinal/logs/  
 
 ***
 
