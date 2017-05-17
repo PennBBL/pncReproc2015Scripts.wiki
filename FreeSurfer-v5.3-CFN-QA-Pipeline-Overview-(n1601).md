@@ -29,7 +29,7 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * Cortical volume
   * Subcortical gray matter
   * Cortical White matter
-  * CNR (Gray/CSF and White/CSF)  
+  * CNR  
   * Euler number  
   * SNR
   * ROI- Raw cortical thickness
