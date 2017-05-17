@@ -29,16 +29,19 @@ n      FLAGS
 -----------------
 1308   [No flags]
 98    A
-65     B
-70      C
-75     D
-75     E
-8      BD
-10      BE
-50     DE
-3      BCD
-8      BDE
-17     CDE
+51     B
+40      C
+23     D
+16     E
+0      BD
+2      BE
+4     BC
+23      DE
+7      CE
+2     CD
+0      BCD
+0      BDE
+14     CDE
 3      BCDE
 ```
 In summary, the total sample size was __n = 1308__ with voxelwise exclusion applied and __n = 1359__ without applying voxelwise exclusion (criterion __B__).
@@ -109,17 +112,21 @@ The table of exclusions follows. The left-hand column indicates the number of su
 ```
 n      FLAGS
 -----------------
+2043   [No flags]
 98 + 10 = 108    A
-65 + 38 = 103    B
-70 + 22 = 92     C
-75 + 13 = 88     D
-75 + 10 = 85    E
-8 + 2 = 10     BD
-10 + 2 = 12      BE
-50 + 6 = 56     DE
-3 + 1 = 4     BCD
-8 + 2 = 10     BDE
-17 + 4 = 21     CDE
+51 + 35 = 86    B
+40 + 17 = 57     C
+23  + 7 = 30    D
+16 + 4 = 20    E
+0 + 0 = 0      BD
+2 + 0 = 2     BE
+4 + 1 = 5    BC
+23 + 6 = 29     DE
+7 + 6 = 13     CE
+2 + 0 = 2    CD
+0 + 0 = 0      BCD
+0 + 0 = 0     BDE
+14 + 3 = 17    CDE
 3 + 1 = 4     BCDE
 
 ```
