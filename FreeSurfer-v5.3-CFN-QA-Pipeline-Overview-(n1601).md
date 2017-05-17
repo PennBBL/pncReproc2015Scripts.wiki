@@ -16,7 +16,7 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers_go1_apply.R  
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa_go1_apply.R  
-    * /home/mquarmley/pncReproc2015Scripts/freesurfer/sum_flags_auto_qa_for_manual_review.R  
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/sum_flags_auto_qa_for_manual_review.R  
 
 Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
  * Create subcortical volume segmentation csv - aseg stats
@@ -40,10 +40,11 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
-The csv that contains the final QA is:   
-      *  /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv 
-and for a summary of those flagged for manual review:   
-      *  /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
+The csv that contains the final QA is:  
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv  
+
+and for a summary of those flagged for manual review:  
+  * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
 
@@ -61,20 +62,22 @@ Previously before Oct 2016 GO1 implementation:
 
 After Oct 2016 GO1 implementation (using GO1 to calculate SD cut-offs) but before post-automatic QA manual review:  
 
-* meanthickness_outlier- 124   
-* totalarea_outlier- 109   
-* SubCortGrayVol_outlier- 107  
-* CortexVol_outlier- 117  
-* CorticalWhiteMatterVol_outlier- 105  
-* cnr_outlier- 0  
-* snr_outlier- 122   
-* noutliers.thickness.rois_outlier- 132  
-* noutliers.lat.thickness.rois_outlier- 96   
+* meanthickness_outlier- 86     
+* totalarea_outlier- 68     
+* SubCortGrayVol_outlier- 64    
+* CortexVol_outlier- 69    
+* CorticalWhiteMatterVol_outlier- 68   
+* snr_outlier- 87     
+* noutliers.thickness.rois_outlier- 83    
+* noutliers.lat.thickness.rois_outlier- 73     
+* Gray/CSF outlier- 10    
+* Gray/White outlier- 34  
+* Euler number outlier- 106  
 * failed_freesurfer- 4 
 
-If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be flagged based on automatic QA.  
+If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be flagged for manual QA review based on automatic QA.  
 
-After this was implemented, out of the 437 total n1601 scans flagged for manual review, 41 were excluded from analysis after manual review, and 396 were included in analyses. After also considering average manual t1 rating (from Adon Rosen's pipeline), there were ultimately 1,526 scans included, and 75 scans excluded from the n1601 analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_20170306.csv  
+After this was implemented, 410 were flagged for manual review. Subjects had been flagged previously for manual review so a few extra scans (inclusive of the 410 flagged) were reviewed manually than were flagged by the newest iteration of automatic QA. Out of the 437 total n1601 scans manually reviewed, 41 were excluded from analysis after manual review, and 396 were included in analyses. After also considering average manual t1 rating (from Adon Rosen's pipeline), there were ultimately 1,526 scans included, and 75 scans excluded from the n1601 analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_20170306.csv. See the [n1601 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601) for more information.  
 
 All output from the QA pipeline:  
  * Aseg stats 
@@ -783,4 +786,60 @@ Example:
 `rm -f temp*.txt`  
 
 **Notes:**  
- * More information on the recon_checker command can be found on the FreeSurfer QA TOOLS wiki [https://surfer.nmr.mgh.harvard.edu/fswiki/QATools](https://surfer.nmr.mgh.harvard.edu/fswiki/QATools)
+ * More information on the recon_checker command can be found on the FreeSurfer QA TOOLS wiki [https://surfer.nmr.mgh.harvard.edu/fswiki/QATools](https://surfer.nmr.mgh.harvard.edu/fswiki/QATools)  
+
+### Create automatic QA flag summary csv   
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
+
+**Steps:**  
+
+1) create variables for the automatic qa output of flags and cnr/euler number output    
+
+`go1_flag=$output_dir/all.flags.go1.based."$subjnum".csv`  
+`euler_flag=$output_dir/cnr_euler_flags_go1_based_"$subjnum".csv`  
+
+**Script:** /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/sum_flags_auto_qa_for_manual_review.R        
+
+**Requires:**  
+   *  Arguments passed by /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/QA_go1_apply.sh  
+      * full path to directory where csv's should be output (output_dir)  
+      * csv of automatic flags from QA (go1_flag)    
+      * csv of atuomatic cnr/euler number flags from QA (euler_flag)  
+      * t1 qa list (t1_qa)  
+      * subject number in sample (subjnum)    
+
+**Steps:**  
+
+1) Sets variables based on those passed by wrapper script and read in automatic qa csv's and t1 qa  
+
+         output.dir<-commandArgs(TRUE)[1]  
+         subjnum<-commandArgs(TRUE)[2]  
+         go1_flag<-read.csv(commandArgs(TRUE)[3])  
+         euler_flag<-read.csv(commandArgs(TRUE)[4])  
+         t1_qa<- read.csv(commandArgs(TRUE)[5])  
+
+2) Creates data sheet for output of all columns which are included in flagging for review, and merge in the euler and cnr data  
+
+         flags<- go1_flag[,c(1:2,12:16,18:20)]  
+               
+         #merge in the euler number columns (gray/white cnr, gray/csf cnr, euler number)  
+         flags$graycsf_flag<- euler_flag$graycsf_flag[match(flags$scanid,euler_flag$scanid)]  
+         flags$graywhite_flag<- euler_flag$graywhite_flag[match(flags$scanid,euler_flag$scanid)]  
+         flags$euler_flag<- euler_flag$euler_flag[match(flags$scanid,euler_flag$scanid)]  
+
+3) Creates summary column which gets a sum of the flags in the csv (ones used for qa flagging) to get total outliers  
+
+`flags$total_outliers<- rowSums(flags[,3:13])`  
+
+4) Creates a column that gets a binary 1 (flagged) or 0 (not flagged) if the subject is flagged or not, based on if they have one or more total outlier defined above  
+
+        flags$fsFlag<- "NA"  
+        flags$fsFlag[which(flags$total_outliers==0)]<- "0"  
+        flags$fsFlag[which(flags$total_outliers>0)]<- "1"  
+
+5) Output the summary qa file  
+
+        write.csv(flags, file.path(output.dir, paste('auto.qa.summary.flags.go1.based.' , subjnum,'.csv', sep='')), quote=FALSE, row.names=FALSE)  
+        cat('wrote file to', file.path(output.dir, paste('auto.qa.summary.flags.go1.based.' , subjnum,'.csv', sep='')), '\n')  
+  
+
