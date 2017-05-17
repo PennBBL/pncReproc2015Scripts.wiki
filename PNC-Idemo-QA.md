@@ -14,11 +14,9 @@ We flagged 293 subjects based on five categories:
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/QA/n1601_idemo_AssembleQA.R) used to do this. 
 
-This is the path to the output QA: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA.csv`
+This is the path to the output QA: `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/idemo/n1601_idemo_QA_20170426.csv`
 
-The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
-
-[ @angelgar it doesn't look like these paths are current. . . can you update?]
+The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/idemo/n1601_idemo_QA_Dictionary_20170426.txt`
 
 More extensive documentation for each specific inclusion criterion follows.
 
@@ -99,11 +97,9 @@ We flagged 293 in 1601 sample and extra 80 subjects in the 2,416 longitudinal sa
 
 This is the [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/idemo/goReprocessingLongitudinalVals/QA/n815_idemo_AssembleQA.R) used to do this. 
 
-This is the path to the output QA: `/data/joy/BBL/projects/pncReproc2015/idemo/goReprocesingWholeSample_2017Mar24/n2416_idemo_FinalQA.csv`
+This is the path to the output QA: `/data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/idemo/n2416_idemo_QA_20170426.csv`
 
-The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/idemo/n1601_idemo_FinalQA_Dictionary.txt`
-
-[ @angelgar : I am confused about these paths above. This is longitudinal QA, why are they in the 1601 directory? and the first path has non-standard naming and is not in the 2416 data freeze].   
+The data dictionary can be found here: `/data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/idemo/n2416_idemo_QA_Dictionary_20170426.txt` 
 
 More extensive documentation for each specific inclusion criterion can be found in the first section of this wiki.
 
@@ -130,10 +126,7 @@ n      FLAGS
 3 + 1 = 4     BCDE
 
 ```
-In summary, the total sample size was __n = 2043__ with voxelwise exclusion applied and __n = 1359 + 770 = 2129__ without applying voxelwise exclusion (criterion __B__).
-
-[ @angelgar: why do you have a "1359 + 770" without voxelwise, but not a similar syntax for voxelwise?  Would make parallel and again clarify what the "+" denotes. I follow you but likely to confuse others]
-
+In summary, the total sample size was __n = 1308 + 735 = 2043__ with voxelwise exclusion applied and __n = 1359 + 770 = 2129__ without applying voxelwise exclusion (criterion __B__).
 
 ## Assessment of reproducibility
 
