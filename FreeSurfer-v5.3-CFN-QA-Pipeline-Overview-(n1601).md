@@ -15,7 +15,8 @@ After running the FreeSurfer longitudinal pipeline, it was discovered that much 
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/aparc.stats.meanthickness.totalarea.sh
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_number_calculation.sh
     * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/flag_outliers_go1_apply.R  
-    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa.R
+    * /data/joy/BBL/projects/pncReproc2015/pncReproc2015Scripts/freesurfer/cnr_euler_qa_go1_apply.R  
+    * /home/mquarmley/pncReproc2015Scripts/freesurfer/sum_flags_auto_qa_for_manual_review.R  
 
 Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs several csv's with subject specific QA data. The code is broken down into seven main sections:
  * Create subcortical volume segmentation csv - aseg stats
@@ -28,8 +29,8 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
   * Cortical volume
   * Subcortical gray matter
   * Cortical White matter
-  * CNR 
-  * Euler number
+  * CNR (Gray/CSF and White/CSF)  
+  * Euler number  
   * SNR
   * ROI- Raw cortical thickness
   * ROI- laterality thickness difference  
@@ -39,7 +40,10 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
-The csv that contains the final QA is: /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv
+The csv that contains the final QA is: 
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv 
+and for a summary of those flagged for manual review: 
+    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
 
@@ -70,7 +74,7 @@ After Oct 2016 GO1 implementation (using GO1 to calculate SD cut-offs) but befor
 
 If there is a 1 in any of the aforementioned flag columns for a subject, the subject should be flagged based on automatic QA.  
 
-After this was implemented, out of the 437 total n1601 scans flagged for manual review, # were ultimately excluded from analysis after manual review, and # were included in analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_20170306.csv  
+After this was implemented, out of the 437 total n1601 scans flagged for manual review, 41 were excluded from analysis after manual review, and 396 were included in analyses. After also considering average manual t1 rating (from Adon Rosen's pipeline), there were ultimately 1,526 scans included, and 75 scans excluded from the n1601 analyses. These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n1601_dataFreeze2016/neuroimaging/t1struct/n1601_t1QaData_20170306.csv  
 
 All output from the QA pipeline:  
  * Aseg stats 
@@ -103,6 +107,12 @@ All output from the QA pipeline:
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv
  * CNR and euler number flags csv  
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr_euler_flags_go1_based_n1601.csv  
+ * Correlation table of CNR and Euler numbers  
+   * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_correlation_table_n1601.csv  
+ * Correlation table of CNR/Euler numbers and Automatic QA  
+   * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_autoqa_correlation_table_n1601.csv  
+ * CNR and Euler Distribution plots 
+   * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_fs53_cnr_euler_distribution_plots_n1601.pdf  
  * SNR csv 
    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/cnr/n1601_snr.txt  
  * Summary csv of automatic QA flags, and which subjects are flagged for Manual QA review  
