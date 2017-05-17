@@ -40,10 +40,10 @@ Runs the quality assurance pipeline for FreeSurfer 5.3 on CFN and outputs severa
 
 # Output:
 
-The csv that contains the final QA is: 
-    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv 
-and for a summary of those flagged for manual review: 
-    * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
+The csv that contains the final QA is:   
+     * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/all.flags.go1.based.n1601.csv 
+and for a summary of those flagged for manual review:   
+     * /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n1601.csv  
 
 The final include/exclude decision is based on a sum of the binary flags for the following measures (below is also the number of subjects flagged per each criteria in this sample):  
 
