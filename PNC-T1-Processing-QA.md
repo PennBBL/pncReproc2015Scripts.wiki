@@ -6,27 +6,35 @@ Brief: Regional data derived from various pipelines (detailed [here](https://git
 2. Distribution-based flagging of quantified measures from pipeline output
 3. Manual review of flagged images from #2
 
-Each of these steps is further expanded upon below
+Each of these steps is further expanded upon below.
 
 ## Manual rating of raw T1 images
 
-Raw anatomical images were viewed by three independent raters from within the BBL. Images were flagged on a 0-2 scale, where zero indicates an unusable image, one indicate a usable image with some visible artifact, and two indicates an image with no or only minimal artifact.  
+Raw anatomical images were viewed by three independent raters from within the BBL. Image quality was rated on a 0-2 scale, where 0 indicates an unusable image, 1 indicates a usable image with some visible artifact, and 2 indicates an image with minimal or no artifact.  
 
-Scripts: Manual QA was performed on monstrum, the script used to QA all of the n1601 can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) 
+Scripts: Manual QA was performed on monstrum using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) 
 
 Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
 
+<span style="color:blue">*What kind of discrepancies? Between raters? What constitutes a discrepancy? Were any discrepancies identified?*</span>
+
 The resulting mean across raters n for each bin are as follows:
 
-0:    11  
-.33:  9  
-.66:  30  
-1:    49  
+<span style="color:blue">*The language above is unconventional*</span>
+
+```
+   0: 11  
+ .33: 9  
+ .66: 30  
+   1: 49  
 1.33: 56  
 1.66: 166  
-2:    1280
+   2: 1280
+```
 
 **Note that any image that received one or more "0" rating was assigned a manual rating of 0 and considered unusable.**
+
+<span style="color:blue">*Does this mean that the 0, .33, and .66 ratings were all combined into a single unusuable bin? Were there any images from other bins that were also assigned a manual rating of 'unusable'?*</span>
 
 Images with rating >0 were considered usable, and the "average rating" across the three raters can be used as an indicator of image quality and a useful covariate for group-level analyses.
 
@@ -35,6 +43,8 @@ Images with rating >0 were considered usable, and the "average rating" across th
 
 Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) images of potentially poor quality were identified based on outlying values from the quantified regional summary measures.  This was done for Volume, CT, CT Seg Volumes, and GMD pipelines.  Regional measures were flagged based on both raw regional values and laterality. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). 
 
+<span style="color:blue">*What are CT seg volumes? What is meant by laterality -- asymmetry or something else?*</span>
+
 Note that this script was run on monstrum by [Angel](https://github.com/angelgar). 
 
 
@@ -42,9 +52,11 @@ This script resulted in various flags, the break down of flagging can be found [
 
 The inputs to this script are the quantified modality values for the JLF parcellation find below how these values were created:
 
+<span style="color:blue">*The article should flow logically: it might make more sense not to wait to describe production of the inputs*</span>
+
 #### JLF Volumes:
 
-Brief: JLF volumes were produced using [fslstats's](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) histogram option. An example for how to call fslstats to produce a histogram for a JLF parcellation can be found below:
+Brief: Volumes for all regions of the JLF segmentation were produced using [fslstats's](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Fslutils) histogram option. For instance, to produce regional volumes for 207 regions of interest corresponding to labels 0 through 2017, fslstats can be called as follows:
 
 `fslstats <yourJlfLabels.nii.gz> -H 208 0 207`
 
