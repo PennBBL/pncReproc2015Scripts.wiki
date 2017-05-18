@@ -4,7 +4,7 @@
 
 To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.  
 
-As of May 2017, FreeSurfer v5.3 was processed for two GO study sub-samples- the n1601 and the n2416. The n2416 is inclusive of the n1601, and simply added new subjects, increasing the sample size. The following wiki will also detail how FreeSurfer for the n1601 and the n2416 is similar or different.  
+As of May 2017, FreeSurfer v5.3 was processed for two GO study sub-samples- the n1601 and the n2416. The n2416 is inclusive of the n1601, and simply added new subjects, increasing the sample size. The following wiki will also detail how FreeSurfer processing and QA for the n1601 vs the n2416 is similar or different.  
 
 # FreeSurfer Processing:
 
