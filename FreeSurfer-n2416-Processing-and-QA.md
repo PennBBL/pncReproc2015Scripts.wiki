@@ -18,10 +18,15 @@ The n1601 processing steps and scripts detailed in the Pipeline Overview wiki me
 # Automatic FreeSurfer QA:
 
 * FreeSurfer Automatic QA was run on n2412 subjects on CFN (4 subjects failed FreeSurfer). 
-* Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview) for a detailed description of the QA pipeline for FreeSurfer v5.3. 
-* This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer QA processing on CFN except for the following differences:
-   *  The subject list used is:  
-    `/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_freesurfer53_qa_run_list_n2416.txt`
+* Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview) for a detailed description of the QA pipeline for FreeSurfer v5.3.   
+
+**n1601 vs n2416 FreeSurfer Automatic QA:** 
+
+The n1601 automatic QA steps and scripts detailed in the Automatic QA Pipeline Overview wiki mentioned above, are the same steps and scripts used for the n2416. The script that runs the automatic QA pipeline is passed a subject list and subject number (i.e. n1601 or n2416) which determines the sample and naming convention which will be included in the QA process and output. In this way, in the output directory (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3) there is QA output for both the n1601 and n2416 separately. Note, although the automatic QA pipelines for the n1601 and n2416 differ in the sense that the QA is processed using different samples, the standard deviation cut-offs used to determine if a subject's FreeSurfer data is an outlier or not will not change as the SD cut-offs are calculated only on n1601 data that did not have a T1 average manual rating of 0, and then applied to the full sample.   
+
+The subject list used for n2416 was:  
+  * /data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_freesurfer53_qa_run_list_n2416.txt  
+
 
 ### Paths for all output from the QA pipeline:  
  * Aseg stats 
