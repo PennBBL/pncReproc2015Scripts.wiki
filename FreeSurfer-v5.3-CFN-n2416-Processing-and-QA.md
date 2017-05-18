@@ -13,7 +13,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
 # Automatic FreeSurfer QA:
 
 * FreeSurfer Automatic QA was run on n2412 subjects on CFN (4 subjects failed FreeSurfer **Note:** these are the same 4 subjects that failed previous FS iterations). 
-* Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN QA Pipeline Overview (n1601)](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline-Overview-(n1601)) for a detailed description of the QA pipeline for FreeSurfer v5.3. 
+* Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview) for a detailed description of the QA pipeline for FreeSurfer v5.3. 
 * This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer QA processing on CFN except for the following differences:
    *  The subject list used is:  
     `/data/joy/BBL/studies/pnc/subjectData/freesurfer/go1_go2_go3_freesurfer53_qa_run_list_n2416.txt`
