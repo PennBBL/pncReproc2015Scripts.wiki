@@ -11,7 +11,7 @@ As of May 2017, FreeSurfer v5.3 was processed for two GO study sub-samples- the 
 * FreeSurfer v5.3 was run on all n2416 subjects on CFN. 
 * Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview) for a detailed description of the processing pipeline to run FreeSurfer v5.3. 
 
-**n1601 vs n2416 FreeSurfer processing: ** 
+**n1601 vs n2416 FreeSurfer processing:** 
 
 The n1601 processing pipeline steps and the scripts detailed in that wiki mentioned above, are the same steps and scripts used for the n2416. All n1601 subjects were processed through FreeSurfer first, then after the acquisition of the n2416 sample, those subjects that did not have FreeSurfer run on them in the n1601 batch had FreeSurfer run on them. The script that is run to process FreeSurfer, will skip over any subjects who have already been processed with FreeSurfer. Because of this, all n1601 were not reprocessed in the subsequent run for the n2416.    
 
