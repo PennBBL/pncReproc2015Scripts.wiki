@@ -9,6 +9,7 @@ To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to 
 * FreeSurfer v5.3 was run on all n2416 subjects on CFN. 
 * Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview) for a detailed description of the processing pipeline to run FreeSurfer v5.3. This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer v5.3 processing on CFN.
 
+[ @megq can we say explicitly the way the batches were run? I.e., we did 1601, then the rest of the 2416? And add a path to that cohort file / subject list?]
 
 # Automatic FreeSurfer QA:
 
