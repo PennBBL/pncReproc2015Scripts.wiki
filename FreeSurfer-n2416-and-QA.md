@@ -66,6 +66,7 @@ In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki 
 
 # Manual Review QA Steps:
 
+
 1) FreeSurfer scans to be manually rated were identified if they met the following criteria:
 
   If there is a 1 in any of the following automatic QA flag columns for a subject:   
@@ -90,16 +91,15 @@ in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc201
 3) These FreeSurfer scans selected for manual review were opened using tkmedit (See: [tkmedit FS wiki](https://surfer.nmr.mgh.harvard.edu/fswiki/tkmedit)) which is a command to open a viewer to examine FreeSurfer output images for quality. This was done by running the following steps:  
 
 
-1. Sets up the appropriate FreeSurfer environment variables  
+a. Sets up the appropriate FreeSurfer environment variables  
 
         export FREESURFER_HOME="/share/apps/freesurfer/5.3.0"   
         export PERL5LIB="/share/apps/freesurfer/5.3.0/mni/lib/perl5/5.8.5"  
-
-2. Create a variable for each bblid's subject specific subject directory  
+b. Create a variable for each bblid's subject specific subject directory  
  
 `export SUBJECTS_DIR="/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53/[bblid]"`   
 
-3. Open the image with pial surfaces loaded in tkmedit   
+c. Open the image with pial surfaces loaded in tkmedit   
 
 `tkmedit datexscanid T1.mgz lh.pial -aux-surface rh.pial`  
 
@@ -117,6 +117,10 @@ in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc201
 # Manual QA Review Output:
 
 Out of the 180 total scans flagged for manual review, 56 were ultimately excluded from analysis after manual review, and 124 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 2,278 scans included, and 138 scans excluded from the n2416 analyses.  
+
+
+[@megq can you clarify whetehr these numbers -- 180, 56, etc-- were from which sample? n=2,416? or n=2,416 - 1,601?  Would clarify that here and up where the QA section starts.  Just need to make sure that folks who weren't here know how things were broken up between 1601 and 2416] 
+
 
 These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/t1struct/n2416_t1QaData_20170516.csv  
 
