@@ -17,7 +17,7 @@ The n1601 processing steps and scripts detailed in the Pipeline Overview wiki me
 
 # Automatic FreeSurfer QA:
 
-* FreeSurfer Automatic QA was run on n2412 subjects on CFN (4 subjects failed FreeSurfer **Note:** these are the same 4 subjects that failed previous FS iterations). 
+* FreeSurfer Automatic QA was run on n2412 subjects on CFN (4 subjects failed FreeSurfer). 
 * Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview) for a detailed description of the QA pipeline for FreeSurfer v5.3. 
 * This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer QA processing on CFN except for the following differences:
    *  The subject list used is:  
