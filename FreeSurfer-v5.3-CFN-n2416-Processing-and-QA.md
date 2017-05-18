@@ -87,7 +87,7 @@ in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc201
 
   ` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
 
-3) These FreeSurfer scans selected for manual review were opened using tkmedit (See: [tkmedit FS wiki](https://surfer.nmr.mgh.harvard.edu/fswiki/tkmedit)) which is a command to open a viewer to examine FreeSurfer output images for quality. This was done was running the following steps:  
+3) These FreeSurfer scans selected for manual review were opened using tkmedit (See: [tkmedit FS wiki](https://surfer.nmr.mgh.harvard.edu/fswiki/tkmedit)) which is a command to open a viewer to examine FreeSurfer output images for quality. This was done by running the following steps:  
 
 
 1. Sets up the appropriate FreeSurfer environment variables  
