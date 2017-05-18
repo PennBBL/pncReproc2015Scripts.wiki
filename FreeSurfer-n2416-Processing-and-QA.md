@@ -129,7 +129,7 @@ c. Open the image with pial surfaces loaded in tkmedit
 
 # Manual QA Review Output:
 
-Out of the 180 total scans flagged for manual review from those subjects in n2416 but not in n1601, 56 were ultimately excluded from analysis after manual review, and 124 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 2,278 scans included, and 138 scans excluded from the n2416 analyses (from the full n2416, regardless of if subjects were included in the n1601 or not).  
+Out of the 180 total scans flagged for manual review from those subjects in n2416 but not in n1601 (n=815), 56 were ultimately excluded from analysis after manual review, and 124 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 2,278 scans included, and 138 scans excluded from the n2416 analyses (from the full n2416, regardless of if subjects were included in the n1601 or not).  
 
 These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/t1struct/n2416_t1QaData_20170516.csv  
 
