@@ -66,11 +66,14 @@ The subject list used for n2416 was:
 
 # Manual FreeSurfer QA Review:  
 
-# Motivation:
+# Motivation:  
 
-See the [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601) for Manual QA process for n1601, note that this is a different process than was done for the n2416 as the Snapshots process that is detailed for n1601 Manual QA returned unresolved technical difficulties when attempting to run for the n2416. This is most likely due to updates in X11 and Mac operating systems, however an older process for Manual QA was instead implemented for the n2416 in interest of time. 
+In May 2017, after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki [FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview)) on all n2416 subjects, 2 manual raters were assigned to go over the 180 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv). These 180 subjects were those flagged from the n2416 sample only (those in n2416 but NOT in n1601), since the n1601 flagged subjects had been previously manually reviewed. This manual review process was done not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The two raters (Jason Blake and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
 
-In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki [FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview)) on all n2416 subjects, 2 manual raters were assigned to go over the 180 FreeSurfer outputs that were flagged by FreeSurfer automatic QA (fsFlag==1 in /data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv). This was not in order to fix these scans and re-run, but rather in an attempt to gain more usable data after running the automated QA pipeline. The two raters (Jason Blake and Kevin Seelaus) were asked to make a decision on if these scans in question should be ultimately excluded or included in analyses. 
+**n1601 vs n2416 FreeSurfer processing:**  
+
+See the [n1610 Manual QA wiki](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601) for Manual QA process for n1601. Note that this is a different process than was done for the n2416, as the Snapshots process that is detailed for n1601 Manual QA returned unresolved technical difficulties when attempting to run for the n2416. This is most likely due to updates in X11 and Mac operating systems, however an older process for Manual QA was instead implemented for the n2416 in interest of time.  
+
 
 ***
 
@@ -94,7 +97,7 @@ In May 2017 after running the FreeSurfer v5.3 CFN QA pipeline (detailed in wiki 
 
 in the FreeSurfer automatic QA summary file (/data/joy/BBL/projects/pncReproc2015/freesurfer/stats5_3/auto.qa.summary.flags.go1.based.n2416.csv)   
 
-2) Each rater was assigned 90 scans (out of the 180 total flagged for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JBManualQaList_n2416.csv) in the directory:
+2) Each rater was assigned 90 scans (out of the 180 total flagged (from n2416 subjects not in n1601) for manual review) to review manually. A csv file with the bblid/datexscanid for the assigned subjects was created for each rater and output with their initials (i.e. JBManualQaList_n2416.csv) in the directory:
 
   ` /data/joy/BBL/projects/pncReproc2015/freesurfer/FsQaManualReview ` 
 
@@ -126,11 +129,7 @@ c. Open the image with pial surfaces loaded in tkmedit
 
 # Manual QA Review Output:
 
-Out of the 180 total scans flagged for manual review, 56 were ultimately excluded from analysis after manual review, and 124 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 2,278 scans included, and 138 scans excluded from the n2416 analyses.  
-
-
-[@megq can you clarify whetehr these numbers -- 180, 56, etc-- were from which sample? n=2,416? or n=2,416 - 1,601?  Would clarify that here and up where the QA section starts.  Just need to make sure that folks who weren't here know how things were broken up between 1601 and 2416] 
-
+Out of the 180 total scans flagged for manual review from those subjects in n2416 but not in n1601, 56 were ultimately excluded from analysis after manual review, and 124 were included in analyses. In combination with AverageManualRating (exclude from FsFinalExclude if AverageManualRating is 0), this leaves a total sample of 2,278 scans included, and 138 scans excluded from the n2416 analyses (from the full n2416, regardless of if subjects were included in the n1601 or not).  
 
 These exclusions are reflected in this csv /data/joy/BBL/studies/pnc/n2416_dataFreeze/neuroimaging/t1struct/n2416_t1QaData_20170516.csv  
 
