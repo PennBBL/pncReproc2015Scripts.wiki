@@ -2,14 +2,18 @@
 
 # Motivation:
 
-To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.
+To process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.  
+
+As of May 2017, FreeSurfer v5.3 was processed for two GO study sub-samples- the n1601 and the n2416. The n2416 is inclusive of the n1601, and simply added new subjects, increasing the sample size. Below details how the n1601 and the n2416 are similar or different with regards to FreeSurfer processing.  
 
 # FreeSurfer Processing:
 
 * FreeSurfer v5.3 was run on all n2416 subjects on CFN. 
-* Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview) for a detailed description of the processing pipeline to run FreeSurfer v5.3. This pipeline and the scripts detailed within it are the same as previous iterations of FreeSurfer v5.3 processing on CFN.
+* Please see wiki under pncReproc2015Scripts repository entitled [FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview) for a detailed description of the processing pipeline to run FreeSurfer v5.3. 
 
-[ @megq can we say explicitly the way the batches were run? I.e., we did 1601, then the rest of the 2416? And add a path to that cohort file / subject list?]
+**n1601 vs n2416 FreeSurfer processing: ** 
+
+The n1601 processing pipeline steps and the scripts detailed in that wiki mentioned above, are the same steps and scripts used for the n2416. All n1601 subjects were processed through FreeSurfer first, then after the acquisition of the n2416 sample, those subjects that did not have FreeSurfer run on them in the n1601 batch had FreeSurfer run on them. The script that is run to process FreeSurfer, will skip over any subjects who have already been processed with FreeSurfer. Because of this, all n1601 were not reprocessed in the subsequent run for the n2416.    
 
 # Automatic FreeSurfer QA:
 
