@@ -3,8 +3,9 @@
 Brief: Regional data derived from various pipelines (detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs)) went through various QA steps. These involved:
 
 1. Manual, independent rating of raw images in triplicate
-2. Distribution-based flagging of quantified measures from pipeline output
-3. Manual review of flagged images from #2
+2. Quantification of regional values
+3. Distribution-based flagging of quantified measures from pipeline output
+4. Manual review of flagged images from #3
 
 Each of these steps is further expanded upon below.
 
@@ -15,15 +16,13 @@ Raw anatomical images were viewed by three independent raters from within the BB
 Scripts: Manual QA was performed on monstrum using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/visual_mprage_check_afgr.sh) 
 
 Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
+Discrepancies included any difference in image rating greater then 1.
 
-<span style="color:blue">*What kind of discrepancies? Between raters? What constitutes a discrepancy? Were any discrepancies identified?*</span>
+* Mean ratings can be found below:
 
-The resulting mean across raters n for each bin are as follows:
 
-<span style="color:blue">*The language above is unconventional*</span>
-
-```
-   0: 11  
+* ```
+*    0: 11  
  .33: 9  
  .66: 30  
    1: 49  
@@ -32,27 +31,12 @@ The resulting mean across raters n for each bin are as follows:
    2: 1280
 ```
 
-**Note that any image that received one or more "0" rating was assigned a manual rating of 0 and considered unusable.**
-
-<span style="color:blue">*Does this mean that the 0, .33, and .66 ratings were all combined into a single unusuable bin? Were there any images from other bins that were also assigned a manual rating of 'unusable'?*</span>
+**Note that any image that received one or more "0" rating was assigned a manual rating of 0 and considered unusable which collapses the .33 and .66 rating bins into the 0.**
 
 Images with rating >0 were considered usable, and the "average rating" across the three raters can be used as an indicator of image quality and a useful covariate for group-level analyses.
 
 
-## Regional JLF ROI value production
-
-Following similar logic to the [freesurfer qa](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-QA-Pipeline) images of potentially poor quality were identified based on outlying values from the quantified regional summary measures.  This was done for Volume, CT, CT Seg Volumes, and GMD pipelines.  Regional measures were flagged based on both raw regional values and laterality. The script used to perform this action can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). 
-
-<span style="color:blue">*What are CT seg volumes? What is meant by laterality -- asymmetry or something else?*</span>
-
-Note that this script was run on monstrum by [Angel](https://github.com/angelgar). 
-
-
-This script resulted in various flags, the break down of flagging can be found [here](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/chead/n1601_anatomicalFlagStatus.csv)
-
-The inputs to this script are the quantified modality values for the JLF parcellation find below how these values were created:
-
-<span style="color:blue">*The article should flow logically: it might make more sense not to wait to describe production of the inputs*</span>
+## Quantification of regional values
 
 #### JLF Volumes:
 
@@ -94,10 +78,10 @@ Output: The n1601 CT values can be found here on chead:
 
 `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/t1struct/n1601_jlfAntsCTIntersectionCT_20170331.csv`
 
-#### Outlier Identification  
-Brief: Outliers were identified for each ROI for the aforementioned modalities. Outliers were termed to be anything greater or less then 2.5 standard deviations from the mean ROI value. Also performed were laterality checks to see if any subject's had deviations greater then 2.5 the mean lateral contrast. This was all performed in [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R) script
+## Distribution-based flagging of quantified measures from pipeline output  
+Brief: Outliers were identified for each ROI for the aforementioned modalities. Outliers were termed to be anything greater or less then 2.5 standard deviations from the mean ROI value. Also performed were laterality checks to see if any subject's had deviations greater then 2.5 the mean lateral contrast. This was all performed in [this](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R) script. All of these scripts follow the same procedure as is performed for freesurfer. 
 
-## Manual Check of Outliers
+## Manual review of flagged images from #3
 
 Brief: To ensure that the outliers were flagged for data acquisition quality issues and not processing issues the images that were flagged for being outliers were viewed manually by [Angel Garcia de la Garza](https://github.com/angelgar) and [Adon Rosen](https://github.com/adrose). Based on the flagging outcomes produced by the aforementioned [script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/overallQAJLF.R). The modality that was flagged as well as the brain extracted T1 from the output of the ANTsCT pipeline were viewed. The breakdown for the each individual subject's flagging status can be found on chead here:
 
