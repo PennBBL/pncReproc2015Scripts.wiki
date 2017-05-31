@@ -18,11 +18,11 @@ Scripts: Manual QA was performed on monstrum using [this script](https://github.
 Each of the three raters output csv's was combined and discrepancies were identified using [this script](https://github.com/PennBBL/pncReproc2015Scripts/blob/master/n1601QAT1/monstrum/findDiscordance.R). 
 Discrepancies included any difference in image rating greater then 1.
 
-* Mean ratings can be found below:
+Mean ratings can be found below:
 
 
-* ```
-*    0: 11  
+```
+   0: 11  
  .33: 9  
  .66: 30  
    1: 49  
@@ -31,7 +31,7 @@ Discrepancies included any difference in image rating greater then 1.
    2: 1280
 ```
 
-**Note that any image that received one or more "0" rating was assigned a manual rating of 0 and considered unusable which collapses the .33 and .66 rating bins into the 0.**
+Any image that received one or more "0" rating was assigned a manual rating of 0 and considered unusable which collapses the .33 and .66 rating bins into the 0 bin.
 
 Images with rating >0 were considered usable, and the "average rating" across the three raters can be used as an indicator of image quality and a useful covariate for group-level analyses.
 
