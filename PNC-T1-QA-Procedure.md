@@ -1,10 +1,10 @@
-# T1 Regional Modality QA Process
+# T1 Regional QA Process
 
 Brief: Regional data derived from various pipelines (detailed [here](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs)) went through various QA steps. These involved:
 
 1. Manual, independent rating of raw images in triplicate
 2. Quantification of regional values
-3. Distribution-based flagging of quantified measures from pipeline output
+3. Distribution-based flagging of regional quantified measures from pipeline output
 4. Manual review of flagged images from #3
 
 Each of these steps is further expanded upon below.
@@ -106,7 +106,7 @@ The final results of these QA steps were:
 Include: 1531  
 Exclude: 61    
 
-##Mask creation for analysis of ANTsCT images 
+## Mask creation for analysis of ANTsCT images 
 
 For several projects, a mask of ANTsCT images is useful.  Unlike other modalities, which rely solely on coverage, per @cookpa, @antoniak created the mask based on the distribution of CT values.  Using a sample of n=1360 images (which pass T1 QA from the 1601 sample and health exclusion), we removed voxels where over half of the participants had a CT value of <0.1.  This procedure avoids floor effects where some voxels have many CT values of nearly zero.   The mask output is here:
 
