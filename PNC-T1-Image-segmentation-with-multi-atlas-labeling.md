@@ -162,7 +162,7 @@ This is still a work in progress, and will be updated moving forwards. Displayin
 ### T1 image processing and multi-atlas labeling
 T1 images were processed using tools included in ANTs (Tustison et al., 2014).  Brain extraction was guided using a study-specific set of tissue priors; bias-field correction used N4 (Tustison et al., 2010).  In order to parcellate the brain into anatomically-defined regions, we used an advanced multi-atlas labelling approach.  Specifically, 24 young adult T1 images from the OASIS data set that were manually labeled by Neuromorphometrics, Inc. (http://Neuromorphometrics.com/) were registered to each subject’s T1 image using the top-performing SyN diffeomorphic registration  (Klein et al., 2010; Avants et al., 2011).  These label sets were synthesized into a final parcellation using joint label fusion (Wang et al., 2012).
 
-####References
+#### References
 
 Avants, B.B., Tustison, N.J., Song, G., Cook, P.A., Klein, A., and Gee, J.C. (2011). A reproducible evaluation of ANTs similarity metric performance in brain image registration. Neuroimage 54, 2033-2044.
 
