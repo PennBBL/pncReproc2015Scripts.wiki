@@ -169,6 +169,7 @@ Avants, B.B., Tustison, N.J., Song, G., Cook, P.A., Klein, A., and Gee, J.C. (20
 Klein, A., Ghosh, S.S., Avants, B., Yeo, B.T.T., Fischl, B., Ardekani, B., Gee, J.C., Mann, J.J., and Parsey, R.V. (2010). Evaluation of volume-based and surface-based brain image registration methods. Neuroimage 51, 214-220.
 
 Tustison, N.J., Avants, B.B., Cook, P.A., Zheng, Y., Egan, A., Yushkevich, P.A., and Gee, J.C. (2010). N4ITK: improved N3 bias correction. IEEE Trans Med Imaging 29, 1310-1320.
+
 Tustison, N.J., Cook, P.A., Klein, A., Song, G., Das, S.R., Duda, J.T., Kandel, B.M., van Strien, N., Stone, J.R., Gee, J.C., and Avants, B.B. (2014). Large-scale evaluation of ANTs and FreeSurfer cortical thickness measurements. Neuroimage 99, 166-179.
 
-Wang, H., Suh, J.W., Das, S.R., Pluta, J., Craige, C., and Yushkevich, P.A. (2012). Multi-Atlas Segmentation with Joint Label Fusion. IEEE Trans Pattern Anal Mach Intell 
+Wang, H., Suh, J.W., Das, S.R., Pluta, J.B., Craige, C., and Yushkevich, P.A. (2013). Multi-atlas Segmentation with Joint Label Fusion. IEEE Trans Pattern Anal Mach Intell 35, 611–623.
