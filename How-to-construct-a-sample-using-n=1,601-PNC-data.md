@@ -137,6 +137,8 @@ Kosha Ruparel lead data organization and management
 
 Petra Rupert processed & QA'd scalar DTI data and probabilistic tractography data
 
+Antonia Kaczkurkin processed the CT and Ravens NMF components for the PNC sample.
+
 Ted Satterthwaite supervised all image processing, QA, and documentation efforts
 
 
