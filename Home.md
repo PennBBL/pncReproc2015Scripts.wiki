@@ -1,1 +1,1 @@
-Welcome to the set of wikis for PNC image processing and QA.   There are a lot of wikis here! Please contact ted with comments/feedback/questions.
+Welcome to the set of wikis for PNC image processing and QA.   There are a lot of wikis here! Below 
