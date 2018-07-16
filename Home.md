@@ -50,23 +50,32 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 
 ### Freesurfer  
 
-**[FreeSurfer n2416 Processing and QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-n2416-Processing-and-QA)**: details the processing FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.
+**[FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview)**: processing steps for the FreeSurfer data.
 
 **[FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview)**: more details regarding the automated quality assurance procedures for the FreeSurfer data.
 
-(([FreeSurfer v5.3 CFN Manual QA Review for the n1601 sample](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601)**: manual quality assurance procedures for the FreeSurfer data.
+**[FreeSurfer v5.3 CFN Manual QA Review for the n1601 sample](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601)**: manual quality assurance procedures for the FreeSurfer data.
 
-**[FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview)**: processing steps for the FreeSurfer data.
+**[FreeSurfer n2416 Processing and QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-n2416-Processing-and-QA)**: details the processing FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.
 
 **[FreeSurfer v5.3 CFN Longitudinal Processing Pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Longitudinal-Processing-Pipeline)**: GO1, GO2, and Go3 data were processed through FreeSurfer cross-sectional v5.3 then through the longitudinal pipeline.
 
 
-### Dico  
+## Dico  
 
 **[PNC distortion correction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico)**: details the creation of field maps and how Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created.
 
 
-### Diffusion  
+## Diffusion  
+
+Note that documentation of diffusion data needs to be revisited (expanded/updated).
+
+**[PNC Diffusion Processing]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI)*
+ - preprocessing of diffusion weighted imaging data in the PNC.
+
+* - preprocessing of diffusion weighted imaging data in the PNC.
+
+* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI
 
 PNC Quality Assurance for diffusion weighted imaging data.
 
@@ -76,9 +85,7 @@ DTI Mask Creation - describes the creation of a DTI coverage mask and the script
 
 * https://github.com/PennBBL/pncReproc2015Scripts/wiki/DTI-Mask-Creation
 
-PNC DTI - preprocessing of diffusion weighted imaging data in the PNC.
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI
 
 PNC DTI Deterministic Tractography Pipeline (DSI Studio) - generate dilated gray matter parcellations in subject diffusion space, run deterministic tractography in DSI Studio, and generate structural connectivity matrices using the newly created parcellations and tractography output.
 
