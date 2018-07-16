@@ -4,12 +4,6 @@ On the CFN filesystem, the project directory for this is here:
 
 `/data/jag/BBL/projects/pncReproc2015`
 
-This github repo is cloned and operates from here:
-
-`/data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts`
-
-
-
 
 # General Wikis
 
@@ -68,39 +62,22 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 
 ## Diffusion  
 
-Note that documentation of diffusion data needs to be revisited (expanded/updated).
+*Note that documentation of diffusion data needs to be revisited (expanded/updated).*
 
-**[PNC Diffusion Processing]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI)*
- - preprocessing of diffusion weighted imaging data in the PNC.
+**[PNC diffusion processing]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI)**: preprocessing of diffusion weighted imaging data in the PNC.
 
-* - preprocessing of diffusion weighted imaging data in the PNC.
+**[Diffusion imaging mask creation](https://github.com/PennBBL/pncReproc2015Scripts/wiki/DTI-Mask-Creation)**: describes procedures for custom mask creation of diffusion sequences acquired as part of the PNC.
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI
+**[PNC quality assurance for diffusion weighted imaging data](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data)**: QA of diffusion imaging data.
 
-PNC Quality Assurance for diffusion weighted imaging data.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data
-
-DTI Mask Creation - describes the creation of a DTI coverage mask and the script used.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/DTI-Mask-Creation
+**[PNC Deterministic Tractography Pipeline (DSI Studio)](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI---Deterministic-Tractography-Pipeline-(DSI-Studio))**: describes procedures for generating dilated gray matter parcellations in subject diffusion space, running deterministic tractography in DSI Studio, and generating structural connectivity matrices using the newly parcellations and tractography output.
 
 
+## ASL
 
-PNC DTI Deterministic Tractography Pipeline (DSI Studio) - generate dilated gray matter parcellations in subject diffusion space, run deterministic tractography in DSI Studio, and generate structural connectivity matrices using the newly created parcellations and tractography output.
+**[PNC ASL processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL)**
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI---Deterministic-Tractography-Pipeline-(DSI-Studio)
-
-
-### ASL
-
-PNC ASL QA - how PCASL data was quality checked.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL-QA
-
-PNC ASL - how PCASL time series were quantified.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL
+**[PNC ASL quality assurance](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL-QA)**
 
 
 ### Rest Bold
