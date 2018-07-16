@@ -57,7 +57,7 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 
 ## Dico  
 
-**[PNC distortion correction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico)**: details the creation of field maps and how Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created.
+**[PNC distortion correction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico)**: details the creation of field maps and application of distortion correction for PNC ASL, iDemo, frac2back, and restbold scans.
 
 
 ## ASL
@@ -74,22 +74,18 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 **[PNC task-free BOLD sample and quality assurance](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD:-sample-selection-and-quality-assessment)**
 
 
-### N-back task
+## N-back task
 
-PNC fractal nback BOLD sample and QA - sample selection and quality assessment for fractal n-back BOLD data.
+**[PNC fractal nback task fMRI processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-fractal-nback-BOLD)
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-fractal-nback-BOLD:-sample-selection-and-quality-assessment
-
-PNC fractal nback BOLD pipeline - processing of the Fractal n-back BOLD imaging data from the Philadelphia Neurodevelopmental Cohort.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-fractal-nback-BOLD
+**[PNC fractal nback quality assurance](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-fractal-nback-BOLD:-sample-selection-and-quality-assessment)**
 
 
-### Idemo  
+## Idemo  
 
-**[PNC Emotion Identification ('idemo') Task fMRI Data Processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Emotion-Identification-('idemo')-Task-fMRI-Data-Processing)**: processing of BOLD imaging data for the emotion identification task.
+**[PNC emotion identification ('idemo') task fMRI processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Emotion-Identification-('idemo')-Task-fMRI-Data-Processing)**
 
-**[PNC Idemo QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-QA)**: Quality assurance pipeline for the IDEMO task.
+**[PNC idemo quality assurance](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-QA)**
 
 
 ## Diffusion  
