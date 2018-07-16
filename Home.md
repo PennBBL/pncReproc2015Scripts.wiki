@@ -29,68 +29,41 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 
 ### T1 processing using ANTs
 
-PNC T1 QA Procedure - quality assurance procedure for the T1 PNC data.  Note that this QA applies to both ANTs and RAVENS, but Freesurfer has a relatively independent QA procedure.
+**[PNC T1 QA Procedure](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-QA-Procedure)**: quality assurance procedure for the T1 PNC data.  Note that this QA applies to both ANTs and RAVENS, but Freesurfer has a relatively independent QA procedure.
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-QA-Procedure
+**[PNC T1 Processing with ANTs]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs)**: code for deriving cortical thickness and gray matter density from PNC data.
 
-PNC T1 Processing with ANTs - deriving cortical thickness and gray matter density from PNC data.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Processing-with-ANTs
-
-PNC T1 Image segmentation with ANTs multi atlas labeling and joint label fusion.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Image-segmentation-with-multi-atlas-labeling
+**[PNC T1 Image segmentation with ANTs multi atlas labeling and joint label fusion](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-T1-Image-segmentation-with-multi-atlas-labeling)**: a highly accurate multi-atlas labelling technique that yields individual-participant segmentation of the brain using the OASIS/neuromorphometrics label set.
 
 
 ### Ravens
 
-PNC RAVENS Pipeline QA - quality assurance pipeline for the RAVENS images.
+**[RAVENS Pipeline]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Ravens-Pipeline#ravens-pipeline)**:processing of Ravens data to yield 3D maps measuring brain volume on a voxelwise basis. 
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-RAVENS-Pipeline-QA
-
-RAVENS Pipeline - processing of Ravens data.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Ravens-Pipeline#ravens-pipeline
+**[PNC RAVENS Pipeline QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-RAVENS-Pipeline-QA)**: quality assurance pipeline for the RAVENS images.
 
 
 ### NMF 
 
-Structural covariance networks using NMF: for ANTsCT and RAVENS images.
+**[NMF processing](https://github.com/PennBBL/pncNMF/wiki/Deriving-NMF-Components-from-T1-PNC-Data)**: Structural covariance networks using non-negative factorization-- currently implemented for ANTsCT and RAVENS images.  See also the [NMF tutorial](https://github.com/PennBBL/tutorials/wiki/NMF-tutorial).
 
-* https://github.com/PennBBL/pncNMF/wiki/Deriving-NMF-Components-from-T1-PNC-Data
-
-See also the NMF tutorial w/ an example data
-
-* https://github.com/PennBBL/tutorials/wiki/NMF-tutorial
 
 ### Freesurfer  
 
-FreeSurfer n2416 Processing and QA - process FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.
+**[FreeSurfer n2416 Processing and QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-n2416-Processing-and-QA)**: details the processing FreeSurfer v5.3 for all the n2416 dataset on CFN and subsequently to run FreeSurfer automatic QA pipeline, and perform FreeSurfer Manual QA Review on all flagged images.
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-n2416-Processing-and-QA
+**[FreeSurfer v5.3 CFN Automatic QA Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview)**: more details regarding the automated quality assurance procedures for the FreeSurfer data.
 
-FreeSurfer v5.3 CFN Automatic QA Pipeline Overview - automated quality assurance procedures for the FreeSurfer data.
+(([FreeSurfer v5.3 CFN Manual QA Review for the n1601 sample](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601)**: manual quality assurance procedures for the FreeSurfer data.
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Automatic-QA-Pipeline-Overview
+**[FreeSurfer v5.3 CFN Processing Pipeline Overview](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview)**: processing steps for the FreeSurfer data.
 
-FreeSurfer v5.3 CFN Manual QA Review n1601 - manual quality assurance procedures for the FreeSurfer data.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Manual-QA-Review-n1601
-
-FreeSurfer v5.3 CFN Processing Pipeline Overview - processing steps for the FreeSurfer data.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Processing-Pipeline-Overview
-
-FreeSurfer v5.3 CFN Longitudinal Processing Pipeline - GO1, GO2, and Go3 data were processed through FreeSurfer cross-sectional v5.3 then through the longitudinal pipeline.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Longitudinal-Processing-Pipeline
+**[FreeSurfer v5.3 CFN Longitudinal Processing Pipeline](https://github.com/PennBBL/pncReproc2015Scripts/wiki/FreeSurfer-v5.3-CFN-Longitudinal-Processing-Pipeline)**: GO1, GO2, and Go3 data were processed through FreeSurfer cross-sectional v5.3 then through the longitudinal pipeline.
 
 
 ### Dico  
 
-PNC distortion correction - how Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico
+**[PNC distortion correction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico)**: details the creation of field maps and how Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created.
 
 
 ### Diffusion  
@@ -133,6 +106,7 @@ PNC resting BOLD pipeline - processing task-free/resting BOLD data from the Phil
 
 * https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD
 
+
 ### N-back task
 
 PNC fractal nback BOLD sample and QA - sample selection and quality assessment for fractal n-back BOLD data.
@@ -146,11 +120,6 @@ PNC fractal nback BOLD pipeline - processing of the Fractal n-back BOLD imaging 
 
 ### Idemo  
 
-PNC Idemo QA - quality assurance pipeline for the IDEMO protocol.
+**[PNC Emotion Identification ('idemo') Task fMRI Data Processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Emotion-Identification-('idemo')-Task-fMRI-Data-Processing)**: processing of BOLD imaging data for the emotion identification task.
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-QA
-
-PNC Emotion Identification ('idemo') Task fMRI Data Processing - processing of BOLD imaging data for the emotion identification task.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Emotion-Identification-('idemo')-Task-fMRI-Data-Processing
-
+**[PNC Idemo QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-QA)**: Quality assurance pipeline for the IDEMO task.
