@@ -60,19 +60,6 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 **[PNC distortion correction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Dico)**: details the creation of field maps and how Dico'ed images for PNC ASL, iDemo, frac2back, and restbold were created.
 
 
-## Diffusion  
-
-*Note that documentation of diffusion data needs to be revisited (expanded/updated).*
-
-**[PNC diffusion processing]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI)**: preprocessing of diffusion weighted imaging data in the PNC.
-
-**[Diffusion imaging mask creation](https://github.com/PennBBL/pncReproc2015Scripts/wiki/DTI-Mask-Creation)**: describes procedures for custom mask creation of diffusion sequences acquired as part of the PNC.
-
-**[PNC quality assurance for diffusion weighted imaging data](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data)**: QA of diffusion imaging data.
-
-**[PNC Deterministic Tractography Pipeline (DSI Studio)](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI---Deterministic-Tractography-Pipeline-(DSI-Studio))**: describes procedures for generating dilated gray matter parcellations in subject diffusion space, running deterministic tractography in DSI Studio, and generating structural connectivity matrices using the newly parcellations and tractography output.
-
-
 ## ASL
 
 **[PNC ASL processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL)**
@@ -80,15 +67,11 @@ Several different T1 image processing pipelines were run as part of the PNC, whi
 **[PNC ASL quality assurance](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-ASL-QA)**
 
 
-### Rest Bold
+## Task-free (resting) bold
 
-PNC resting BOLD sample and QA - sample selection and quality assessment for resting BOLD data.
+**[PNC task-free BOLD processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD)**
 
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD:-sample-selection-and-quality-assessment
-
-PNC resting BOLD pipeline - processing task-free/resting BOLD data from the Philadelphia Neurodevelopmental Cohort.
-
-* https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD
+**[PNC task-free BOLD sample and quality assurance](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-resting-BOLD:-sample-selection-and-quality-assessment)**
 
 
 ### N-back task
@@ -107,3 +90,18 @@ PNC fractal nback BOLD pipeline - processing of the Fractal n-back BOLD imaging 
 **[PNC Emotion Identification ('idemo') Task fMRI Data Processing](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Emotion-Identification-('idemo')-Task-fMRI-Data-Processing)**: processing of BOLD imaging data for the emotion identification task.
 
 **[PNC Idemo QA](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Idemo-QA)**: Quality assurance pipeline for the IDEMO task.
+
+
+## Diffusion  
+
+*Note that documentation of diffusion data needs to be revisited (expanded/updated).*
+
+**[PNC diffusion processing]( https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI)**: preprocessing of diffusion weighted imaging data in the PNC.
+
+**[Diffusion imaging mask creation](https://github.com/PennBBL/pncReproc2015Scripts/wiki/DTI-Mask-Creation)**: describes procedures for custom mask creation of diffusion sequences acquired as part of the PNC.
+
+**[PNC quality assurance for diffusion weighted imaging data](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Quality-Assurance-for-diffusion-weighted-imaging-data)**: QA of diffusion imaging data.
+
+**[PNC Deterministic Tractography Pipeline (DSI Studio)](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-DTI---Deterministic-Tractography-Pipeline-(DSI-Studio))**: describes procedures for generating dilated gray matter parcellations in subject diffusion space, running deterministic tractography in DSI Studio, and generating structural connectivity matrices using the newly parcellations and tractography output.
+
+
