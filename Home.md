@@ -1,5 +1,16 @@
 Welcome to the set of wikis for PNC image processing and QA. At present, this is where all code for subject-level processing and QA of local PNC data lives.  As is obvious from the name of the repository, this process was last started several years ago (2015).  It is quite likely that the PNC will be comprehensively reprocessed using next-generation pipelines relatively soon (check with @sattertt).  At present, documentation for the PNC includes general wikis, processing wikis, and QA wikis. General wikis include information on [sample construction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data) and an overview of measures in the data freeze.  For each imaging modality, there are a minimum of two wikis: a _processing wiki_ and a _qa wiki_.   In certain cases where multiple processing pipelines have been run, like for T1-weighted structural imaging, there are multiple processing and QA wikis.   
 
+On the CFN filesystem, the project directory for this is here:
+
+`/data/jag/BBL/projects/pncReproc2015`
+
+This github repo is cloned and operates from here:
+
+`/data/jag/BBL/projects/pncReproc2015/pncReproc2015Scripts`
+
+
+
+
 # General Wikis
 
 ### [Sample Construction](https://github.com/PennBBL/pncReproc2015Scripts/wiki/How-to-construct-a-sample-using-n=1,601-PNC-data)
