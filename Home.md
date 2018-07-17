@@ -15,7 +15,9 @@ This wiki details principles for deciding who should be in your sample for an an
 
 {coming soon}
 
-### **[Template creation](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Template)**: Custom template for the PNC.
+### **[Template creation](https://github.com/PennBBL/pncReproc2015Scripts/wiki/PNC-Template)**
+
+Custom template for the PNC.
  
 # Data processing
 
