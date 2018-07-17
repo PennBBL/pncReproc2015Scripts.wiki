@@ -1,6 +1,15 @@
-**NOTE:** Due to CFN directory re-org, around thanksgiving 2015 we moved from /data/jag/BBL to /data/joy/BBL. I have written this wiki according the the *current* directory structure ("joy"); however, all scripts reference /data/jag as that is the tree they were executed under.
+## Overview
 
-**FINAL OUTPUT IS HERE**
+
+
+## PNC Template Lives Here
+
+Template directory `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/pncTemplate`
+
+Path to priors: `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/pncTemplate/priors`
+
+Path to brain-extracted 2mm template: `/data/joy/BBL/studies/pnc/n1601_dataFreeze/neuroimaging/pncTemplate/pnc_template_brain_2mm.nii.gz`
+
 Template images: /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/
 
 Normalized priors: /data/joy/BBL/projects/pncReproc2015/template/pncTemplate_20151029/priorsNormFinal
@@ -24,9 +33,7 @@ Subject lists and demo data for 120 subjects are here:
 
 Symlinked images to be used for template are here:
 
-/data/joy/BBL/projects/pncReproc2015/template/images/  
-
-[note that these are symlinked to old /jag structure so probably now are broken]
+/data/jux/BBL/projects/pncReproc2015/template/images/  
 
 
 **2) Creating an initial template with buildTemplateParallel**
