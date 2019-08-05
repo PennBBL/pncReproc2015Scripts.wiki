@@ -34,13 +34,13 @@ c) _squeakyCleanExclude_ .   This category excludes all subjects with any screen
 
 These criteria have been updated as of Jan 2017 and are now here:
 
-/data/joy/BBL/studies/pnc/n1601_dataFreezeDec2016/health/n1601_health_20161214.csv
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/health/n1601_health_20170421.csv
 
 With column headers "healthExclude", "ltnExclude", and "squeakycleanExclude"
 
 The data dictionary for this is here:
 
-/data/joy/BBL/studies/pnc/n1601_dataFreezeDec2016/health//health_dictionary.txt
+/data/joy/BBL/studies/pnc/n1601_dataFreeze/health/health_dictionary.txt
 
 
 ### 2) Structural imaging exclude ("t1Exclude") 
