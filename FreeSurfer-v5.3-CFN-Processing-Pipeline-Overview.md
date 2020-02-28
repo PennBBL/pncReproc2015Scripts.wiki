@@ -120,3 +120,6 @@ qcache is also a target for make, eg. recon-all -make qcache
   * See also: http://surfer.nmr.mgh.harvard.edu/fswiki/Qdec
 
 ***
+**Notes:(Feb 28, 2020):**
+ * Freesurfer processing of 116 subjects were removed in `/data/joy/BBL/studies/pnc/processedData/structural/freesurfer53` was removed, all the data here will be reprocessed.
+ 
